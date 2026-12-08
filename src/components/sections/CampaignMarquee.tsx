@@ -334,10 +334,10 @@ export function CampaignMarquee({ campaigns }: CampaignMarqueeProps) {
             </p>
           </div>
 
-          <div className="flex items-center justify-between gap-3 sm:justify-end">
+          <div className="flex items-center justify-between gap-2 sm:justify-end sm:gap-3">
             <Link
               href="/campaigns"
-              className="group inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#06452F] px-5 text-[13px] font-semibold text-[#FAF8F2] shadow-sm transition-all duration-200 hover:bg-[#053725] focus-visible:outline-2 focus-visible:outline-offset-4"
+              className="group inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#06452F] px-4 text-[12.5px] font-semibold text-[#FAF8F2] shadow-sm transition-all duration-200 hover:bg-[#053725] focus-visible:outline-2 focus-visible:outline-offset-4 sm:min-h-[42px] sm:px-5 sm:text-[13px]"
             >
               <span>Explore All Campaigns</span>
               <ArrowUpRight
