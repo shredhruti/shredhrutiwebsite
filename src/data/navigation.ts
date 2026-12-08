@@ -4,15 +4,7 @@ import { servicesData } from './services';
 export const headerNavigation: NavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
-  {
-    label: 'Services',
-    href: '/services',
-    children: servicesData.map((s) => ({
-      label: s.title,
-      href: `/services/${s.slug}`,
-      description: s.overview,
-    })),
-  },
+  { label: 'Services', href: '/services' },
   { label: 'Industries', href: '/industries' },
   { label: 'Our Work', href: '/campaigns' },
   { label: 'Clients', href: '/clients' },

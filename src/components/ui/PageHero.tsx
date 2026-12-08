@@ -30,7 +30,7 @@ export function PageHero({
   return (
     <section
       className={cn(
-        'relative border-b py-8 sm:py-10 lg:py-12',
+        'relative border-b py-6 sm:py-8 lg:py-9',
         isEmerald
           ? 'border-white/15 bg-[var(--brand-primary)] text-white'
           : 'border-[#E3E2DA] bg-[#FAF8F2] text-[#17231E]'
