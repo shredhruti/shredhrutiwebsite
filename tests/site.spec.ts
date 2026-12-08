@@ -417,12 +417,26 @@ test('security headers, SEO endpoints, zero broken images, and performance metri
   const robotsText = await robotsRes.text();
   expect(robotsText).toContain('User-Agent');
   expect(robotsText).toContain('https://shredhruti.com/sitemap.xml');
+  expect(robotsText).not.toContain('Disallow: /\n');
 
   const sitemapRes = await request.get('/sitemap.xml');
   expect(sitemapRes.status()).toBe(200);
   const sitemapXml = await sitemapRes.text();
   expect(sitemapXml).toContain('<urlset');
-  expect(sitemapXml).toContain('https://shredhruti.com/');
+  expect(sitemapXml).toContain('<loc>https://shredhruti.com</loc>');
+  expect(sitemapXml).not.toContain('localhost');
+  expect(sitemapXml).not.toContain('example.com');
+  expect(sitemapXml).not.toContain('/privacy-policy');
+  expect(sitemapXml).not.toContain('/terms-and-conditions');
+  expect(sitemapXml).not.toContain('/cookies');
+
+  // Verify noindex utility pages are accessible (200) and emit noindex meta
+  for (const noindexRoute of ['/privacy-policy', '/terms-and-conditions', '/cookies']) {
+    const r = await request.get(noindexRoute);
+    expect(r.status(), `${noindexRoute} should return 200`).toBe(200);
+    const html = await r.text();
+    expect(html).toContain('noindex');
+  }
 
   expect(failedRequests).toEqual([]);
 });

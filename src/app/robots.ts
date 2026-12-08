@@ -12,10 +12,13 @@ export default function robots(): MetadataRoute.Robots {
   }
 
   return {
-    rules: {
-      userAgent: '*',
-      allow: '/',
-    },
+    rules: [
+      {
+        userAgent: '*',
+        allow: ['/', '/_next/static/', '/images/', '/brand/', '/clients/'],
+        disallow: ['/api/'],
+      },
+    ],
     sitemap: `${SITE_CONFIG.siteUrl}/sitemap.xml`,
   };
 }
