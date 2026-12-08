@@ -28,9 +28,9 @@ export const industriesData: IndustryItem[] = [
     possibilities: ['Lookwalkers', 'Store promotions'],
     planningNote:
       'Tell us about your audience, setting and campaign goals to discuss suitable staffing.',
-    portfolioContext: 'Demonstrated portfolio context: CMR Shopping Mall; Kelvinator.',
+    portfolioContext: 'Demonstrated portfolio context: CMR Jewellery; Van Heusen; IKEA.',
     hasDemonstratedWork: true,
-    relatedCampaignSlugs: ['cmr-bike-lookwalkers', 'kelvinator-festive-promotion'],
+    relatedCampaignSlugs: ['cmr-bike-lookwalkers', 'van-heusen-store-opening'],
     ctaLabel: 'Discuss Your Industry Requirements',
   },
   {
@@ -140,9 +140,9 @@ export const industriesData: IndustryItem[] = [
     possibilities: ['Store welcomes', 'Retail promotions'],
     planningNote:
       'Tell us about your audience, setting and campaign goals to discuss suitable staffing.',
-    portfolioContext: 'Demonstrated portfolio context: Kelvinator.',
+    portfolioContext: 'Demonstrated portfolio context: Western Digital.',
     hasDemonstratedWork: true,
-    relatedCampaignSlugs: ['kelvinator-festive-promotion'],
+    relatedCampaignSlugs: ['western-digital-exhibition'],
     ctaLabel: 'Discuss Your Industry Requirements',
   },
   {

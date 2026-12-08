@@ -51,7 +51,7 @@ export const servicesData: ServiceItem[] = [
     whyItMatters: 'Support visitor engagement and coordinated event activity.',
     ourApproach:
       'Share your audience, location and requirements so we can discuss suitable personnel and coordination for this service.',
-    relatedCampaignSlugs: ['live-sports-event', 'kelvinator-festive-promotion'],
+    relatedCampaignSlugs: ['live-sports-event', 'novotel-event-staffing'],
     relatedServiceSlugs: ['exhibitions-events', 'product-launches', 'brand-activations'],
     ctaLabel: 'Discuss Your Campaign',
   },
@@ -69,7 +69,7 @@ export const servicesData: ServiceItem[] = [
     whyItMatters: 'Help shoppers discover products and offers in context.',
     ourApproach:
       'Share your audience, location and requirements so we can discuss suitable personnel and coordination for this service.',
-    relatedCampaignSlugs: ['kinder-creamy-sampling', 'kelvinator-festive-promotion'],
+    relatedCampaignSlugs: ['kinder-creamy-sampling', 'van-heusen-store-opening'],
     relatedServiceSlugs: ['product-launches', 'brand-activations', 'promotional-campaigns'],
     ctaLabel: 'Discuss Your Campaign',
   },
@@ -87,7 +87,7 @@ export const servicesData: ServiceItem[] = [
     whyItMatters: 'Create opportunities for product discovery and enquiries.',
     ourApproach:
       'Share your audience, location and requirements so we can discuss suitable personnel and coordination for this service.',
-    relatedCampaignSlugs: ['ktm-mall-launch', 'kelvinator-festive-promotion'],
+    relatedCampaignSlugs: ['ktm-mall-launch', 'van-heusen-store-opening'],
     relatedServiceSlugs: ['retail-promotions', 'event-staffing', 'lead-generation'],
     ctaLabel: 'Discuss Your Campaign',
   },

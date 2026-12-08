@@ -45,7 +45,6 @@ const all44Routes = [
   '/campaigns/orchids-parent-outreach',
   '/campaigns/cmr-bike-lookwalkers',
   '/campaigns/ktm-mall-launch',
-  '/campaigns/kelvinator-festive-promotion',
   '/campaigns/kushals-walking-activation',
   '/campaigns/swiggy-instamart-community',
   '/campaigns/mebaz-festive-activation',
@@ -120,13 +119,13 @@ test('unknown slugs return branded 404 page', async ({ page }) => {
 
 test('campaign portfolio filters work', async ({ page }) => {
   await page.goto('/campaigns');
-  await expect(page.locator('main h3')).toHaveCount(34);
+  await expect(page.locator('main h3')).toHaveCount(33);
 
   await page.getByRole('button', { name: 'Community activations' }).click();
   await expect(page.locator('main h3')).toHaveCount(4);
 
   await page.getByRole('button', { name: /All Campaigns/i }).click();
-  await expect(page.locator('main h3')).toHaveCount(34);
+  await expect(page.locator('main h3')).toHaveCount(33);
 });
 
 test('FAQ accordion toggles cleanly', async ({ page }) => {

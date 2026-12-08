@@ -140,10 +140,10 @@ export const clientsData: ClientBrand[] = [
     campaignSummary: 'Mall launch showcase and showroom enquiry guidance.',
   },
   {
-    name: 'Kelvinator',
-    sector: 'Consumer Electronics & Appliances',
-    campaignSlug: 'kelvinator-festive-promotion',
-    campaignSummary: 'Festive store welcome hosts and traditional dhol performers.',
+    name: 'Western Digital',
+    sector: 'Technology & Exhibitions',
+    campaignSlug: 'western-digital-exhibition',
+    campaignSummary: 'Exhibition booth staffing and trade showcase visitor engagement.',
   },
   {
     name: 'Kushal’s',

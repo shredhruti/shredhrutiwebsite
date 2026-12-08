@@ -642,26 +642,6 @@ export const campaignsData: CampaignItem[] = [
     featuredOnHome: true,
   },
   {
-    slug: 'kelvinator-festive-promotion',
-    brand: 'Kelvinator',
-    title: 'Kelvinator — Festive Store Promotion',
-    shortTitle: 'Festive Store Promotion',
-    seoTitle: 'Kelvinator — Festive Store Promotion | Shre Dhruti Agency',
-    seoDescription:
-      'Staffed hosts and traditional dhol performers to greet customers with ceremonial tilaks.',
-    headline: 'Kelvinator — Festive Store Promotion.',
-    category: 'Retail promotions',
-    objective: 'Welcome visitors and support festive store footfall.',
-    contribution:
-      'Staffed hosts and traditional dhol performers to greet customers with ceremonial tilaks.',
-    executionNote:
-      'Coordinated festive welcome teams and traditional performers at retail store entrances.',
-    servicesDelivered: ['Event Staffing', 'Retail & In-store Promotions'],
-    relatedServiceSlug: 'event-staffing',
-    relatedIndustrySlug: 'electronics-appliances',
-    ctaLabel: 'Discuss Your Campaign',
-  },
-  {
     slug: 'kushals-walking-activation',
     brand: 'Kushal’s',
     title: 'Kushal’s — Bag Activity & Walking Activation',
