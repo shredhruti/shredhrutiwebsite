@@ -85,7 +85,7 @@ export function Header() {
     <>
       <header className="sticky top-0 z-40 border-b border-[var(--border-default)] bg-white/95 backdrop-blur-sm">
         <Container wide>
-          <div className="flex h-[72px] items-center justify-between gap-2 sm:h-20 sm:gap-3 lg:h-24">
+          <div className="flex h-[78px] items-center justify-between gap-2 min-[375px]:h-[84px] sm:h-[88px] sm:gap-3 lg:h-24">
             <BrandLogo className="min-w-0 shrink-0" />
 
           {/* Desktop Navigation */}

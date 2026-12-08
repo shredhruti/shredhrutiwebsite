@@ -31,15 +31,19 @@ export function BrandLogo({ variant = 'default', className }: BrandLogoProps) {
         />
       )}
       <Image
-        src={isInverse ? '/brand/shre-dhruti-logo-inverse.svg' : '/brand/shre-dhruti-logo.svg'}
+        src={
+          isInverse
+            ? '/brand/shre-dhruti-smooth-inverse.svg'
+            : '/brand/shre-dhruti-smooth-master.svg'
+        }
         alt="Shre Dhruti Agency"
-        width={3840}
-        height={875}
+        width={1909}
+        height={539}
         priority={!isInverse}
         className={cn(
-          'relative h-10 w-auto object-contain sm:h-12 lg:h-14',
+          'relative h-14 w-auto object-contain min-[375px]:h-[64px] sm:h-[68px] lg:h-[78px] xl:h-[84px]',
           isInverse &&
-            'transition-all duration-300 ease-out group-hover:scale-[1.02] group-hover:brightness-110 group-hover:drop-shadow-[0_0_14px_rgba(198,161,59,0.35)] motion-reduce:transition-none motion-reduce:group-hover:scale-100'
+            'lg:h-[86px] transition-all duration-300 ease-out group-hover:scale-[1.02] group-hover:brightness-110 group-hover:drop-shadow-[0_0_14px_rgba(198,161,59,0.35)] motion-reduce:transition-none motion-reduce:group-hover:scale-100'
         )}
       />
     </Link>
