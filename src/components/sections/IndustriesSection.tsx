@@ -15,7 +15,7 @@ export function IndustriesSection() {
       className="border-b border-[#E3E2DA] bg-[#FAF9F5] py-6 sm:py-7 lg:py-8"
     >
       <Container className="px-5 sm:px-6 lg:px-10">
-        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <SectionEyebrow>INDUSTRIES WE SERVE</SectionEyebrow>
 

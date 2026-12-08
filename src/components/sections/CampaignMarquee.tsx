@@ -63,7 +63,7 @@ function MarqueeCard({
           <h3 className="truncate font-editorial text-[21px] font-medium leading-snug text-[#17231E] transition-colors duration-200 group-hover:text-[#06452F] sm:text-[22px] lg:text-[24px]">
             {campaign.brand}
           </h3>
-          <p className="mt-0.5 truncate text-[13.5px] leading-relaxed text-[#65736B] sm:text-[14px]">
+          <p className="mt-0.5 line-clamp-2 text-[13.5px] leading-snug text-[#65736B] sm:text-[14px]">
             {campaign.shortTitle}
           </p>
         </div>
@@ -324,7 +324,7 @@ export function CampaignMarquee({ campaigns }: CampaignMarqueeProps) {
       className="border-y border-[var(--border-default)] bg-[var(--background-warm)] py-6 sm:py-7 lg:py-8"
     >
       <Container>
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
             <div className="flex items-center gap-3">
               <span className="h-[2px] w-7 bg-[var(--brand-gold)]" aria-hidden="true" />

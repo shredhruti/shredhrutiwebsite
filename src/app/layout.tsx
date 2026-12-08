@@ -5,6 +5,7 @@ import { siteConfig } from '@/config/site';
 import { buildOrganizationJsonLd, serializeJsonLd } from '@/lib/metadata';
 import { Header } from '@/components/navigation/Header';
 import { Footer } from '@/components/layout/Footer';
+import { CookieConsentBanner } from '@/components/layout/CookieConsentBanner';
 import './globals.css';
 
 const playfair = Playfair_Display({
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
         <Footer />
+        <CookieConsentBanner />
       </body>
     </html>
   );

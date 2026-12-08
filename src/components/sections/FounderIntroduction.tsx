@@ -18,16 +18,16 @@ export function FounderIntroduction() {
       whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-      className="space-y-5 sm:space-y-6"
+      className="space-y-4 sm:space-y-5"
     >
       {/* Editorial Pull-Quote Highlight */}
-      <blockquote className="relative rounded-2xl border border-[#EAE5D7] bg-[#FAF9F5] p-5 sm:p-6">
+      <blockquote className="relative rounded-2xl border border-[#EAE5D7] bg-[#FAF9F5] p-4 sm:p-5">
         <Quote
-          className="mb-2.5 h-5 w-5 text-[#C6A13B]"
+          className="mb-2 h-4 w-4 text-[#C6A13B] sm:h-5 sm:w-5"
           strokeWidth={1.6}
           aria-hidden="true"
         />
-        <p className="font-editorial text-[19px] font-medium leading-[1.45] text-[#17231E] sm:text-[21px]">
+        <p className="font-editorial text-[17.5px] font-medium leading-[1.45] text-[#17231E] sm:text-[20px]">
           &ldquo;{founderData.summary}&rdquo;
         </p>
       </blockquote>

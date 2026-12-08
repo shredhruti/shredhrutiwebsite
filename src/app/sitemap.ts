@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/request-a-quote',
     '/faq',
     '/privacy-policy',
+    '/cookies',
     '/terms-and-conditions',
   ];
 

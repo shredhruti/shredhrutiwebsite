@@ -409,3 +409,22 @@ test('security headers, SEO endpoints, zero broken images, and performance metri
 
   expect(failedRequests).toEqual([]);
 });
+
+test('cookie consent banner and /cookies preferences page work in real time', async ({ page }) => {
+  await page.goto('/cookies', { waitUntil: 'networkidle' });
+  await expect(page.getByRole('heading', { name: 'Cookie policy & consent settings.' })).toBeVisible();
+
+  const banner = page.getByRole('dialog', { name: 'Cookie consent' });
+  await expect(banner).toBeVisible();
+
+  // Toggle analytics switch in real time and verify banner hides & status updates
+  const analyticsSwitch = page.getByRole('switch', { name: 'Toggle Analytics and Performance Cookies' });
+  await analyticsSwitch.click();
+  await expect(analyticsSwitch).toHaveAttribute('aria-checked', 'true');
+  await expect(page.getByText('All Cookies Accepted')).toBeVisible();
+  await expect(banner).toBeHidden();
+
+  // Reset consent in real time and verify banner reappears
+  await page.getByRole('button', { name: 'Reset Consent' }).click();
+  await expect(banner).toBeVisible();
+});

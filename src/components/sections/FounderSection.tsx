@@ -22,7 +22,7 @@ export function FounderSection() {
       />
 
       <Container className="relative z-10 px-5 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-x-14 lg:gap-y-0 xl:gap-x-16">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-center lg:gap-x-14 lg:gap-y-0 xl:gap-x-16">
           {/* Header Block: Row 1 on mobile, Top-Right on desktop */}
           <div className="order-1 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:self-end">
             <SectionEyebrow>MEET OUR FOUNDER</SectionEyebrow>
@@ -45,7 +45,7 @@ export function FounderSection() {
           </div>
 
           {/* Introduction + Values + CTA Block: Row 3 on mobile, Bottom-Right on desktop */}
-          <div className="order-3 lg:col-span-7 lg:col-start-6 lg:row-start-2 lg:self-start lg:pt-6">
+          <div className="order-3 lg:col-span-7 lg:col-start-6 lg:row-start-2 lg:self-start lg:pt-4">
             <FounderIntroduction />
           </div>
         </div>

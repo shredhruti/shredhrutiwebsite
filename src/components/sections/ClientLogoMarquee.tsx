@@ -153,7 +153,7 @@ export function ClientLogoMarquee({
               <span aria-hidden="true" className="h-px w-6 bg-[#C6A13B] sm:w-8" />
             </div>
 
-            <h2 className="mt-2 font-editorial text-[26px] font-medium leading-[1.18] tracking-[-0.015em] text-[#17231E] sm:text-[32px] lg:text-[36px]">
+            <h2 className="mt-1.5 font-editorial text-[22px] font-medium leading-[1.18] tracking-[-0.015em] text-[#17231E] sm:text-[30px] lg:text-[36px]">
               Great Brands.{' '}
               <em className="font-normal italic text-[#917221]">Meaningful Connections.</em>
             </h2>
@@ -164,8 +164,8 @@ export function ClientLogoMarquee({
       {/* Sleek Single-Row Logo Ribbon */}
       <div
         className={cn(
-          'marquee-container marquee-mask relative overflow-hidden border-y border-[#EFECE3] bg-[#FCFBF8] py-3.5 sm:py-4',
-          showSectionIntro ? 'mt-4 sm:mt-5' : 'py-2'
+          'marquee-container marquee-mask relative overflow-hidden border-y border-[#EFECE3] bg-[#FCFBF8] py-3 sm:py-4',
+          showSectionIntro ? 'mt-3.5 sm:mt-5' : 'py-2'
         )}
         aria-label="Brands featured in our promotional portfolio"
       >

@@ -18,8 +18,8 @@ export function FounderPortrait({ priority = false }: FounderPortraitProps) {
   const ease = [0.22, 1, 0.36, 1] as const;
 
   return (
-    <figure className="mx-auto w-full max-w-[340px] sm:max-w-[370px] lg:mx-0 lg:max-w-[400px]">
-      <div className="relative pb-3 pr-3">
+    <figure className="mx-auto w-full max-w-[260px] sm:max-w-[340px] lg:mx-0 lg:max-w-[390px]">
+      <div className="relative pb-2.5 pr-2.5 sm:pb-3 sm:pr-3">
         {/* Subtle offset champagne-gold frame */}
         <motion.div
           initial={shouldReduceMotion ? undefined : { opacity: 0 }}
@@ -44,26 +44,26 @@ export function FounderPortrait({ priority = false }: FounderPortraitProps) {
             width={793}
             height={1024}
             priority={priority}
-            sizes="(max-width: 639px) 340px, (max-width: 1023px) 370px, 400px"
+            sizes="(max-width: 639px) 260px, (max-width: 1023px) 340px, 390px"
             className="h-full w-full object-cover object-[50%_12%]"
           />
         </motion.div>
       </div>
 
       {/* Deep-Emerald & Gold Architectural Signature Nameplate */}
-      <figcaption className="mt-4 rounded-2xl border border-[#C6A13B]/30 bg-gradient-to-r from-[#06452F] to-[#073D2D] px-5 py-4 text-[#FAF8F2] shadow-[0_14px_32px_rgba(6,69,47,0.14)]">
+      <figcaption className="mt-3 rounded-xl border border-[#C6A13B]/30 bg-gradient-to-r from-[#06452F] to-[#073D2D] px-4 py-3 text-[#FAF8F2] shadow-[0_12px_28px_rgba(6,69,47,0.14)] sm:mt-4 sm:rounded-2xl sm:px-5 sm:py-3.5">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="font-editorial text-[24px] font-medium leading-tight text-[#FAF8F2] sm:text-[26px]">
+            <p className="font-editorial text-[21px] font-medium leading-tight text-[#FAF8F2] sm:text-[25px]">
               {founderData.name}
             </p>
-            <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#DFC47B] sm:text-[11.5px]">
+            <p className="mt-0.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#DFC47B] sm:mt-1 sm:text-[11.5px]">
               {founderData.role}
             </p>
           </div>
           <span
             aria-hidden="true"
-            className="h-8 w-[2px] shrink-0 rounded-full bg-gradient-to-b from-[#C6A13B] to-[#C6A13B]/20"
+            className="h-7 w-[2px] shrink-0 rounded-full bg-gradient-to-b from-[#C6A13B] to-[#C6A13B]/20 sm:h-8"
           />
         </div>
       </figcaption>

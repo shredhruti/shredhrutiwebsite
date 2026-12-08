@@ -58,6 +58,7 @@ export const footerLinks = {
     { label: 'Contact Us', href: '/contact' },
     { label: 'Frequently Asked Questions', href: '/faq' },
     { label: 'Privacy Policy', href: '/privacy-policy' },
+    { label: 'Cookie Settings', href: '/cookies' },
     { label: 'Terms & Conditions', href: '/terms-and-conditions' },
   ],
 };
