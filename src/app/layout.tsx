@@ -3,8 +3,10 @@ import { Manrope, Playfair_Display } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { siteConfig } from '@/config/site';
 import {
+  SITE_CONFIG,
   buildOrganizationJsonLd,
   buildWebSiteJsonLd,
+  constructMetadata,
   serializeJsonLd,
 } from '@/lib/metadata';
 import { Header } from '@/components/navigation/Header';
@@ -28,45 +30,16 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.siteUrl),
-  title: {
-    default: siteConfig.defaultSeoTitle,
-    template: '%s',
-  },
-  description: siteConfig.defaultSeoDescription,
-  keywords: [...siteConfig.defaultKeywords],
-  alternates: {
-    canonical: siteConfig.siteUrl,
-  },
-  openGraph: {
-    type: 'website',
-    locale: 'en_IN',
-    siteName: siteConfig.brandName,
+  metadataBase: new URL(SITE_CONFIG.siteUrl),
+  ...constructMetadata({
     title: siteConfig.defaultSeoTitle,
     description: siteConfig.defaultSeoDescription,
-    url: siteConfig.siteUrl,
-    images: [
-      {
-        url: '/images/hero/brand-promotions.webp',
-        width: 1200,
-        height: 630,
-        alt: siteConfig.brandName,
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: siteConfig.defaultSeoTitle,
-    description: siteConfig.defaultSeoDescription,
-    images: ['/images/hero/brand-promotions.webp'],
-  },
+    path: '/',
+  }),
   icons: {
     icon: '/brand/favicon.ico',
     shortcut: '/brand/favicon.ico',
   },
-  robots: siteConfig.isPreviewDeployment
-    ? { index: false, follow: false }
-    : { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

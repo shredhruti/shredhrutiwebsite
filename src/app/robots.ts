@@ -1,8 +1,8 @@
 import type { MetadataRoute } from 'next';
-import { siteConfig } from '@/config/site';
+import { SITE_CONFIG } from '@/lib/seo';
 
 export default function robots(): MetadataRoute.Robots {
-  if (siteConfig.isPreviewDeployment) {
+  if (SITE_CONFIG.isPreviewDeployment) {
     return {
       rules: {
         userAgent: '*',
@@ -16,6 +16,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    ...(siteConfig.siteUrl ? { sitemap: `${siteConfig.siteUrl}/sitemap.xml` } : {}),
+    sitemap: `${SITE_CONFIG.siteUrl}/sitemap.xml`,
   };
 }

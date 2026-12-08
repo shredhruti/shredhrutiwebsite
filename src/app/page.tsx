@@ -1,8 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
-import { siteConfig } from '@/config/site';
 import { campaignsData } from '@/data/campaigns';
-import { createPageMetadata } from '@/lib/metadata';
+import { getStaticRouteMetadata } from '@/lib/metadata';
 import { Container } from '@/components/ui/Container';
 import { ServicesEditorialGrid } from '@/components/services/ServicesEditorialGrid';
 import { CampaignMarquee } from '@/components/sections/CampaignMarquee';
@@ -14,11 +13,7 @@ import { FounderSection } from '@/components/sections/FounderSection';
 import { FAQSection } from '@/components/sections/FAQSection';
 import { FinalCtaSection } from '@/components/sections/FinalCtaSection';
 
-export const metadata = createPageMetadata({
-  title: siteConfig.defaultSeoTitle,
-  description: siteConfig.defaultSeoDescription,
-  path: '/',
-});
+export const metadata = getStaticRouteMetadata('/');
 
 export default function HomePage() {
   const carouselCampaigns = campaignsData.filter((c) => Boolean(c.imageSrc));

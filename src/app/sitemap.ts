@@ -1,12 +1,11 @@
 import type { MetadataRoute } from 'next';
-import { siteConfig } from '@/config/site';
+import { getCanonicalUrl } from '@/lib/seo';
 import { servicesData } from '@/data/services';
 import { industriesData } from '@/data/industries';
 import { campaignsData } from '@/data/campaigns';
 import { insightsData } from '@/data/insights';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = siteConfig.siteUrl;
   const lastModified = new Date();
 
   const primaryRoutes = [
@@ -48,7 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [...primaryRoutes, ...serviceRoutes, ...industryRoutes, ...campaignRoutes, ...insightRoutes].map(
     ({ path, priority, changeFrequency }) => ({
-      url: `${baseUrl}${path}`,
+      url: getCanonicalUrl(path || '/'),
       lastModified,
       changeFrequency,
       priority,

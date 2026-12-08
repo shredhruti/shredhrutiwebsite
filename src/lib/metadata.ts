@@ -1,61 +1,17 @@
 import type { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
 import type { BreadcrumbItem, FaqItem } from '@/types';
+import {
+  SITE_CONFIG,
+  constructMetadata,
+  getCanonicalUrl,
+  type ConstructMetadataOptions,
+} from './seo';
 
-interface CreateMetadataOptions {
-  title: string;
-  description: string;
-  path?: string;
-  keywords?: string[];
-  image?: string;
-  noIndex?: boolean;
-}
+export { SITE_CONFIG, ROUTES_SEO, constructMetadata, getCanonicalUrl, getStaticRouteMetadata } from './seo';
 
-const DEFAULT_OG_IMAGE = '/images/hero/brand-promotions.webp';
-
-export function createPageMetadata({
-  title,
-  description,
-  path = '/',
-  keywords,
-  image,
-  noIndex = false,
-}: CreateMetadataOptions): Metadata {
-  const canonicalUrl = `${siteConfig.siteUrl}${path}`;
-  const ogImage = image || DEFAULT_OG_IMAGE;
-
-  return {
-    title,
-    description,
-    keywords: keywords ?? [...siteConfig.defaultKeywords],
-    alternates: { canonical: canonicalUrl },
-    robots:
-      siteConfig.isPreviewDeployment || noIndex
-        ? { index: false, follow: noIndex }
-        : { index: true, follow: true },
-    openGraph: {
-      title,
-      description,
-      type: 'website',
-      locale: 'en_IN',
-      siteName: siteConfig.brandName,
-      url: canonicalUrl,
-      images: [
-        {
-          url: ogImage,
-          width: 1200,
-          height: 630,
-          alt: title,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [ogImage],
-    },
-  };
+export function createPageMetadata(options: ConstructMetadataOptions): Metadata {
+  return constructMetadata(options);
 }
 
 export function buildOrganizationJsonLd() {
@@ -64,9 +20,9 @@ export function buildOrganizationJsonLd() {
     '@type': ['Organization', 'ProfessionalService'],
     name: siteConfig.brandName,
     description: siteConfig.defaultSeoDescription,
-    url: siteConfig.siteUrl,
-    logo: `${siteConfig.siteUrl}/brand/shre-dhruti-clean-vector.svg`,
-    image: `${siteConfig.siteUrl}${DEFAULT_OG_IMAGE}`,
+    url: SITE_CONFIG.siteUrl,
+    logo: `${SITE_CONFIG.siteUrl}/brand/shre-dhruti-clean-vector.svg`,
+    image: `${SITE_CONFIG.siteUrl}${SITE_CONFIG.defaultImage}`,
     founder: {
       '@type': 'Person',
       name: siteConfig.founderName,
@@ -117,7 +73,7 @@ export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]) {
       '@type': 'ListItem',
       position: index + 1,
       name: item.label,
-      ...(item.href ? { item: `${siteConfig.siteUrl}${item.href}` } : {}),
+      ...(item.href ? { item: getCanonicalUrl(item.href) } : {}),
     })),
   };
 }
@@ -136,9 +92,9 @@ export function buildServiceJsonLd(name: string, description: string, path: stri
     provider: {
       '@type': 'Organization',
       name: siteConfig.brandName,
-      url: siteConfig.siteUrl,
+      url: SITE_CONFIG.siteUrl,
     },
-    url: `${siteConfig.siteUrl}${path}`,
+    url: getCanonicalUrl(path),
   };
 }
 
@@ -147,12 +103,12 @@ export function buildWebSiteJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: siteConfig.brandName,
-    url: siteConfig.siteUrl,
+    url: SITE_CONFIG.siteUrl,
     inLanguage: 'en-IN',
     publisher: {
       '@type': 'Organization',
       name: siteConfig.brandName,
-      url: siteConfig.siteUrl,
+      url: SITE_CONFIG.siteUrl,
     },
   };
 }
@@ -166,10 +122,10 @@ export function buildFounderJsonLd() {
     worksFor: {
       '@type': 'Organization',
       name: siteConfig.brandName,
-      url: siteConfig.siteUrl,
+      url: SITE_CONFIG.siteUrl,
     },
-    url: `${siteConfig.siteUrl}/founder`,
-    image: `${siteConfig.siteUrl}/images/founder/rekha-pandre.webp`,
+    url: getCanonicalUrl('/founder'),
+    image: `${SITE_CONFIG.siteUrl}/images/founder/rekha-pandre.webp`,
   };
 }
 
