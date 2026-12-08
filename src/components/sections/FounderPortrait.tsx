@@ -36,7 +36,7 @@ export function FounderPortrait({ priority = false }: FounderPortraitProps) {
           whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease }}
-          className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-[#E3E2DA] bg-[#FAF9F5] shadow-[0_18px_44px_rgba(6,69,47,0.10)]"
+          className="relative aspect-[4/4.3] overflow-hidden rounded-2xl border border-[#E3E2DA] bg-[#FAF9F5] shadow-[0_18px_44px_rgba(6,69,47,0.10)]"
         >
           <Image
             src={founderData.portraitSrc}

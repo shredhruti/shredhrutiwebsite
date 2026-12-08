@@ -162,28 +162,28 @@ export default function AboutPage() {
                 <SectionEyebrow>Purpose &amp; Approach</SectionEyebrow>
                 <h2 className="mt-2 font-editorial text-[clamp(1.75rem,2.7vw,2.35rem)] font-medium leading-[1.14] text-[#17231E]">
                   Trained manpower.{' '}
-                  <em className="font-normal italic text-[#917221]">Dependable execution.</em>
+                  <em className="font-normal italic text-[#7A5E14]">Dependable execution.</em>
                 </h2>
-                <p className="mt-2 text-[14.5px] leading-[1.65] text-[#65736B] sm:text-[15px]">
+                <p className="mt-2.5 text-[15.5px] leading-[1.65] text-[#2F3D36] sm:text-[16px]">
                   {aboutPage.approach.description}
                 </p>
               </div>
 
-              <div className="space-y-3.5 border-l-2 border-[#C6A13B]/65 pl-4">
+              <div className="space-y-3.5 border-l-2 border-[#C6A13B]/75 pl-4">
                 <div>
-                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#917221]">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#7A5E14]">
                     {aboutPage.mission.label}
                   </p>
-                  <p className="mt-0.5 text-[14px] leading-[1.58] text-[#17231E]">
+                  <p className="mt-0.5 text-[14.5px] leading-[1.6] text-[#223029]">
                     {aboutPage.mission.description}
                   </p>
                 </div>
 
                 <div>
-                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#06452F]">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#06452F]">
                     {aboutPage.vision.label}
                   </p>
-                  <p className="mt-0.5 text-[14px] leading-[1.58] text-[#65736B]">
+                  <p className="mt-0.5 text-[14.5px] leading-[1.6] text-[#223029]">
                     {aboutPage.vision.description}
                   </p>
                 </div>
@@ -193,7 +193,7 @@ export default function AboutPage() {
                 {aboutPage.values.items.map((item) => (
                   <span
                     key={item}
-                    className="rounded-full border border-[#E5DEC9] bg-[#FAF8F2] px-3 py-1 text-[12px] font-medium text-[#17231E]"
+                    className="rounded-full border border-[#DCD4BE] bg-[#FAF8F2] px-3.5 py-1.5 text-[12.5px] font-medium text-[#17231E]"
                   >
                     {item}
                   </span>
@@ -205,12 +205,12 @@ export default function AboutPage() {
             <div className="lg:col-span-7">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DCD6C6] pb-2.5">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#917221]">
+                  <p className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#7A5E14]">
                     Manpower &amp; Staffing Capabilities
                   </p>
                   <Link
                     href="/join-our-team"
-                    className="group inline-flex items-center gap-1 text-[13px] font-semibold text-[#06452F] transition-colors hover:text-[#917221]"
+                    className="group inline-flex items-center gap-1 text-[13.5px] font-semibold text-[#06452F] transition-colors hover:text-[#7A5E14]"
                   >
                     <span>Join Our Team</span>
                     <ArrowUpRight
@@ -226,16 +226,16 @@ export default function AboutPage() {
                     return (
                       <div
                         key={item.title}
-                        className="flex items-start gap-3.5 border-b border-[#E8E4D8] py-3.5 last:border-b-0 sm:px-5 sm:odd:pl-0 sm:even:pr-0 sm:[&:nth-last-child(-n+2)]:border-b-0"
+                        className="flex items-start gap-3.5 border-b border-[#E8E4D8] py-4 last:border-b-0 sm:px-5 sm:odd:pl-0 sm:even:pr-0 sm:[&:nth-last-child(-n+2)]:border-b-0"
                       >
-                        <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E6DFCE] bg-[#FAF8F2] text-[#06452F]">
-                          <Icon className="h-4 w-4" strokeWidth={1.65} aria-hidden="true" />
+                        <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E2DAC6] bg-[#FAF8F2] text-[#06452F]">
+                          <Icon className="h-4.5 w-4.5" strokeWidth={1.75} aria-hidden="true" />
                         </span>
                         <div className="min-w-0">
-                          <h3 className="text-[14.5px] font-semibold leading-snug text-[#17231E]">
+                          <h3 className="text-[15.5px] font-semibold leading-snug text-[#17231E]">
                             {item.title}
                           </h3>
-                          <p className="mt-0.5 text-[13px] leading-[1.5] text-[#65736B]">
+                          <p className="mt-1 text-[14px] leading-[1.55] text-[#35443C]">
                             {item.description}
                           </p>
                         </div>
@@ -246,13 +246,13 @@ export default function AboutPage() {
               </div>
 
               {/* Anchored Bottom Staffing Action Strip */}
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E5DEC9] bg-[#FAF8F2] px-4 py-2.5">
-                <p className="text-[13px] font-medium text-[#17231E]">
+              <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DFD7C2] bg-[#FAF8F2] px-4 py-3">
+                <p className="text-[14px] font-medium text-[#17231E]">
                   Need trained promoters, hosts, or event crew for an upcoming campaign?
                 </p>
                 <Link
                   href="/request-a-quote"
-                  className="group inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#06452F] px-4 py-2 text-[12.5px] font-semibold text-[#FAF8F2] transition-colors hover:bg-[#053725]"
+                  className="group inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#06452F] px-4.5 py-2 text-[13px] font-semibold text-[#FAF8F2] transition-colors hover:bg-[#053725]"
                 >
                   <span>Book Manpower</span>
                   <ArrowUpRight

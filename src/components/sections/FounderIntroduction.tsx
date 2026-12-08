@@ -25,18 +25,18 @@ export function FounderIntroduction({ showStoryLink = true }: FounderIntroductio
       className="space-y-3 sm:space-y-3.5"
     >
       {/* Editorial Pull-Quote Highlight */}
-      <blockquote className="relative rounded-2xl border border-[#EAE5D7] bg-[#FAF9F5] p-3.5 sm:p-4">
+      <blockquote className="relative rounded-2xl border border-[#E2DCCB] bg-[#FAF9F5] p-4 sm:p-4.5">
         <Quote
-          className="mb-1.5 h-4 w-4 text-[#C6A13B] sm:h-5 sm:w-5"
-          strokeWidth={1.6}
+          className="mb-1.5 h-4 w-4 text-[#7A5E14] sm:h-5 sm:w-5"
+          strokeWidth={1.75}
           aria-hidden="true"
         />
-        <p className="font-editorial text-[17.5px] font-medium leading-[1.45] text-[#17231E] sm:text-[20px]">
+        <p className="font-editorial text-[18.5px] font-medium leading-[1.42] text-[#17231E] sm:text-[21px]">
           &ldquo;{founderData.summary}&rdquo;
         </p>
       </blockquote>
 
-      <p className="max-w-[60ch] text-[15.5px] leading-[1.7] text-[#65736B] sm:text-[16px]">
+      <p className="max-w-[62ch] text-[16px] leading-[1.65] text-[#2F3D36] sm:text-[16.5px]">
         Under the leadership of Rekha Pandre, Shre Dhruti Agency focuses on understanding every
         campaign&apos;s requirements, sourcing suitable personnel, and coordinating on-ground
         activities with reliability, thoughtful preparation, and professionalism.

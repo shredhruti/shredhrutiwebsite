@@ -74,7 +74,7 @@ export function FinalCtaSection({
               )}
             </h2>
 
-            <p className="mt-3.5 max-w-[54ch] text-[15.5px] leading-[1.65] text-[#65736B] sm:text-[16.5px]">
+            <p className="mt-3.5 max-w-[54ch] text-[16px] leading-[1.65] text-[#2F3D36] sm:text-[17px]">
               {description}
             </p>
           </div>

@@ -80,7 +80,7 @@ export function IndustryGrid() {
               />
 
               <div className="flex min-w-0 items-center gap-3.5">
-                <span className="font-editorial text-[16px] font-medium tabular-nums text-[#C6A13B] transition-colors group-hover:text-[#06452F]">
+                <span className="font-editorial text-[16px] font-medium tabular-nums text-[#7A5E14] transition-colors group-hover:text-[#06452F]">
                   {String(index + 1).padStart(2, '0')}
                 </span>
 
@@ -90,14 +90,14 @@ export function IndustryGrid() {
                   <h3 className="text-[15.5px] font-semibold leading-snug text-[#17231E] transition-colors group-hover:text-[#06452F] sm:text-[16px]">
                     {title}
                   </h3>
-                  <p className="mt-0.5 text-[13px] leading-snug text-[#65736B]">
+                  <p className="mt-0.5 text-[13.5px] leading-snug text-[#35443C]">
                     {supportingText}
                   </p>
                 </div>
               </div>
 
               <ArrowUpRight
-                className="h-4 w-4 shrink-0 text-[#65736B]/60 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#06452F]"
+                className="h-4 w-4 shrink-0 text-[#06452F]/70 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#06452F]"
                 aria-hidden="true"
               />
             </Link>

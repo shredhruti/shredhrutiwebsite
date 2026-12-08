@@ -32,9 +32,9 @@ export function FounderSection({
       />
 
       <Container className="relative z-10 px-5 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-center lg:gap-x-10 lg:gap-y-0">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[340px_1fr] lg:items-center lg:gap-x-10 lg:gap-y-0">
           {/* Header Block: Row 1 on mobile, Top-Right on desktop */}
-          <div className="order-1 lg:col-span-8 lg:col-start-5 lg:row-start-1 lg:self-end">
+          <div className="order-1 lg:col-start-2 lg:row-start-1 lg:self-end">
             <SectionEyebrow>MEET OUR FOUNDER</SectionEyebrow>
 
             <h2
@@ -43,19 +43,19 @@ export function FounderSection({
             >
               Driven by people.
               <br />
-              <em className="font-normal italic text-[#917221]">Defined by purpose.</em>
+              <em className="font-normal italic text-[#7A5E14]">Defined by purpose.</em>
             </h2>
 
             <div className="mt-2.5 h-[1.5px] w-12 bg-[#C6A13B]" aria-hidden="true" />
           </div>
 
           {/* Portrait Block: Row 2 on mobile, Full Left Column on desktop */}
-          <div className="order-2 lg:col-span-4 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-center">
+          <div className="order-2 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-center">
             <FounderPortrait />
           </div>
 
           {/* Introduction + Values + CTA Block: Row 3 on mobile, Bottom-Right on desktop */}
-          <div className="order-3 lg:col-span-8 lg:col-start-5 lg:row-start-2 lg:self-start lg:pt-2.5">
+          <div className="order-3 lg:col-start-2 lg:row-start-2 lg:self-start lg:pt-3">
             <FounderIntroduction showStoryLink={showStoryLink} />
           </div>
         </div>

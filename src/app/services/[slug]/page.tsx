@@ -75,28 +75,46 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
         eyebrow={service.title}
         title={service.headline}
         description={service.overview}
+        surface="emerald"
         image={serviceImage}
       >
-        <Button href={`/request-a-quote?service=${encodeURIComponent(service.title)}`} variant="primary">
+        <Link
+          href={`/request-a-quote?service=${encodeURIComponent(service.title)}`}
+          className="group inline-flex min-h-[42px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[#C6A13B] px-5 text-[13.5px] font-semibold text-[#06452F] shadow-sm transition-all duration-200 hover:bg-[#D5B24C] focus-visible:outline-2 focus-visible:outline-offset-4 sm:px-6"
+        >
           <span>{service.ctaLabel}</span>
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Button>
+          <ArrowRight
+            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
+        </Link>
+
+        <Link
+          href="/services"
+          className="group inline-flex min-h-[42px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/25 bg-white/[0.06] px-5 text-[13.5px] font-semibold text-[#FAF8F2] transition-colors hover:border-[#C6A13B] hover:text-[#DFC47B] focus-visible:outline-2 focus-visible:outline-offset-4"
+        >
+          <span>All Services</span>
+          <ArrowUpRight
+            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          />
+        </Link>
       </EditorialHero>
 
-      <section className="border-b border-[#E3E2DA] bg-white py-10 sm:py-12 lg:py-14">
+      <section className="border-b border-[#E3E2DA] bg-white py-6 sm:py-8 lg:py-9">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="space-y-8 lg:col-span-7">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
+            <div className="space-y-6 lg:col-span-7">
               <div>
                 <SectionEyebrow>Scope &amp; Formats</SectionEyebrow>
-                <h2 className="mt-2.5 font-editorial text-[clamp(1.65rem,2.6vw,2.25rem)] font-medium leading-[1.18] text-[#17231E]">
+                <h2 className="mt-2 font-editorial text-[clamp(1.65rem,2.6vw,2.25rem)] font-medium leading-[1.18] text-[#17231E]">
                   Potential campaign formats
                 </h2>
-                <p className="mt-2 text-[15px] text-[#65736B]">
+                <p className="mt-2 text-[15.5px] leading-[1.6] text-[#2F3D36]">
                   Formats are tailored to each project&apos;s brief, venue and audience requirements.
                 </p>
 
-                <div className="mt-5 overflow-hidden rounded-[10px] border border-[#E3E2DA] bg-[#E3E2DA]">
+                <div className="mt-4 overflow-hidden rounded-xl border border-[#DFD8C6] bg-[#DFD8C6]">
                   <ul className="grid grid-cols-1 gap-px sm:grid-cols-2">
                     {service.formats.map((format) => (
                       <li
@@ -114,26 +132,42 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
                 </div>
               </div>
 
-              <div className="border-t border-[#E3E2DA] pt-7">
-                <h2 className="font-editorial text-[clamp(1.5rem,2.4vw,2rem)] font-medium text-[#17231E]">
+              <div className="border-l-2 border-[#C6A13B] pl-4">
+                <h2 className="font-editorial text-[clamp(1.45rem,2.3vw,1.9rem)] font-medium text-[#17231E]">
                   Why it matters
                 </h2>
-                <p className="mt-2.5 text-[16px] leading-[1.68] text-[#65736B]">
+                <p className="mt-2 text-[15.5px] leading-[1.68] text-[#2F3D36]">
                   {service.whyItMatters}
                 </p>
               </div>
             </div>
 
             <div className="lg:col-span-5">
-              <div className="rounded-[12px] border border-[#E3E2DA] bg-[#FAF8F2] p-6 sm:p-8">
+              <div className="rounded-2xl border border-[#DFD7C2] bg-[#FAF8F2] p-6 sm:p-7">
                 <SectionEyebrow>Our Approach</SectionEyebrow>
-                <h2 className="mt-2.5 font-editorial text-[24px] font-medium text-[#17231E] sm:text-[26px]">
+                <h2 className="mt-2 font-editorial text-[24px] font-medium text-[#17231E] sm:text-[26px]">
                   Tailored to your brief
                 </h2>
-                <p className="mt-3 text-[15.5px] leading-[1.68] text-[#65736B]">
+                <p className="mt-2.5 text-[15.5px] leading-[1.65] text-[#2F3D36]">
                   {service.ourApproach}
                 </p>
-                <div className="mt-6">
+
+                <ul className="mt-5 space-y-2.5 border-t border-[#E5DFCF] pt-4 text-[14px] font-medium text-[#17231E]">
+                  <li className="flex items-center gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#7A5E14]" aria-hidden="true" />
+                    <span>Screened &amp; briefed brand promoters and hosts</span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#7A5E14]" aria-hidden="true" />
+                    <span>On-ground supervision &amp; shift coordination</span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#7A5E14]" aria-hidden="true" />
+                    <span>Tailored uniforms, scripts &amp; venue readiness</span>
+                  </li>
+                </ul>
+
+                <div className="mt-5">
                   <Button
                     href={`/request-a-quote?service=${encodeURIComponent(service.title)}`}
                     variant="primary"
@@ -150,16 +184,16 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
 
       {/* Related Work */}
       {relatedCampaigns.length > 0 ? (
-        <section className="border-b border-[#E3E2DA] bg-[#FAF9F5] py-10 sm:py-12 lg:py-14">
+        <section className="border-b border-[#E3E2DA] bg-[#FAF9F5] py-6 sm:py-8 lg:py-9">
           <Container>
             <SectionEyebrow>Related Work</SectionEyebrow>
-            <h2 className="mt-2.5 font-editorial text-[clamp(1.75rem,2.8vw,2.4rem)] font-medium leading-[1.15] text-[#17231E]">
+            <h2 className="mt-2 font-editorial text-[clamp(1.7rem,2.7vw,2.3rem)] font-medium leading-[1.15] text-[#17231E]">
               Campaigns in this discipline
             </h2>
-            <p className="mt-2 text-[15.5px] text-[#65736B]">
+            <p className="mt-1.5 text-[15.5px] text-[#2F3D36]">
               Supplied portfolio highlights demonstrating on-ground execution.
             </p>
-            <div className="mt-7 grid gap-6 md:grid-cols-2">
+            <div className="mt-5 grid gap-6 md:grid-cols-2">
               {relatedCampaigns.map((campaign) => (
                 <CampaignCard key={campaign.slug} campaign={campaign} />
               ))}
@@ -169,20 +203,20 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
       ) : null}
 
       {/* Related Services + FAQs */}
-      <section className="bg-white py-10 sm:py-12 lg:py-14">
+      <section className="border-b border-[#E3E2DA] bg-white py-6 sm:py-8 lg:py-9">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
             <div className="lg:col-span-5">
               <SectionEyebrow>Related Services</SectionEyebrow>
-              <h2 className="mt-2.5 font-editorial text-[clamp(1.65rem,2.6vw,2.2rem)] font-medium leading-[1.15] text-[#17231E]">
+              <h2 className="mt-2 font-editorial text-[clamp(1.6rem,2.5vw,2.1rem)] font-medium leading-[1.15] text-[#17231E]">
                 Explore complementary disciplines
               </h2>
-              <ul className="mt-5 divide-y divide-[#E3E2DA] overflow-hidden rounded-[10px] border border-[#E3E2DA]">
+              <ul className="mt-4 divide-y divide-[#E3E2DA] overflow-hidden rounded-xl border border-[#DFD8C6]">
                 {relatedServices.map((rel) => (
                   <li key={rel.slug}>
                     <Link
                       href={`/services/${rel.slug}`}
-                      className="group flex min-h-[52px] items-center justify-between bg-[#FAF9F5] px-4 py-3.5 text-[15px] font-medium text-[#17231E] transition-colors hover:bg-white hover:text-[#06452F]"
+                      className="group flex min-h-[52px] items-center justify-between bg-[#FAF9F5] px-4 py-3.5 text-[15px] font-semibold text-[#17231E] transition-colors hover:bg-white hover:text-[#06452F]"
                     >
                       <span>{rel.title}</span>
                       <ArrowUpRight
@@ -197,10 +231,10 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
 
             <div className="lg:col-span-7">
               <SectionEyebrow>Service FAQs</SectionEyebrow>
-              <h2 className="mt-2.5 font-editorial text-[clamp(1.65rem,2.6vw,2.2rem)] font-medium leading-[1.15] text-[#17231E]">
+              <h2 className="mt-2 font-editorial text-[clamp(1.6rem,2.5vw,2.1rem)] font-medium leading-[1.15] text-[#17231E]">
                 Common questions
               </h2>
-              <div className="mt-5">
+              <div className="mt-4">
                 <Accordion items={relevantFaqs} />
               </div>
             </div>

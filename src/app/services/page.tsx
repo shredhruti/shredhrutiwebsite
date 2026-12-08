@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { createPageMetadata } from '@/lib/metadata';
 import { PageHero } from '@/components/ui/PageHero';
 import { Container } from '@/components/ui/Container';
@@ -14,6 +14,12 @@ export const metadata = createPageMetadata({
   path: '/services',
 });
 
+const serviceHighlights = [
+  { label: '09', detail: 'Core promotional & staffing disciplines' },
+  { label: 'Trained Crew', detail: 'Brand-aligned promoters, hosts & field teams' },
+  { label: 'Pan-India', detail: 'Coordinated multi-city & retail execution' },
+] as const;
+
 export default function ServicesPage() {
   return (
     <>
@@ -23,6 +29,27 @@ export default function ServicesPage() {
         title="The right people for every brand experience."
         description="Explore staffing, promotional manpower, and on-ground coordination across nine core disciplines tailored to your campaign objectives."
         surface="emerald"
+        rightSlot={
+          <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-5 backdrop-blur-md">
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#DFC47B]">
+              Service &amp; Manpower Coverage
+            </p>
+            <ul className="mt-3.5 divide-y divide-white/10">
+              {serviceHighlights.map((item) => (
+                <li key={item.label} className="flex items-start gap-3 py-2.5 first:pt-0 last:pb-0">
+                  <CheckCircle2
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#DFC47B]"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="text-[14.5px] font-semibold text-[#FAF8F2]">{item.label}</p>
+                    <p className="text-[13px] leading-snug text-[#FAF8F2]/80">{item.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        }
       >
         <div className="flex flex-wrap items-center gap-3">
           <Link
@@ -49,7 +76,7 @@ export default function ServicesPage() {
         </div>
       </PageHero>
 
-      <section className="border-b border-[#E3E2DA] bg-[#FAF9F5] py-6 sm:py-8 lg:py-9">
+      <section className="border-b border-[#E3E2DA] bg-[#FAF9F5] py-5 sm:py-6 lg:py-7">
         <Container className="px-5 sm:px-6 lg:px-10">
           <ServicesEditorialGrid />
         </Container>

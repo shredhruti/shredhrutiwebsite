@@ -34,13 +34,13 @@ export function LeadershipValues() {
           className="flex items-start gap-2.5 py-2.5 first:pt-0 last:pb-0 sm:px-4 sm:py-0 sm:first:pl-0 sm:last:pr-0"
         >
           <Icon
-            className="mt-0.5 h-[17px] w-[17px] shrink-0 text-[#917221]"
-            strokeWidth={1.7}
+            className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[#7A5E14]"
+            strokeWidth={1.8}
             aria-hidden="true"
           />
           <div className="min-w-0">
-            <p className="text-[13.5px] font-semibold leading-snug text-[#17231E]">{label}</p>
-            <p className="mt-0.5 text-[12px] leading-snug text-[#65736B]">{detail}</p>
+            <p className="text-[15px] font-semibold leading-snug text-[#17231E]">{label}</p>
+            <p className="mt-0.5 text-[13.5px] leading-snug text-[#3B4A42]">{detail}</p>
           </div>
         </li>
       ))}

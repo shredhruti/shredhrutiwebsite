@@ -28,17 +28,17 @@ export function CampaignPortfolioClient({
       <div
         role="group"
         aria-label="Filter campaigns by category"
-        className="flex flex-wrap gap-2 border-b border-[var(--border-default)] pb-6"
+        className="flex flex-wrap gap-2 border-b border-[#E3E2DA] pb-5"
       >
         <button
           type="button"
           onClick={() => setSelectedCategory('All')}
           aria-pressed={selectedCategory === 'All'}
           className={cn(
-            'min-h-[44px] rounded-[var(--radius-md)] border px-4 py-2 text-sm font-medium transition-colors',
+            'min-h-[42px] rounded-full border px-4 py-1.5 text-[13.5px] font-semibold transition-colors',
             selectedCategory === 'All'
-              ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white'
-              : 'border-[var(--border-default)] bg-white text-[var(--text-primary)] hover:border-[var(--brand-primary)]'
+              ? 'border-[#06452F] bg-[#06452F] text-[#FAF8F2]'
+              : 'border-[#DCD6C6] bg-[#FAF9F5] text-[#17231E] hover:border-[#06452F]'
           )}
         >
           All Campaigns ({campaigns.length})
@@ -52,10 +52,10 @@ export function CampaignPortfolioClient({
               onClick={() => setSelectedCategory(category)}
               aria-pressed={isActive}
               className={cn(
-                'min-h-[44px] rounded-[var(--radius-md)] border px-4 py-2 text-sm font-medium transition-colors',
+                'min-h-[42px] rounded-full border px-4 py-1.5 text-[13.5px] font-semibold transition-colors',
                 isActive
-                  ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white'
-                  : 'border-[var(--border-default)] bg-white text-[var(--text-primary)] hover:border-[var(--brand-primary)]'
+                  ? 'border-[#06452F] bg-[#06452F] text-[#FAF8F2]'
+                  : 'border-[#DCD6C6] bg-[#FAF9F5] text-[#17231E] hover:border-[#06452F]'
               )}
             >
               {category}
@@ -66,18 +66,18 @@ export function CampaignPortfolioClient({
 
       {/* Results */}
       {filtered.length === 0 ? (
-        <div className="mt-10 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--background-warm)] p-10 text-center">
-          <p className="font-editorial text-xl text-[var(--text-heading)]">
+        <div className="mt-7 rounded-2xl border border-[#E3E2DA] bg-[#FAF9F5] p-8 text-center">
+          <p className="font-editorial text-xl text-[#17231E]">
             No campaigns match this filter.
           </p>
-          <div className="mt-5">
+          <div className="mt-4">
             <Button type="button" variant="secondary" onClick={() => setSelectedCategory('All')}>
               View All Campaigns
             </Button>
           </div>
         </div>
       ) : (
-        <div className="mt-10 grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-7 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((campaign) => (
             <CampaignCard key={campaign.slug} campaign={campaign} variant="compact" />
           ))}
