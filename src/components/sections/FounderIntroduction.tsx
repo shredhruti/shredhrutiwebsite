@@ -6,10 +6,14 @@ import { ArrowUpRight, Quote } from 'lucide-react';
 import { founderData } from '@/data/founder';
 import { LeadershipValues } from '@/components/sections/LeadershipValues';
 
+interface FounderIntroductionProps {
+  showStoryLink?: boolean;
+}
+
 /**
- * Founder introduction pull-quote, leadership narrative, value tiles, and dual CTAs.
+ * Founder introduction pull-quote, leadership narrative, and value strip.
  */
-export function FounderIntroduction() {
+export function FounderIntroduction({ showStoryLink = true }: FounderIntroductionProps) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -40,18 +44,20 @@ export function FounderIntroduction() {
 
       <LeadershipValues />
 
-      <div className="pt-0.5">
-        <Link
-          href="/founder"
-          className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#06452F] px-6 text-[14px] font-semibold text-[#FAF8F2] shadow-sm transition-all duration-200 hover:bg-[#053725] focus-visible:outline-2 focus-visible:outline-offset-4"
-        >
-          <span>Discover Her Story</span>
-          <ArrowUpRight
-            className="h-4 w-4 text-[#C6A13B] transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            aria-hidden="true"
-          />
-        </Link>
-      </div>
+      {showStoryLink ? (
+        <div className="pt-0.5">
+          <Link
+            href="/founder"
+            className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#06452F] px-6 text-[14px] font-semibold text-[#FAF8F2] shadow-sm transition-all duration-200 hover:bg-[#053725] focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            <span>Discover Her Story</span>
+            <ArrowUpRight
+              className="h-4 w-4 text-[#C6A13B] transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </Link>
+        </div>
+      ) : null}
     </motion.div>
   );
 }

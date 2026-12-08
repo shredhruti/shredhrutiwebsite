@@ -3,17 +3,27 @@ import { SectionEyebrow } from '@/components/ui/SectionEyebrow';
 import { FounderPortrait } from '@/components/sections/FounderPortrait';
 import { FounderIntroduction } from '@/components/sections/FounderIntroduction';
 
+interface FounderSectionProps {
+  showStoryLink?: boolean;
+  surface?: 'white' | 'warm';
+}
+
 /**
- * "The Founder Editorial" homepage section.
+ * "The Founder Editorial" section.
  * Asymmetric luxury magazine spread featuring a natural-colour portrait with
- * deep-emerald signature nameplate on the left, and an editorial pull-quote,
- * value tiles, and dual CTAs on the right.
+ * deep-emerald signature nameplate on the left, and an editorial pull-quote
+ * and leadership values on the right.
  */
-export function FounderSection() {
+export function FounderSection({
+  showStoryLink = true,
+  surface = 'white',
+}: FounderSectionProps) {
   return (
     <section
       aria-labelledby="founder-editorial-heading"
-      className="relative overflow-hidden border-b border-[#E3E2DA] bg-white py-5 sm:py-7 lg:py-8"
+      className={`relative overflow-hidden border-b border-[#E3E2DA] py-6 sm:py-8 lg:py-9 ${
+        surface === 'warm' ? 'bg-[#FAF9F5]' : 'bg-white'
+      }`}
     >
       {/* Subtle warm radial glow behind the portrait stage */}
       <div
@@ -46,7 +56,7 @@ export function FounderSection() {
 
           {/* Introduction + Values + CTA Block: Row 3 on mobile, Bottom-Right on desktop */}
           <div className="order-3 lg:col-span-7 lg:col-start-6 lg:row-start-2 lg:self-start lg:pt-4">
-            <FounderIntroduction />
+            <FounderIntroduction showStoryLink={showStoryLink} />
           </div>
         </div>
       </Container>
