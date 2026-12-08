@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useReducedMotion } from 'motion/react';
+import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import type { CampaignItem } from '@/types';
@@ -85,7 +85,7 @@ function MarqueeCard({
  * visibility pause, and full reduced-motion support.
  */
 export function CampaignMarquee({ campaigns }: CampaignMarqueeProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = usePrefersReducedMotion();
 
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);

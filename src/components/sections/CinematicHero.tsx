@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { useReducedMotion } from 'motion/react';
+import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
 import { ArrowRight, Pause, Play } from 'lucide-react';
 import { companyData } from '@/data/company';
 import { heroSlides } from '@/data/heroSlides';
@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils';
 const AUTOPLAY_INTERVAL_MS = 6500;
 
 export function CinematicHero() {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = usePrefersReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
 
   const [activeIndex, setActiveIndex] = useState(0);

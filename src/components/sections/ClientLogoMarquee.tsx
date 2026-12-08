@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useReducedMotion } from 'motion/react';
+import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
 import { ArrowUpRight } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { clientLogoMarks, type ClientLogoMark } from '@/data/clients';
@@ -80,7 +80,7 @@ export function ClientLogoMarquee({
   showSectionIntro = false,
   showFooterCta = false,
 }: ClientLogoMarqueeProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = usePrefersReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
   const primaryGroupRef = useRef<HTMLDivElement>(null);
 
