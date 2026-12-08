@@ -10,6 +10,7 @@
     "lint": "eslint src tests",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write \"src/**/*.{ts,tsx,css,md}\" \"tests/**/*.ts\"",
+    "seo:check": "playwright test tests/seo-regression.spec.ts",
     "test": "playwright test"
   },
   "dependencies": {
