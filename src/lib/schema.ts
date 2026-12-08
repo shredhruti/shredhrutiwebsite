@@ -149,10 +149,16 @@ export function buildArticleSchema({
   headline,
   description,
   path,
+  datePublished,
+  dateModified,
+  authorName,
 }: {
   headline: string;
   description: string;
   path: string;
+  datePublished?: string;
+  dateModified?: string;
+  authorName?: string;
 }) {
   const url = getCanonicalUrl(path);
   return {
@@ -162,9 +168,12 @@ export function buildArticleSchema({
     headline,
     description,
     inLanguage: 'en-IN',
-    author: {
-      '@id': SCHEMA_IDS.organization,
-    },
+    ...(datePublished ? { datePublished } : {}),
+    ...(dateModified ? { dateModified } : {}),
+    author:
+      authorName === 'Rekha Pandre'
+        ? { '@id': SCHEMA_IDS.founder }
+        : { '@id': SCHEMA_IDS.organization },
     publisher: {
       '@id': SCHEMA_IDS.organization,
     },

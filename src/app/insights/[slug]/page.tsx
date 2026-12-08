@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, CheckCircle2 } from 'lucide-react';
-import { getInsightBySlug, insightsData } from '@/data/insights';
+import { getInsightBySlug, publishedInsights } from '@/data/insights';
 import { getServiceBySlug } from '@/data/services';
 import { createPageMetadata } from '@/lib/metadata';
 import {
@@ -21,7 +21,7 @@ interface InsightDetailProps {
 }
 
 export async function generateStaticParams() {
-  return insightsData.map((article) => ({ slug: article.slug }));
+  return publishedInsights.map((article) => ({ slug: article.slug }));
 }
 
 export async function generateMetadata({ params }: InsightDetailProps): Promise<Metadata> {
@@ -60,6 +60,9 @@ export default async function InsightDetailPage({ params }: InsightDetailProps) 
             headline: article.title,
             description: article.seoDescription,
             path: `/insights/${article.slug}`,
+            datePublished: article.publishedAt,
+            dateModified: article.updatedAt ?? article.publishedAt,
+            authorName: article.authorName,
           }),
           buildBreadcrumbSchema([
             { label: 'Home', href: '/' },
@@ -79,6 +82,26 @@ export default async function InsightDetailPage({ params }: InsightDetailProps) 
         title={article.title}
         description={article.summary}
         surface="emerald"
+        rightSlot={
+          <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-5 backdrop-blur-md">
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#DFC47B]">
+              Editorial Byline
+            </p>
+            <p className="mt-2 text-[14px] font-semibold text-white">
+              {article.authorUrl ? (
+                <Link href={article.authorUrl} className="underline-offset-2 hover:underline">
+                  {article.authorName}
+                </Link>
+              ) : (
+                article.authorName
+              )}
+            </p>
+            <p className="text-[12.5px] text-[#FAF8F2]/80">{article.authorRole}</p>
+            <p className="mt-2 text-[12px] text-[#FAF8F2]/75">
+              Published <time dateTime={article.publishedAt}>{article.publishedAt}</time>
+            </p>
+          </div>
+        }
       />
 
       <section className="border-b border-[#E3E2DA] bg-white py-6 sm:py-8 lg:py-10">

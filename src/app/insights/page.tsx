@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight, BookOpen } from 'lucide-react';
-import { insightsData } from '@/data/insights';
+import { publishedInsights } from '@/data/insights';
 import { createPageMetadata } from '@/lib/metadata';
 import { buildBreadcrumbSchema, buildWebPageSchema } from '@/lib/schema';
 import { JsonLd } from '@/components/seo/json-ld';
@@ -63,7 +63,7 @@ export default function InsightsPage() {
       <section className="border-b border-[#E3E2DA] bg-white py-6 sm:py-8 lg:py-10">
         <Container>
           <div className="grid gap-6 md:grid-cols-3">
-            {insightsData.map((article) => (
+            {publishedInsights.map((article) => (
               <Link
                 key={article.slug}
                 href={`/insights/${article.slug}`}
@@ -86,6 +86,10 @@ export default function InsightsPage() {
 
                   <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#2F3D36]">
                     {article.summary}
+                  </p>
+                  <p className="mt-3 text-[12px] font-medium text-[#43524A]">
+                    By {article.authorName} ·{' '}
+                    <time dateTime={article.publishedAt}>{article.publishedAt}</time>
                   </p>
                 </div>
 

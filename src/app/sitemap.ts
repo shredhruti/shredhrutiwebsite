@@ -4,7 +4,7 @@ import { servicesData } from '@/data/services';
 import { serviceImageMap } from '@/data/serviceImages';
 import { industriesData } from '@/data/industries';
 import { campaignsData } from '@/data/campaigns';
-import { insightsData } from '@/data/insights';
+import { publishedInsights } from '@/data/insights';
 
 const DYNAMIC_CONTENT_DATES = {
   services: '2026-12-09',
@@ -47,9 +47,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(campaign.imageSrc ? { images: [`${SITE_CONFIG.siteUrl}${campaign.imageSrc}`] } : {}),
   }));
 
-  const insightEntries: MetadataRoute.Sitemap = insightsData.map((article) => ({
+  const insightEntries: MetadataRoute.Sitemap = publishedInsights.map((article) => ({
     url: getCanonicalUrl(`/insights/${article.slug}`),
-    lastModified: DYNAMIC_CONTENT_DATES.insights,
+    lastModified: article.updatedAt ?? article.publishedAt ?? DYNAMIC_CONTENT_DATES.insights,
   }));
 
   return [

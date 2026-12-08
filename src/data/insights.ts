@@ -3,6 +3,11 @@ import type { InsightArticle } from '@/types';
 export const insightsData: InsightArticle[] = [
   {
     slug: 'how-to-plan-brand-activation-in-india',
+    status: 'published',
+    publishedAt: '2026-12-09',
+    authorName: 'Rekha Pandre',
+    authorRole: 'Founder & Brand Activation Consultant',
+    authorUrl: '/founder',
     title: 'How to Plan an On-Ground Brand Activation & Staffing Brief in India',
     seoTitle: 'How to Plan a Brand Activation & Staffing Brief | Shre Dhruti Agency',
     seoDescription:
@@ -39,6 +44,11 @@ export const insightsData: InsightArticle[] = [
   },
   {
     slug: 'retail-product-sampling-execution-guide',
+    status: 'published',
+    publishedAt: '2026-12-09',
+    authorName: 'Rekha Pandre',
+    authorRole: 'Founder & Brand Activation Consultant',
+    authorUrl: '/founder',
     title: 'In-Store Retail Product Sampling: Execution, Hygiene & Shopper Engagement',
     seoTitle: 'In-Store Retail Product Sampling Execution Guide | Shre Dhruti Agency',
     seoDescription:
@@ -70,6 +80,11 @@ export const insightsData: InsightArticle[] = [
   },
   {
     slug: 'exhibition-staffing-and-lookwalker-btl-guide',
+    status: 'published',
+    publishedAt: '2026-12-09',
+    authorName: 'Rekha Pandre',
+    authorRole: 'Founder & Brand Activation Consultant',
+    authorUrl: '/founder',
     title: 'Exhibition Booth Staffing & Outdoor Lookwalker Campaigns: Operational Checklist',
     seoTitle: 'Exhibition Staffing & Lookwalker BTL Guide | Shre Dhruti Agency',
     seoDescription:
@@ -104,6 +119,114 @@ export const insightsData: InsightArticle[] = [
   },
 ];
 
+export const publishedInsights = insightsData.filter(
+  (article) => article.status === 'published',
+);
+
 export function getInsightBySlug(slug: string): InsightArticle | undefined {
-  return insightsData.find((article) => article.slug === slug);
+  return publishedInsights.find((article) => article.slug === slug);
 }
+
+/**
+ * High-priority B2B editorial drafts prepared for client review and sign-off.
+ * These remain excluded from live routes, generateStaticParams, and sitemap.xml
+ * until approved and promoted to status: 'published' in insightsData.
+ */
+export const draftInsightsForApproval: InsightArticle[] = [
+  {
+    slug: 'how-to-choose-event-staffing-agency-india',
+    status: 'draft',
+    publishedAt: '2026-12-15',
+    authorName: 'Rekha Pandre',
+    authorRole: 'Founder & Brand Activation Consultant',
+    authorUrl: '/founder',
+    title: 'How to Choose an Event Staffing Agency in India: A B2B Procurement Checklist',
+    seoTitle: 'How to Choose an Event Staffing Agency in India | Shre Dhruti Agency',
+    seoDescription:
+      'A practical B2B procurement checklist for marketing and event teams evaluating event staffing agencies across Indian cities.',
+    category: 'Event Staffing',
+    readTime: '6 min read',
+    summary:
+      'Key operational, briefing, supervision, and multi-city coordination criteria corporate buyers should verify before appointing an event staffing partner in India.',
+    sections: [
+      {
+        heading: '1. Verify Local Talent Sourcing vs Sub-Contracting Chains',
+        body: 'Ask how promoters, brand ambassadors, and emcees are sourced in each city and who conducts pre-event briefings and attendance checks.',
+        bullets: [
+          'Confirm city-level supervisor accountability on show days',
+          'Clarify replacement protocols for last-minute drop-outs',
+          'Align grooming, uniform, and language proficiency requirements upfront',
+        ],
+      },
+      {
+        heading: '2. Evaluate Reporting Discipline and Field Accountability',
+        body: 'Reliable event staffing partners provide structured shift handovers, photo/attendance logs, and clear escalation paths during live activations.',
+      },
+    ],
+    relatedServiceSlugs: [
+      'event-staffing-promotional-manpower',
+      'corporate-events-exhibitions',
+    ],
+  },
+  {
+    slug: 'how-to-organise-in-store-promotional-campaign',
+    status: 'draft',
+    publishedAt: '2026-12-22',
+    authorName: 'Rekha Pandre',
+    authorRole: 'Founder & Brand Activation Consultant',
+    authorUrl: '/founder',
+    title: 'How to Organise an In-Store Promotional Campaign Across Modern Trade & Malls',
+    seoTitle: 'How to Organise an In-Store Promotional Campaign | Shre Dhruti Agency',
+    seoDescription:
+      'Step-by-step framework for planning retail permissions, kiosk placement, promoter scripts, and stock coordination for in-store promotions.',
+    category: 'Retail Activation',
+    readTime: '6 min read',
+    summary:
+      'A structured operational guide covering store permissions, weekend footfall scheduling, promoter training, and stock reconciliation for Indian retail campaigns.',
+    sections: [
+      {
+        heading: '1. Secure Store Permissions and Kiosk Specifications Early',
+        body: 'Modern trade chains and malls enforce strict timing, power, and branding guidelines that must be cleared before crew deployment.',
+      },
+      {
+        heading: '2. Match Shift Timings to Peak Retail Footfall',
+        body: 'Structuring promoter shifts around evening and weekend shopping peaks improves engagement efficiency and reduces idle hours.',
+      },
+    ],
+    relatedServiceSlugs: [
+      'mall-kiosk-activations',
+      'retail-in-store-promotions',
+      'product-sampling-campaigns',
+    ],
+  },
+  {
+    slug: 'what-to-consider-before-hiring-promotional-staff',
+    status: 'draft',
+    publishedAt: '2026-12-29',
+    authorName: 'Rekha Pandre',
+    authorRole: 'Founder & Brand Activation Consultant',
+    authorUrl: '/founder',
+    title: 'What Businesses Should Consider Before Hiring Promotional Staff',
+    seoTitle: 'Before Hiring Promotional Staff: B2B Checklist | Shre Dhruti Agency',
+    seoDescription:
+      'Essential considerations for brand managers before hiring promotional manpower: briefing depth, regional language fit, supervision, and compliance.',
+    category: 'Promotional Manpower',
+    readTime: '5 min read',
+    summary:
+      'Avoid common BTL staffing pitfalls by aligning brand scripts, regional language fluency, supervisor ratios, and daily reporting standards before launch.',
+    sections: [
+      {
+        heading: '1. Define the Exact On-Ground Role Beyond Headcount',
+        body: 'Product demonstration, lead capture, crowd management, and sampling require different skill profiles and briefing depth.',
+      },
+      {
+        heading: '2. Build Supervisor-to-Promoter Ratios Into the Plan',
+        body: 'On-site supervision ensures consistent brand representation, punctuality, and accurate end-of-day stock and lead reporting.',
+      },
+    ],
+    relatedServiceSlugs: [
+      'event-staffing-promotional-manpower',
+      'btl-marketing-campaigns',
+    ],
+  },
+];

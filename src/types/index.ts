@@ -46,8 +46,16 @@ export interface InsightSection {
   bullets?: string[];
 }
 
+export type InsightStatus = 'published' | 'draft';
+
 export interface InsightArticle {
   slug: string;
+  status: InsightStatus;
+  publishedAt: string;
+  updatedAt?: string;
+  authorName: string;
+  authorRole: string;
+  authorUrl?: string;
   title: string;
   seoTitle: string;
   seoDescription: string;
