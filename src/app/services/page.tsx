@@ -48,6 +48,23 @@ export default function ServicesPage() {
                 </li>
               ))}
             </ul>
+            <div className="mt-3 border-t border-white/10 pt-3 text-[12.5px] text-[#FAF8F2]/85">
+              Active across{' '}
+              <Link
+                href="/service-areas/hyderabad-telangana"
+                className="font-semibold text-[#DFC47B] underline-offset-2 hover:underline"
+              >
+                Hyderabad &amp; Telangana
+              </Link>{' '}
+              and{' '}
+              <Link
+                href="/service-areas"
+                className="font-semibold text-[#DFC47B] underline-offset-2 hover:underline"
+              >
+                Pan-India markets
+              </Link>
+              .
+            </div>
           </div>
         }
       >

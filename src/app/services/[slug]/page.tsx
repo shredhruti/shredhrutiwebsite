@@ -201,12 +201,19 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
                 </div>
 
                 <p className="mt-3.5 text-center text-[13px] font-medium text-[#35443C]">
-                  Coordinated across Hyderabad &amp; major Indian cities ·{' '}
+                  Coordinated across{' '}
+                  <Link
+                    href="/service-areas/hyderabad-telangana"
+                    className="font-semibold text-[#06452F] underline-offset-2 hover:underline"
+                  >
+                    Hyderabad &amp; Telangana
+                  </Link>{' '}
+                  and major Indian cities ·{' '}
                   <Link
                     href="/service-areas"
                     className="font-semibold text-[#06452F] underline-offset-2 hover:underline"
                   >
-                    View Coverage
+                    Pan-India Coverage
                   </Link>
                 </p>
               </div>
