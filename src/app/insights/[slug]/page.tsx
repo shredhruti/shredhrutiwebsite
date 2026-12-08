@@ -4,8 +4,13 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { getInsightBySlug, insightsData } from '@/data/insights';
 import { getServiceBySlug } from '@/data/services';
-import { siteConfig } from '@/config/site';
-import { buildBreadcrumbJsonLd, createPageMetadata, serializeJsonLd } from '@/lib/metadata';
+import { createPageMetadata } from '@/lib/metadata';
+import {
+  buildArticleSchema,
+  buildBreadcrumbSchema,
+  buildWebPageSchema,
+} from '@/lib/schema';
+import { JsonLd } from '@/components/seo/json-ld';
 import { PageHero } from '@/components/ui/PageHero';
 import { Container } from '@/components/ui/Container';
 import { SectionEyebrow } from '@/components/ui/SectionEyebrow';
@@ -42,39 +47,26 @@ export default async function InsightDetailPage({ params }: InsightDetailProps) 
     .map((s) => getServiceBySlug(s))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
-  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { label: 'Home', href: '/' },
-    { label: 'Insights', href: '/insights' },
-    { label: article.title },
-  ]);
-
-  const articleJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: article.title,
-    description: article.seoDescription,
-    author: {
-      '@type': 'Organization',
-      name: siteConfig.brandName,
-      url: siteConfig.siteUrl,
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: siteConfig.brandName,
-      url: siteConfig.siteUrl,
-    },
-    mainEntityOfPage: `${siteConfig.siteUrl}/insights/${article.slug}`,
-  };
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
+      <JsonLd
+        data={[
+          buildWebPageSchema({
+            path: `/insights/${article.slug}`,
+            name: article.seoTitle,
+            description: article.seoDescription,
+          }),
+          buildArticleSchema({
+            headline: article.title,
+            description: article.seoDescription,
+            path: `/insights/${article.slug}`,
+          }),
+          buildBreadcrumbSchema([
+            { label: 'Home', href: '/' },
+            { label: 'Insights', href: '/insights' },
+            { label: article.title },
+          ]),
+        ]}
       />
 
       <PageHero

@@ -2,13 +2,9 @@ import type { Metadata } from 'next';
 import { Manrope, Playfair_Display } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { siteConfig } from '@/config/site';
-import {
-  SITE_CONFIG,
-  buildOrganizationJsonLd,
-  buildWebSiteJsonLd,
-  constructMetadata,
-  serializeJsonLd,
-} from '@/lib/metadata';
+import { SITE_CONFIG, constructMetadata } from '@/lib/metadata';
+import { buildOrganizationSchema, buildWebSiteSchema } from '@/lib/schema';
+import { JsonLd } from '@/components/seo/json-ld';
 import { Header } from '@/components/navigation/Header';
 import { Footer } from '@/components/layout/Footer';
 import { CookieConsentBanner } from '@/components/layout/CookieConsentBanner';
@@ -43,9 +39,6 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  const orgJsonLd = buildOrganizationJsonLd();
-  const webSiteJsonLd = buildWebSiteJsonLd();
-
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${playfair.variable} ${manrope.variable}`}>
       <body className="flex min-h-screen flex-col bg-[var(--background)] text-[var(--text-primary)]">
@@ -55,14 +48,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Skip to main content
         </a>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(orgJsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(webSiteJsonLd) }}
-        />
+        <JsonLd data={[buildOrganizationSchema(), buildWebSiteSchema()]} />
         <Header />
         <main id="main-content" className="flex-1">
           {children}

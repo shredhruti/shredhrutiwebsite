@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { ArrowUpRight, BookOpen } from 'lucide-react';
 import { insightsData } from '@/data/insights';
-import { buildBreadcrumbJsonLd, createPageMetadata, serializeJsonLd } from '@/lib/metadata';
+import { createPageMetadata } from '@/lib/metadata';
+import { buildBreadcrumbSchema, buildWebPageSchema } from '@/lib/schema';
+import { JsonLd } from '@/components/seo/json-ld';
 import { PageHero } from '@/components/ui/PageHero';
 import { Container } from '@/components/ui/Container';
 import { FinalCtaSection } from '@/components/sections/FinalCtaSection';
@@ -14,16 +16,21 @@ export const metadata = createPageMetadata({
 });
 
 export default function InsightsPage() {
-  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { label: 'Home', href: '/' },
-    { label: 'Insights & Guides' },
-  ]);
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
+      <JsonLd
+        data={[
+          buildWebPageSchema({
+            path: '/insights',
+            name: 'B2B Activation & Staffing Insights | Shre Dhruti Agency',
+            description:
+              'Practical guides on planning brand activations, retail product sampling, exhibition staffing, and outdoor BTL campaigns in India.',
+          }),
+          buildBreadcrumbSchema([
+            { label: 'Home', href: '/' },
+            { label: 'Insights & Guides' },
+          ]),
+        ]}
       />
 
       <PageHero

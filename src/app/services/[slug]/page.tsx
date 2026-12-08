@@ -7,12 +7,13 @@ import { getIndustryBySlug } from '@/data/industries';
 import { serviceImageMap } from '@/data/serviceImages';
 import { getCampaignBySlug } from '@/data/campaigns';
 import { faqsData } from '@/data/faqs';
+import { createPageMetadata } from '@/lib/metadata';
 import {
-  buildBreadcrumbJsonLd,
-  buildServiceJsonLd,
-  createPageMetadata,
-  serializeJsonLd,
-} from '@/lib/metadata';
+  buildBreadcrumbSchema,
+  buildServiceSchema,
+  buildWebPageSchema,
+} from '@/lib/schema';
+import { JsonLd } from '@/components/seo/json-ld';
 import { EditorialHero } from '@/components/ui/EditorialHero';
 import { Container } from '@/components/ui/Container';
 import { SectionEyebrow } from '@/components/ui/SectionEyebrow';
@@ -64,27 +65,27 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
 
   const relevantFaqs = faqsData.slice(0, 4);
   const serviceImage = serviceImageMap[service.slug];
-  const serviceJsonLd = buildServiceJsonLd(
-    service.title,
-    service.seoDescription,
-    `/services/${service.slug}`
-  );
-
-  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { label: 'Home', href: '/' },
-    { label: 'Services', href: '/services' },
-    { label: service.title },
-  ]);
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(serviceJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
+      <JsonLd
+        data={[
+          buildWebPageSchema({
+            path: `/services/${service.slug}`,
+            name: service.seoTitle,
+            description: service.seoDescription,
+          }),
+          buildServiceSchema({
+            name: service.title,
+            description: service.seoDescription,
+            path: `/services/${service.slug}`,
+          }),
+          buildBreadcrumbSchema([
+            { label: 'Home', href: '/' },
+            { label: 'Services', href: '/services' },
+            { label: service.title },
+          ]),
+        ]}
       />
 
       <EditorialHero

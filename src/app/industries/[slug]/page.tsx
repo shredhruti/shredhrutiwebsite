@@ -4,11 +4,9 @@ import { notFound } from 'next/navigation';
 import { ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { getIndustryBySlug, industriesData } from '@/data/industries';
 import { getCampaignBySlug } from '@/data/campaigns';
-import {
-  buildBreadcrumbJsonLd,
-  createPageMetadata,
-  serializeJsonLd,
-} from '@/lib/metadata';
+import { createPageMetadata } from '@/lib/metadata';
+import { buildBreadcrumbSchema, buildWebPageSchema } from '@/lib/schema';
+import { JsonLd } from '@/components/seo/json-ld';
 import { PageHero } from '@/components/ui/PageHero';
 import { Container } from '@/components/ui/Container';
 import { SectionEyebrow } from '@/components/ui/SectionEyebrow';
@@ -48,17 +46,21 @@ export default async function IndustryDetailPage({ params }: IndustryDetailProps
     .map((cSlug) => getCampaignBySlug(cSlug))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
 
-  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { label: 'Home', href: '/' },
-    { label: 'Industries', href: '/industries' },
-    { label: industry.title },
-  ]);
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
+      <JsonLd
+        data={[
+          buildWebPageSchema({
+            path: `/industries/${industry.slug}`,
+            name: industry.seoTitle,
+            description: industry.seoDescription,
+          }),
+          buildBreadcrumbSchema([
+            { label: 'Home', href: '/' },
+            { label: 'Industries', href: '/industries' },
+            { label: industry.title },
+          ]),
+        ]}
       />
       <PageHero
         breadcrumbs={[

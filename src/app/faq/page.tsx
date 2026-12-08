@@ -1,5 +1,7 @@
 import { faqsData } from '@/data/faqs';
-import { buildFaqJsonLd, createPageMetadata, serializeJsonLd } from '@/lib/metadata';
+import { createPageMetadata } from '@/lib/metadata';
+import { buildFaqSchema, buildWebPageSchema } from '@/lib/schema';
+import { JsonLd } from '@/components/seo/json-ld';
 import { PageHero } from '@/components/ui/PageHero';
 import { Container } from '@/components/ui/Container';
 import { Accordion } from '@/components/ui/Accordion';
@@ -14,13 +16,18 @@ export const metadata = createPageMetadata({
 });
 
 export default function FaqPage() {
-  const faqJsonLd = buildFaqJsonLd(faqsData);
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }}
+      <JsonLd
+        data={[
+          buildWebPageSchema({
+            path: '/faq',
+            name: 'Frequently Asked Questions | Shre Dhruti Agency',
+            description:
+              'Learn about promotional staffing, brand activations, quote enquiries and joining our team.',
+          }),
+          buildFaqSchema(faqsData),
+        ]}
       />
       <PageHero
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'FAQ' }]}

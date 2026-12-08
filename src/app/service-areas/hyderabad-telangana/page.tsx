@@ -1,10 +1,8 @@
 import Link from 'next/link';
 import { ArrowUpRight, CheckCircle2, MapPin } from 'lucide-react';
-import {
-  buildBreadcrumbJsonLd,
-  createPageMetadata,
-  serializeJsonLd,
-} from '@/lib/metadata';
+import { createPageMetadata } from '@/lib/metadata';
+import { buildBreadcrumbSchema, buildWebPageSchema } from '@/lib/schema';
+import { JsonLd } from '@/components/seo/json-ld';
 import { PageHero } from '@/components/ui/PageHero';
 import { Container } from '@/components/ui/Container';
 import { SectionEyebrow } from '@/components/ui/SectionEyebrow';
@@ -79,17 +77,22 @@ const telanganaMarkets = [
 ] as const;
 
 export default function HyderabadTelanganaPage() {
-  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { label: 'Home', href: '/' },
-    { label: 'Service Areas', href: '/service-areas' },
-    { label: 'Hyderabad & Telangana' },
-  ]);
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
+      <JsonLd
+        data={[
+          buildWebPageSchema({
+            path: '/service-areas/hyderabad-telangana',
+            name: 'Hyderabad & Telangana Brand Activations | Shre Dhruti Agency',
+            description:
+              'Promotional staffing, BTL lookwalkers, corporate event crew, and retail activations across Hyderabad and Telangana.',
+          }),
+          buildBreadcrumbSchema([
+            { label: 'Home', href: '/' },
+            { label: 'Service Areas', href: '/service-areas' },
+            { label: 'Hyderabad & Telangana' },
+          ]),
+        ]}
       />
 
       <PageHero

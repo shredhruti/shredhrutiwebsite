@@ -1,11 +1,9 @@
 import { Mail, Phone } from 'lucide-react';
 import { siteConfig } from '@/config/site';
 import { founderData } from '@/data/founder';
-import {
-  buildFounderJsonLd,
-  createPageMetadata,
-  serializeJsonLd,
-} from '@/lib/metadata';
+import { createPageMetadata } from '@/lib/metadata';
+import { buildFounderSchema, buildWebPageSchema } from '@/lib/schema';
+import { JsonLd } from '@/components/seo/json-ld';
 import { PageHero } from '@/components/ui/PageHero';
 import { Container } from '@/components/ui/Container';
 import { SectionEyebrow } from '@/components/ui/SectionEyebrow';
@@ -22,13 +20,17 @@ export const metadata = createPageMetadata({
 });
 
 export default function FounderPage() {
-  const founderJsonLd = buildFounderJsonLd();
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(founderJsonLd) }}
+      <JsonLd
+        data={[
+          buildWebPageSchema({
+            path: '/founder',
+            name: founderData.seoTitle,
+            description: founderData.seoDescription,
+          }),
+          buildFounderSchema(),
+        ]}
       />
       <PageHero
         breadcrumbs={[

@@ -5,11 +5,13 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react'
 import { campaignsData, getCampaignBySlug } from '@/data/campaigns';
 import { getServiceBySlug } from '@/data/services';
 import { getIndustryBySlug } from '@/data/industries';
+import { createPageMetadata } from '@/lib/metadata';
 import {
-  buildBreadcrumbJsonLd,
-  createPageMetadata,
-  serializeJsonLd,
-} from '@/lib/metadata';
+  buildBreadcrumbSchema,
+  buildImageObjectSchema,
+  buildWebPageSchema,
+} from '@/lib/schema';
+import { JsonLd } from '@/components/seo/json-ld';
 import { EditorialHero } from '@/components/ui/EditorialHero';
 import { PageHero } from '@/components/ui/PageHero';
 import { Container } from '@/components/ui/Container';
@@ -79,17 +81,30 @@ export default async function CampaignDetailPage({ params }: CampaignDetailProps
     </>
   );
 
-  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { label: 'Home', href: '/' },
-    { label: 'Campaigns', href: '/campaigns' },
-    { label: campaign.brand },
-  ]);
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
+      <JsonLd
+        data={[
+          buildWebPageSchema({
+            path: `/campaigns/${campaign.slug}`,
+            name: campaign.seoTitle,
+            description: campaign.seoDescription,
+          }),
+          buildBreadcrumbSchema([
+            { label: 'Home', href: '/' },
+            { label: 'Campaigns', href: '/campaigns' },
+            { label: campaign.brand },
+          ]),
+          ...(campaign.imageSrc
+            ? [
+                buildImageObjectSchema({
+                  src: campaign.imageSrc,
+                  alt: campaign.imageAlt ?? campaign.title,
+                  pagePath: `/campaigns/${campaign.slug}`,
+                }),
+              ]
+            : []),
+        ]}
       />
       {campaign.imageSrc ? (
         <EditorialHero

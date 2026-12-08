@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { ArrowUpRight, CheckCircle2, Globe2, MapPin } from 'lucide-react';
-import { createPageMetadata, buildBreadcrumbJsonLd, serializeJsonLd } from '@/lib/metadata';
+import { createPageMetadata } from '@/lib/metadata';
+import { buildBreadcrumbSchema, buildWebPageSchema } from '@/lib/schema';
+import { JsonLd } from '@/components/seo/json-ld';
 import { PageHero } from '@/components/ui/PageHero';
 import { Container } from '@/components/ui/Container';
 import { SectionEyebrow } from '@/components/ui/SectionEyebrow';
@@ -67,16 +69,21 @@ const regionalCoverage = [
 ] as const;
 
 export default function ServiceAreasPage() {
-  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { label: 'Home', href: '/' },
-    { label: 'Service Areas' },
-  ]);
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
+      <JsonLd
+        data={[
+          buildWebPageSchema({
+            path: '/service-areas',
+            name: 'Pan-India Service Areas & Hyderabad Activations | Shre Dhruti Agency',
+            description:
+              'Explore Shre Dhruti Agency’s promotional staffing, brand activation, and event manpower coverage across Hyderabad, Telangana, and major Indian markets.',
+          }),
+          buildBreadcrumbSchema([
+            { label: 'Home', href: '/' },
+            { label: 'Service Areas' },
+          ]),
+        ]}
       />
 
       <PageHero
