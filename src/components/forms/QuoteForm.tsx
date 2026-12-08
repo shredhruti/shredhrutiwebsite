@@ -10,7 +10,7 @@ import {
   quoteFormSchema,
   type QuoteFormValues,
 } from '@/lib/validation';
-import { prepareQuoteEnquiry, type PreparedEnquiry } from '@/lib/enquiry';
+import { openWhatsAppEnquiry, prepareQuoteEnquiry, type PreparedEnquiry } from '@/lib/enquiry';
 import { Button } from '@/components/ui/Button';
 import { FormField, inputBaseClasses } from './FormField';
 import { EnquiryPreview } from './EnquiryPreview';
@@ -37,7 +37,7 @@ export function QuoteForm() {
       headcount: '',
       budget: '',
       description: '',
-      preferredContact: 'Email',
+      preferredContact: 'WhatsApp',
       consent: false,
     },
   });
@@ -54,7 +54,9 @@ export function QuoteForm() {
   }, [setValue]);
 
   function onSubmit(values: QuoteFormValues) {
-    setPrepared(prepareQuoteEnquiry(values));
+    const enquiry = prepareQuoteEnquiry(values);
+    setPrepared(enquiry);
+    openWhatsAppEnquiry(enquiry.whatsappHref);
   }
 
   if (prepared) {
@@ -221,8 +223,9 @@ export function QuoteForm() {
 
         <FormField id="quote-preferred" label="Preferred Contact" required>
           <select id="quote-preferred" className={inputBaseClasses} {...register('preferredContact')}>
-            <option value="Email">Email</option>
+            <option value="WhatsApp">WhatsApp</option>
             <option value="Phone">Phone</option>
+            <option value="Email">Email</option>
           </select>
         </FormField>
       </div>
@@ -245,7 +248,7 @@ export function QuoteForm() {
       </FormField>
 
       <div className="space-y-1.5">
-        <label className="flex items-start gap-3 text-sm text-[var(--text-secondary)]">
+        <label className="flex items-start gap-3 text-sm text-[#2F3D36]">
           <input
             id="quote-consent"
             type="checkbox"
@@ -270,7 +273,7 @@ export function QuoteForm() {
 
       <div className="pt-2">
         <Button type="submit" variant="primary">
-          Review Enquiry
+          Send Quote via WhatsApp
         </Button>
       </div>
     </form>

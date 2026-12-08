@@ -4,11 +4,18 @@ import type { ContactFormValues, QuoteFormValues, RecruitmentFormValues } from '
 export interface PreparedEnquiry {
   subject: string;
   body: string;
-  mailtoHref: string;
+  whatsappHref: string;
 }
 
-function buildMailtoHref(subject: string, body: string): string {
-  return `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+function buildWhatsAppHref(subject: string, body: string): string {
+  const fullText = `*${subject}*\n\n${body}`;
+  return `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(fullText)}`;
+}
+
+export function openWhatsAppEnquiry(whatsappHref: string): void {
+  if (typeof window !== 'undefined') {
+    window.open(whatsappHref, '_blank', 'noopener,noreferrer');
+  }
 }
 
 export function prepareContactEnquiry(values: ContactFormValues): PreparedEnquiry {
@@ -35,7 +42,7 @@ export function prepareContactEnquiry(values: ContactFormValues): PreparedEnquir
   return {
     subject,
     body,
-    mailtoHref: buildMailtoHref(subject, body),
+    whatsappHref: buildWhatsAppHref(subject, body),
   };
 }
 
@@ -70,7 +77,7 @@ export function prepareQuoteEnquiry(values: QuoteFormValues): PreparedEnquiry {
   return {
     subject,
     body,
-    mailtoHref: buildMailtoHref(subject, body),
+    whatsappHref: buildWhatsAppHref(subject, body),
   };
 }
 
@@ -99,6 +106,6 @@ export function prepareRecruitmentEnquiry(values: RecruitmentFormValues): Prepar
   return {
     subject,
     body,
-    mailtoHref: buildMailtoHref(subject, body),
+    whatsappHref: buildWhatsAppHref(subject, body),
   };
 }

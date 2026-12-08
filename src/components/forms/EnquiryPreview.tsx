@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Check, Copy, Mail, RotateCcw } from 'lucide-react';
+import { Check, Copy, MessageCircle, RotateCcw } from 'lucide-react';
 import { formMessages } from '@/lib/validation';
 import type { PreparedEnquiry } from '@/lib/enquiry';
 import { Button } from '@/components/ui/Button';
@@ -40,27 +40,27 @@ export function EnquiryPreview({ enquiry, onEdit }: EnquiryPreviewProps) {
       <h2 className="mt-2 font-editorial text-2xl font-medium text-[var(--text-heading)]">
         Review &amp; Send Your Message
       </h2>
-      <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+      <p className="mt-2 text-sm leading-relaxed text-[#2F3D36]">
         {formMessages.reviewNotice}
       </p>
 
       <div className="mt-6 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-white p-5">
-        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--text-muted)]">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#43524A]">
           Subject
         </p>
-        <p className="mt-1 text-sm font-semibold text-[var(--text-primary)]">{enquiry.subject}</p>
-        <p className="mt-4 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--text-muted)]">
+        <p className="mt-1 text-sm font-semibold text-[#17231E]">{enquiry.subject}</p>
+        <p className="mt-4 text-xs font-semibold uppercase tracking-[0.12em] text-[#43524A]">
           Message Body
         </p>
-        <pre className="mt-1.5 whitespace-pre-wrap break-words font-sans text-sm leading-relaxed text-[var(--text-secondary)]">
+        <pre className="mt-1.5 whitespace-pre-wrap break-words font-sans text-sm leading-relaxed text-[#2F3D36]">
           {enquiry.body}
         </pre>
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        <Button href={enquiry.mailtoHref} external variant="primary">
-          <Mail className="h-4 w-4" aria-hidden="true" />
-          <span>Open Email App</span>
+        <Button href={enquiry.whatsappHref} external variant="primary">
+          <MessageCircle className="h-4 w-4" aria-hidden="true" />
+          <span>Send on WhatsApp</span>
         </Button>
 
         <Button type="button" variant="secondary" onClick={handleCopy}>

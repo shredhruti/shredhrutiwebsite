@@ -9,7 +9,7 @@ import {
   formMessages,
   type ContactFormValues,
 } from '@/lib/validation';
-import { prepareContactEnquiry, type PreparedEnquiry } from '@/lib/enquiry';
+import { openWhatsAppEnquiry, prepareContactEnquiry, type PreparedEnquiry } from '@/lib/enquiry';
 import { Button } from '@/components/ui/Button';
 import { FormField, inputBaseClasses } from './FormField';
 import { EnquiryPreview } from './EnquiryPreview';
@@ -35,7 +35,9 @@ export function ContactForm() {
   });
 
   function onSubmit(values: ContactFormValues) {
-    setPrepared(prepareContactEnquiry(values));
+    const enquiry = prepareContactEnquiry(values);
+    setPrepared(enquiry);
+    openWhatsAppEnquiry(enquiry.whatsappHref);
   }
 
   if (prepared) {
@@ -132,7 +134,7 @@ export function ContactForm() {
       </FormField>
 
       <div className="space-y-1.5">
-        <label className="flex items-start gap-3 text-sm text-[var(--text-secondary)]">
+        <label className="flex items-start gap-3 text-sm text-[#2F3D36]">
           <input
             id="contact-consent"
             type="checkbox"
@@ -157,7 +159,7 @@ export function ContactForm() {
 
       <div className="pt-2">
         <Button type="submit" variant="primary">
-          Prepare Email
+          Send via WhatsApp
         </Button>
       </div>
     </form>

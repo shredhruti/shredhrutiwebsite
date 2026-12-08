@@ -8,7 +8,7 @@ export const formMessages = {
     'I have read the Privacy Policy and agree to share these details with Shre Dhruti Agency for this enquiry.',
   consentRequired: 'Please confirm your consent before preparing your enquiry.',
   reviewNotice:
-    'Your message is ready. Open your email app or copy the message and send it yourself. Nothing has been submitted through this website.',
+    'Your message is ready on WhatsApp. Click "Send on WhatsApp" below if WhatsApp did not open automatically, or copy the message.',
   copySuccess: 'Message copied.',
   copyFailure: 'Unable to copy automatically. Select and copy the message below.',
 } as const;
@@ -52,7 +52,7 @@ export const quoteFormSchema = z.object({
   headcount: z.string().trim().optional(),
   budget: z.string().trim().optional(),
   description: requiredText,
-  preferredContact: z.enum(['Email', 'Phone']),
+  preferredContact: z.enum(['WhatsApp', 'Phone', 'Email']),
   consent: consentField,
 });
 

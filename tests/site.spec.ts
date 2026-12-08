@@ -150,10 +150,18 @@ test('hero slideshow manual controls, pause toggle, and all 7 slides work on mob
   }
 });
 
-test('conversion forms validate locally and prepare honest mailto handoff', async ({ page }) => {
-  // Contact form
+test('conversion forms validate locally and prepare WhatsApp handoff alongside floating WhatsApp widget', async ({
+  page,
+}) => {
+  // Contact form + floating WhatsApp button
   await page.goto('/contact');
-  await page.getByRole('button', { name: 'Prepare Email' }).click();
+  const floatingWa = page.getByRole('link', {
+    name: 'Chat with Shre Dhruti Agency on WhatsApp',
+  });
+  await expect(floatingWa).toBeVisible();
+  await expect(floatingWa).toHaveAttribute('href', /https:\/\/wa\.me\/918688321599/);
+
+  await page.getByRole('button', { name: 'Send via WhatsApp' }).click();
   await expect(page.getByText('Please complete this field.').first()).toBeVisible();
 
   await page.getByLabel(/Full Name/i).fill('Ananya Rao');
@@ -162,15 +170,18 @@ test('conversion forms validate locally and prepare honest mailto handoff', asyn
   await page.getByLabel(/Subject/i).fill('Retail sampling enquiry');
   await page.getByLabel(/Message/i).fill('Looking for 8 promoters for a weekend mall activation.');
   await page.getByLabel(/I have read the Privacy Policy/i).check();
-  await page.getByRole('button', { name: 'Prepare Email' }).click();
+  await page.getByRole('button', { name: 'Send via WhatsApp' }).click();
 
   await expect(
     page.getByText(
-      'Your message is ready. Open your email app or copy the message and send it yourself. Nothing has been submitted through this website.'
+      'Your message is ready on WhatsApp. Click "Send on WhatsApp" below if WhatsApp did not open automatically, or copy the message.'
     )
   ).toBeVisible();
-  const mailtoHref = await page.getByRole('link', { name: 'Open Email App' }).getAttribute('href');
-  expect(mailtoHref).toContain('mailto:Shredhruti@gmail.com');
+  const whatsappHref = await page
+    .getByRole('link', { name: 'Send on WhatsApp' })
+    .getAttribute('href');
+  expect(whatsappHref).toContain('https://wa.me/918688321599?text=');
+  expect(whatsappHref).toContain(encodeURIComponent('Ananya Rao'));
 
   // Quote form
   await page.goto('/request-a-quote');
@@ -183,8 +194,11 @@ test('conversion forms validate locally and prepare honest mailto handoff', asyn
   await page.getByLabel(/Proposed Location/i).fill('Hyderabad');
   await page.getByLabel(/Campaign Brief/i).fill('Weekend activation across 2 malls.');
   await page.getByLabel(/I have read the Privacy Policy/i).check();
-  await page.getByRole('button', { name: 'Review Enquiry' }).click();
-  await expect(page.getByRole('link', { name: 'Open Email App' })).toBeVisible();
+  await page.getByRole('button', { name: 'Send Quote via WhatsApp' }).click();
+  await expect(page.getByRole('link', { name: 'Send on WhatsApp' })).toHaveAttribute(
+    'href',
+    /https:\/\/wa\.me\/918688321599\?text=/
+  );
 
   // Recruitment form
   await page.goto('/join-our-team');
@@ -197,8 +211,11 @@ test('conversion forms validate locally and prepare honest mailto handoff', asyn
   await page.getByLabel(/Availability/i).fill('Weekends');
   await page.getByLabel(/Languages Spoken/i).fill('English, Hindi');
   await page.getByLabel(/I have read the Privacy Policy/i).check();
-  await page.getByRole('button', { name: 'Prepare Application Email' }).click();
-  await expect(page.getByRole('link', { name: 'Open Email App' })).toBeVisible();
+  await page.getByRole('button', { name: 'Apply via WhatsApp' }).click();
+  await expect(page.getByRole('link', { name: 'Send on WhatsApp' })).toHaveAttribute(
+    'href',
+    /https:\/\/wa\.me\/918688321599\?text=/
+  );
 });
 
 test('responsive check across 320px to 2560px with zero horizontal overflow and QA screenshots', async ({

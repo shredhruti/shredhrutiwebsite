@@ -9,7 +9,7 @@ import {
   recruitmentFormSchema,
   type RecruitmentFormValues,
 } from '@/lib/validation';
-import { prepareRecruitmentEnquiry, type PreparedEnquiry } from '@/lib/enquiry';
+import { openWhatsAppEnquiry, prepareRecruitmentEnquiry, type PreparedEnquiry } from '@/lib/enquiry';
 import { Button } from '@/components/ui/Button';
 import { FormField, inputBaseClasses } from './FormField';
 import { EnquiryPreview } from './EnquiryPreview';
@@ -46,7 +46,9 @@ export function RecruitmentForm() {
   });
 
   function onSubmit(values: RecruitmentFormValues) {
-    setPrepared(prepareRecruitmentEnquiry(values));
+    const enquiry = prepareRecruitmentEnquiry(values);
+    setPrepared(enquiry);
+    openWhatsAppEnquiry(enquiry.whatsappHref);
   }
 
   if (prepared) {
@@ -197,7 +199,7 @@ export function RecruitmentForm() {
       </FormField>
 
       <div className="space-y-1.5">
-        <label className="flex items-start gap-3 text-sm text-[var(--text-secondary)]">
+        <label className="flex items-start gap-3 text-sm text-[#2F3D36]">
           <input
             id="recruit-consent"
             type="checkbox"
@@ -222,7 +224,7 @@ export function RecruitmentForm() {
 
       <div className="pt-2">
         <Button type="submit" variant="primary">
-          Prepare Application Email
+          Apply via WhatsApp
         </Button>
       </div>
     </form>
