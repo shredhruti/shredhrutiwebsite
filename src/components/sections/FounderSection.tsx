@@ -21,7 +21,7 @@ export function FounderSection({
   return (
     <section
       aria-labelledby="founder-editorial-heading"
-      className={`relative overflow-hidden border-b border-[#E3E2DA] py-6 sm:py-8 lg:py-9 ${
+      className={`relative overflow-hidden border-b border-[#E3E2DA] py-5 sm:py-6 lg:py-7 ${
         surface === 'warm' ? 'bg-[#FAF9F5]' : 'bg-white'
       }`}
     >
