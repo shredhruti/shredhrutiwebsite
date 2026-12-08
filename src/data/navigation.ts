@@ -17,8 +17,10 @@ export const footerLinks = {
     { label: 'About Us', href: '/about' },
     { label: 'Meet the Founder', href: '/founder' },
     { label: 'Industries We Serve', href: '/industries' },
+    { label: 'Service Areas (Pan-India)', href: '/service-areas' },
     { label: 'Campaign Portfolio', href: '/campaigns' },
     { label: 'Esteemed Clients', href: '/clients' },
+    { label: 'Insights & Guides', href: '/insights' },
     { label: 'Join Our Team', href: '/join-our-team' },
   ],
   services: servicesData.map((s) => ({

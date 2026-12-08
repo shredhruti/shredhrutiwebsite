@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { getServiceBySlug, servicesData } from '@/data/services';
+import { getIndustryBySlug } from '@/data/industries';
 import { serviceImageMap } from '@/data/serviceImages';
 import { getCampaignBySlug } from '@/data/campaigns';
 import { faqsData } from '@/data/faqs';
@@ -56,6 +57,10 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
   const relatedServices = service.relatedServiceSlugs
     .map((sSlug) => getServiceBySlug(sSlug))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
+
+  const relevantIndustries = service.relevantIndustrySlugs
+    .map((iSlug) => getIndustryBySlug(iSlug))
+    .filter((i): i is NonNullable<typeof i> => Boolean(i));
 
   const relevantFaqs = faqsData.slice(0, 4);
   const serviceImage = serviceImageMap[service.slug];
@@ -173,18 +178,15 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
                 </p>
 
                 <ul className="mt-5 space-y-2.5 border-t border-[#E5DFCF] pt-4 text-[14px] font-medium text-[#17231E]">
-                  <li className="flex items-center gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#7A5E14]" aria-hidden="true" />
-                    <span>Screened &amp; briefed brand promoters and hosts</span>
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#7A5E14]" aria-hidden="true" />
-                    <span>On-ground supervision &amp; shift coordination</span>
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#7A5E14]" aria-hidden="true" />
-                    <span>Tailored uniforms, scripts &amp; venue readiness</span>
-                  </li>
+                  {service.deliverables.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <CheckCircle2
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#7A5E14]"
+                        aria-hidden="true"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
                 </ul>
 
                 <div className="mt-5">
@@ -196,7 +198,81 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
                     {service.ctaLabel}
                   </Button>
                 </div>
+
+                <p className="mt-3.5 text-center text-[13px] font-medium text-[#35443C]">
+                  Coordinated across Hyderabad &amp; major Indian cities ·{' '}
+                  <Link
+                    href="/service-areas"
+                    className="font-semibold text-[#06452F] underline-offset-2 hover:underline"
+                  >
+                    View Coverage
+                  </Link>
+                </p>
               </div>
+            </div>
+          </div>
+
+          {/* Business Challenges & 4-Step Execution Process */}
+          <div className="mt-8 grid gap-6 border-t border-[#E3E2DA] pt-7 lg:grid-cols-12 lg:items-start lg:gap-10">
+            <div className="lg:col-span-5">
+              <SectionEyebrow>Challenges Solved</SectionEyebrow>
+              <h2 className="mt-2 font-editorial text-[clamp(1.45rem,2.3vw,1.9rem)] font-medium text-[#17231E]">
+                Business problems we address
+              </h2>
+              <ul className="mt-4 space-y-3">
+                {service.challengesAddressed.map((challenge) => (
+                  <li
+                    key={challenge}
+                    className="flex items-start gap-2.5 rounded-xl border border-[#DFD8C6] bg-[#FAF9F5] px-4 py-3 text-[14.5px] leading-relaxed text-[#2F3D36]"
+                  >
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#7A5E14]"
+                      aria-hidden="true"
+                    />
+                    <span>{challenge}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {relevantIndustries.length > 0 ? (
+                <div className="mt-5">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#7A5E14]">
+                    Relevant Industries
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {relevantIndustries.map((ind) => (
+                      <Link
+                        key={ind.slug}
+                        href={`/industries/${ind.slug}`}
+                        className="inline-flex items-center gap-1 rounded-full border border-[#DCD4BE] bg-[#FAF8F2] px-3.5 py-1.5 text-[12.5px] font-semibold text-[#17231E] transition-colors hover:border-[#06452F] hover:text-[#06452F]"
+                      >
+                        <span>{ind.title}</span>
+                        <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+            </div>
+
+            <div className="lg:col-span-7">
+              <SectionEyebrow>Campaign Execution</SectionEyebrow>
+              <h2 className="mt-2 font-editorial text-[clamp(1.45rem,2.3vw,1.9rem)] font-medium text-[#17231E]">
+                How we coordinate {service.shortTitle.toLowerCase()}
+              </h2>
+              <ol className="mt-4 grid gap-3 sm:grid-cols-2">
+                {service.executionSteps.map((st, idx) => (
+                  <li
+                    key={st.step}
+                    className="rounded-xl border border-[#DFD8C6] bg-[#FAF9F5] p-4"
+                  >
+                    <p className="font-editorial text-[15px] font-semibold text-[#7A5E14]">
+                      0{idx + 1}. {st.step}
+                    </p>
+                    <p className="mt-1 text-[14px] leading-relaxed text-[#2F3D36]">{st.detail}</p>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </Container>

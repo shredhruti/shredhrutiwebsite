@@ -15,6 +15,11 @@ export interface BreadcrumbItem {
   href?: string;
 }
 
+export interface ServiceExecutionStep {
+  step: string;
+  detail: string;
+}
+
 export interface ServiceItem {
   slug: string;
   title: string;
@@ -23,12 +28,34 @@ export interface ServiceItem {
   seoDescription: string;
   headline: string;
   overview: string;
+  challengesAddressed: string[];
   formats: string[];
+  deliverables: string[];
+  executionSteps: ServiceExecutionStep[];
+  relevantIndustrySlugs: string[];
   whyItMatters: string;
   ourApproach: string;
   relatedCampaignSlugs: string[];
   relatedServiceSlugs: string[];
   ctaLabel: string;
+}
+
+export interface InsightSection {
+  heading: string;
+  body: string;
+  bullets?: string[];
+}
+
+export interface InsightArticle {
+  slug: string;
+  title: string;
+  seoTitle: string;
+  seoDescription: string;
+  category: string;
+  readTime: string;
+  summary: string;
+  sections: InsightSection[];
+  relatedServiceSlugs: string[];
 }
 
 export interface IndustryItem {
