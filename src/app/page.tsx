@@ -29,7 +29,7 @@ export default function HomePage() {
       <CinematicHero />
 
       {/* 2. Client Brand Portfolio Showcase */}
-      <section className="border-b border-[#E1DDD2] bg-white py-8 sm:py-10 lg:py-11">
+      <section className="border-b border-[#E1DDD2] bg-white py-6 sm:py-7 lg:py-8">
         <div className="mx-auto max-w-[1440px]">
           <ClientLogoMarquee showSectionIntro showFooterCta />
         </div>
@@ -38,8 +38,8 @@ export default function HomePage() {
       {/* 3. The Founder Editorial */}
       <FounderSection />
 
-      {/* 5. Photography-Led Services Showcase */}
-      <section className="border-b border-[#E8E8E4] bg-[#FAF9F5] py-9 sm:py-12 lg:py-16">
+      {/* 4. Photography-Led Services Showcase */}
+      <section className="border-b border-[#E8E8E4] bg-[#FAF9F5] py-8 sm:py-10 lg:py-11">
         <Container>
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
@@ -72,11 +72,11 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-7 sm:mt-8 lg:mt-9">
+          <div className="mt-6 sm:mt-7">
             <ServicesEditorialGrid />
           </div>
 
-          <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[#E8E8E4] pt-5">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#E8E8E4] pt-4">
             <p className="text-[15px] font-medium text-[var(--text-heading)]">
               Have a campaign in mind?
             </p>

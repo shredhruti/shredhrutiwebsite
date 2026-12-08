@@ -321,7 +321,7 @@ export function CampaignMarquee({ campaigns }: CampaignMarqueeProps) {
     <section
       ref={sectionRef}
       aria-label="Campaign portfolio showcase"
-      className="border-y border-[var(--border-default)] bg-[var(--background-warm)] py-8 sm:py-10 lg:py-12"
+      className="border-y border-[var(--border-default)] bg-[var(--background-warm)] py-7 sm:py-9 lg:py-10"
     >
       <Container>
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
@@ -427,7 +427,7 @@ export function CampaignMarquee({ campaigns }: CampaignMarqueeProps) {
 
       {/* Minimal carousel footer */}
       <Container>
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-default)] pt-4 sm:mt-7">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-default)] pt-4">
           <div className="flex items-center gap-3.5">
             <button
               type="button"

@@ -27,7 +27,7 @@ export function FinalCtaSection({
   return (
     <section
       aria-labelledby="final-cta-heading"
-      className="relative overflow-hidden border-t border-[#E4DFD4] bg-[#FAF8F2] py-8 sm:py-11 lg:py-14"
+      className="relative overflow-hidden bg-[#FAF8F2] py-7 sm:py-9 lg:py-10"
     >
       {/* Subtle low-opacity botanical line artwork in top-right */}
       <svg

@@ -164,8 +164,8 @@ export function ClientLogoMarquee({
       {/* Sleek Single-Row Logo Ribbon */}
       <div
         className={cn(
-          'marquee-container marquee-mask relative overflow-hidden border-y border-[#EFECE3] bg-[#FCFBF8] py-4 sm:py-5',
-          showSectionIntro ? 'mt-5 sm:mt-6' : 'py-2'
+          'marquee-container marquee-mask relative overflow-hidden border-y border-[#EFECE3] bg-[#FCFBF8] py-3.5 sm:py-4',
+          showSectionIntro ? 'mt-4 sm:mt-5' : 'py-2'
         )}
         aria-label="Brands featured in our promotional portfolio"
       >
@@ -196,7 +196,7 @@ export function ClientLogoMarquee({
 
       {/* Balanced Centered Controls */}
       {showFooterCta ? (
-        <div className="mt-5 flex items-center justify-center gap-3 px-5">
+        <div className="mt-4 flex items-center justify-center gap-3 px-5">
           <Link
             href="/clients"
             className="group inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#06452F] px-5 text-[13px] font-semibold text-[#FAF8F2] shadow-sm transition-all duration-200 hover:bg-[#053725] focus-visible:outline-2 focus-visible:outline-offset-4"

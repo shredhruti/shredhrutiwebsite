@@ -13,7 +13,7 @@ export function ProcessSection() {
   return (
     <section
       aria-labelledby="how-we-work-heading"
-      className="relative overflow-hidden border-b border-[#0A4E37] bg-gradient-to-br from-[#06452F] via-[#073D2D] to-[#042D20] py-10 text-[#FAF8F2] sm:py-12 lg:py-14"
+      className="relative overflow-hidden border-b border-[#0A4E37] bg-gradient-to-br from-[#06452F] via-[#073D2D] to-[#042D20] py-8 text-[#FAF8F2] sm:py-10 lg:py-11"
     >
       {/* Subtle champagne-gold radial ambient glow */}
       <div
@@ -58,7 +58,7 @@ export function ProcessSection() {
           </div>
         </div>
 
-        <div className="mt-8 sm:mt-10">
+        <div className="mt-6 sm:mt-7">
           <CampaignJourney />
         </div>
       </Container>
