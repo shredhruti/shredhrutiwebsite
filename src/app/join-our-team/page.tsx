@@ -1,3 +1,4 @@
+import { siteConfig } from '@/config/site';
 import { createPageMetadata } from '@/lib/metadata';
 import { EditorialHero } from '@/components/ui/EditorialHero';
 import { Container } from '@/components/ui/Container';
@@ -26,27 +27,29 @@ export default function JoinOurTeamPage() {
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Join Our Team' }]}
         eyebrow="Careers & Staffing Opportunities"
         title="Be part of the experience."
-        description="Enjoy interacting with people? Express your interest in promotional and event staffing opportunities."
+        description="Enjoy interacting with people? Express your interest in promotional and event staffing opportunities directly via WhatsApp."
+        surface="emerald"
         image={serviceImageMap['promotional-campaigns']}
       />
 
-      <section className="bg-white py-10 sm:py-12 lg:py-16">
+      <section className="border-b border-[#E3E2DA] bg-white py-6 sm:py-8 lg:py-10">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="space-y-6 lg:col-span-4">
-              <div className="rounded-[12px] border border-[#E4DFD4] bg-[#FAF8F2] p-6 sm:p-7">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
+            <div className="space-y-4 lg:col-span-4">
+              <div className="rounded-2xl border border-[#DFD7C2] bg-[#FAF8F2] p-6 sm:p-7">
                 <h2 className="font-editorial text-2xl font-medium text-[#17231E]">
                   How to express interest
                 </h2>
-                <p className="mt-3 text-[14.5px] leading-relaxed text-[#65736B]">
-                  Share your contact details, preferred role, experience and availability. Prepare
-                  your application email and send it to the agency.
+                <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#2F3D36]">
+                  Share your contact details, preferred role, experience and availability. Submitting
+                  opens WhatsApp directly to{' '}
+                  <span className="font-semibold text-[#06452F]">{siteConfig.phoneDisplay}</span>.
                 </p>
 
-                <h3 className="mt-6 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#85681C]">
+                <h3 className="mt-5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#7A5E14]">
                   Potential Roles
                 </h3>
-                <ul className="mt-3 space-y-2.5 text-[14.5px] text-[#17231E]">
+                <ul className="mt-3 space-y-2 text-[14.5px] font-medium text-[#17231E]">
                   {roles.map((role) => (
                     <li key={role} className="flex items-center gap-2.5">
                       <span
@@ -58,7 +61,7 @@ export default function JoinOurTeamPage() {
                   ))}
                 </ul>
 
-                <p className="mt-6 border-t border-[#E4DFD4] pt-4 text-xs leading-relaxed text-[#65736B]">
+                <p className="mt-5 border-t border-[#E4DFD4] pt-4 text-[13px] leading-relaxed text-[#35443C]">
                   Opportunities depend on campaign requirements; submitting an enquiry does not
                   guarantee employment.
                 </p>

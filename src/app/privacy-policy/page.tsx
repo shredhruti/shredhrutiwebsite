@@ -35,10 +35,9 @@ export default function PrivacyPolicyPage() {
               browser to prepare a message; the website does not submit them to an agency database.
             </p>
             <p>
-              If you choose to open your email application or send a message through another
-              service, that service handles the transmission under its own terms. Information you
-              send directly to the agency may be used to respond to your enquiry or discuss relevant
-              opportunities.
+              If you choose to send a message through WhatsApp or another service, that service
+              handles the transmission under its own terms. Information you send directly to the
+              agency may be used to respond to your enquiry or discuss relevant opportunities.
             </p>
             <p>
               Hosting providers may process technical request information (such as standard server
