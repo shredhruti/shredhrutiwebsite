@@ -7,6 +7,7 @@ export const metadata = createPageMetadata({
   title: 'Privacy Policy | Shre Dhruti Agency',
   description: 'Information about enquiry handling and privacy on our website.',
   path: '/privacy-policy',
+  noIndex: true,
 });
 
 export default function PrivacyPolicyPage() {

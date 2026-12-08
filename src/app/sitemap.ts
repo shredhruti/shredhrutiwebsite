@@ -20,9 +20,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/founder', priority: 0.75, changeFrequency: 'monthly' as const },
     { path: '/join-our-team', priority: 0.75, changeFrequency: 'monthly' as const },
     { path: '/faq', priority: 0.7, changeFrequency: 'monthly' as const },
-    { path: '/privacy-policy', priority: 0.3, changeFrequency: 'yearly' as const },
-    { path: '/cookies', priority: 0.3, changeFrequency: 'yearly' as const },
-    { path: '/terms-and-conditions', priority: 0.3, changeFrequency: 'yearly' as const },
   ];
 
   const serviceRoutes = servicesData.map((s) => ({

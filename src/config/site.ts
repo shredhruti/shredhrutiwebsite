@@ -18,7 +18,7 @@ export const siteConfig = {
     'manpower solutions India',
     'event staffing agency',
     'brand activation agency',
-    'BTL marketing agency Hyderabad',
+    'BTL marketing agency India',
     'retail sampling promoters',
     'product launch staffing',
     'exhibition booth staff',

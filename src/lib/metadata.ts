@@ -8,6 +8,7 @@ interface CreateMetadataOptions {
   path?: string;
   keywords?: string[];
   image?: string;
+  noIndex?: boolean;
 }
 
 const DEFAULT_OG_IMAGE = '/images/hero/brand-promotions.webp';
@@ -18,6 +19,7 @@ export function createPageMetadata({
   path = '/',
   keywords,
   image,
+  noIndex = false,
 }: CreateMetadataOptions): Metadata {
   const canonicalUrl = `${siteConfig.siteUrl}${path}`;
   const ogImage = image || DEFAULT_OG_IMAGE;
@@ -27,9 +29,10 @@ export function createPageMetadata({
     description,
     keywords: keywords ?? [...siteConfig.defaultKeywords],
     alternates: { canonical: canonicalUrl },
-    robots: siteConfig.isPreviewDeployment
-      ? { index: false, follow: false }
-      : { index: true, follow: true },
+    robots:
+      siteConfig.isPreviewDeployment || noIndex
+        ? { index: false, follow: noIndex }
+        : { index: true, follow: true },
     openGraph: {
       title,
       description,
@@ -71,12 +74,6 @@ export function buildOrganizationJsonLd() {
     },
     email: siteConfig.email,
     telephone: siteConfig.phoneDisplay,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Hyderabad',
-      addressRegion: 'Telangana',
-      addressCountry: 'IN',
-    },
     areaServed: {
       '@type': 'Country',
       name: 'India',
@@ -142,6 +139,37 @@ export function buildServiceJsonLd(name: string, description: string, path: stri
       url: siteConfig.siteUrl,
     },
     url: `${siteConfig.siteUrl}${path}`,
+  };
+}
+
+export function buildWebSiteJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: siteConfig.brandName,
+    url: siteConfig.siteUrl,
+    inLanguage: 'en-IN',
+    publisher: {
+      '@type': 'Organization',
+      name: siteConfig.brandName,
+      url: siteConfig.siteUrl,
+    },
+  };
+}
+
+export function buildFounderJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: siteConfig.founderName,
+    jobTitle: siteConfig.founderTitle,
+    worksFor: {
+      '@type': 'Organization',
+      name: siteConfig.brandName,
+      url: siteConfig.siteUrl,
+    },
+    url: `${siteConfig.siteUrl}/founder`,
+    image: `${siteConfig.siteUrl}/images/founder/rekha-pandre.webp`,
   };
 }
 

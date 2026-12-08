@@ -7,6 +7,7 @@ export const metadata = createPageMetadata({
   title: 'Terms and Conditions | Shre Dhruti Agency',
   description: 'Website usage and enquiry terms for Shre Dhruti Agency.',
   path: '/terms-and-conditions',
+  noIndex: true,
 });
 
 export default function TermsPage() {

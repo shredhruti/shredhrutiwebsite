@@ -2,7 +2,11 @@ import type { Metadata } from 'next';
 import { Manrope, Playfair_Display } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { siteConfig } from '@/config/site';
-import { buildOrganizationJsonLd, serializeJsonLd } from '@/lib/metadata';
+import {
+  buildOrganizationJsonLd,
+  buildWebSiteJsonLd,
+  serializeJsonLd,
+} from '@/lib/metadata';
 import { Header } from '@/components/navigation/Header';
 import { Footer } from '@/components/layout/Footer';
 import { CookieConsentBanner } from '@/components/layout/CookieConsentBanner';
@@ -67,6 +71,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   const orgJsonLd = buildOrganizationJsonLd();
+  const webSiteJsonLd = buildWebSiteJsonLd();
 
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${playfair.variable} ${manrope.variable}`}>
@@ -80,6 +85,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(orgJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(webSiteJsonLd) }}
         />
         <Header />
         <main id="main-content" className="flex-1">

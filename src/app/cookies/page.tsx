@@ -9,6 +9,7 @@ export const metadata = createPageMetadata({
   description:
     'Manage your real-time cookie preferences and learn how Shre Dhruti Agency uses essential and optional cookies.',
   path: '/cookies',
+  noIndex: true,
 });
 
 export default function CookiesPage() {

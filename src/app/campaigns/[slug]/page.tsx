@@ -5,7 +5,11 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react'
 import { campaignsData, getCampaignBySlug } from '@/data/campaigns';
 import { getServiceBySlug } from '@/data/services';
 import { getIndustryBySlug } from '@/data/industries';
-import { createPageMetadata } from '@/lib/metadata';
+import {
+  buildBreadcrumbJsonLd,
+  createPageMetadata,
+  serializeJsonLd,
+} from '@/lib/metadata';
 import { EditorialHero } from '@/components/ui/EditorialHero';
 import { PageHero } from '@/components/ui/PageHero';
 import { Container } from '@/components/ui/Container';
@@ -75,8 +79,18 @@ export default async function CampaignDetailPage({ params }: CampaignDetailProps
     </>
   );
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { label: 'Home', href: '/' },
+    { label: 'Campaigns', href: '/campaigns' },
+    { label: campaign.brand },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
+      />
       {campaign.imageSrc ? (
         <EditorialHero
           breadcrumbs={[
