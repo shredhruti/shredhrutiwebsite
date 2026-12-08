@@ -116,12 +116,17 @@ export default async function IndustryDetailPage({ params }: IndustryDetailProps
                 <h2 className="mt-2 font-editorial text-[clamp(1.65rem,2.6vw,2.25rem)] font-medium leading-[1.18] text-[#17231E]">
                   Campaign possibilities
                 </h2>
-                <div className="mt-4 overflow-hidden rounded-xl border border-[#DFD8C6] bg-[#DFD8C6]">
-                  <ul className="grid grid-cols-1 gap-px sm:grid-cols-2">
-                    {industry.possibilities.map((item) => (
+                <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {industry.possibilities.map((item, idx) => {
+                    const isOddLast =
+                      industry.possibilities.length % 2 === 1 &&
+                      idx === industry.possibilities.length - 1;
+                    return (
                       <li
                         key={item}
-                        className="flex items-center gap-3 bg-[#FAF9F5] px-4 py-3.5 text-[15px] font-medium text-[#17231E]"
+                        className={`flex items-center gap-3 rounded-xl border border-[#DFD8C6] bg-[#FAF9F5] px-4 py-3.5 text-[15px] font-medium text-[#17231E] ${
+                          isOddLast ? 'sm:col-span-2' : ''
+                        }`}
                       >
                         <CheckCircle2
                           className="h-4 w-4 shrink-0 text-[#06452F]"
@@ -129,13 +134,13 @@ export default async function IndustryDetailPage({ params }: IndustryDetailProps
                         />
                         <span>{item}</span>
                       </li>
-                    ))}
-                  </ul>
-                </div>
+                    );
+                  })}
+                </ul>
               </div>
 
-              <div className="border-l-2 border-[#C6A13B] pl-4">
-                <h2 className="font-editorial text-[clamp(1.45rem,2.3vw,1.9rem)] font-medium text-[#17231E]">
+              <div className="rounded-2xl border border-[#E5DFCF] border-l-4 border-l-[#C6A13B] bg-[#FAF9F5] p-5 sm:p-6">
+                <h2 className="font-editorial text-[clamp(1.45rem,2.3vw,1.85rem)] font-medium text-[#17231E]">
                   Portfolio context
                 </h2>
                 <p className="mt-2 text-[15.5px] leading-[1.68] text-[#2F3D36]">
@@ -173,7 +178,11 @@ export default async function IndustryDetailPage({ params }: IndustryDetailProps
                 ? 'Campaign highlights in this sector'
                 : 'Comparable community outreach examples'}
             </h2>
-            <div className="mt-5 grid gap-6 md:grid-cols-2">
+            <div
+              className={`mt-5 grid gap-6 ${
+                relatedCampaigns.length === 1 ? 'grid-cols-1' : 'md:grid-cols-2'
+              }`}
+            >
               {relatedCampaigns.map((campaign) => (
                 <CampaignCard key={campaign.slug} campaign={campaign} />
               ))}

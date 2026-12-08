@@ -48,7 +48,7 @@ export function Accordion({ items, className }: AccordionProps) {
               role="region"
               aria-labelledby={buttonId}
               hidden={!isOpen}
-              className="pb-6 pr-8 text-[15px] leading-relaxed text-[var(--text-secondary)] sm:text-base"
+              className="pb-5 pr-8 text-[15.5px] leading-relaxed text-[#2F3D36] sm:text-base"
             >
               {item.answer}
             </div>

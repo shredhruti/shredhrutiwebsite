@@ -114,12 +114,16 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
                   Formats are tailored to each project&apos;s brief, venue and audience requirements.
                 </p>
 
-                <div className="mt-4 overflow-hidden rounded-xl border border-[#DFD8C6] bg-[#DFD8C6]">
-                  <ul className="grid grid-cols-1 gap-px sm:grid-cols-2">
-                    {service.formats.map((format) => (
+                <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {service.formats.map((format, idx) => {
+                    const isOddLast =
+                      service.formats.length % 2 === 1 && idx === service.formats.length - 1;
+                    return (
                       <li
                         key={format}
-                        className="flex items-center gap-3 bg-[#FAF9F5] px-4 py-3.5 text-[15px] font-medium text-[#17231E]"
+                        className={`flex items-center gap-3 rounded-xl border border-[#DFD8C6] bg-[#FAF9F5] px-4 py-3.5 text-[15px] font-medium text-[#17231E] ${
+                          isOddLast ? 'sm:col-span-2' : ''
+                        }`}
                       >
                         <CheckCircle2
                           className="h-4 w-4 shrink-0 text-[#06452F]"
@@ -127,13 +131,13 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
                         />
                         <span>{format}</span>
                       </li>
-                    ))}
-                  </ul>
-                </div>
+                    );
+                  })}
+                </ul>
               </div>
 
-              <div className="border-l-2 border-[#C6A13B] pl-4">
-                <h2 className="font-editorial text-[clamp(1.45rem,2.3vw,1.9rem)] font-medium text-[#17231E]">
+              <div className="rounded-2xl border border-[#E5DFCF] border-l-4 border-l-[#C6A13B] bg-[#FAF9F5] p-5 sm:p-6">
+                <h2 className="font-editorial text-[clamp(1.45rem,2.3vw,1.85rem)] font-medium text-[#17231E]">
                   Why it matters
                 </h2>
                 <p className="mt-2 text-[15.5px] leading-[1.68] text-[#2F3D36]">
@@ -193,7 +197,11 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
             <p className="mt-1.5 text-[15.5px] text-[#2F3D36]">
               Supplied portfolio highlights demonstrating on-ground execution.
             </p>
-            <div className="mt-5 grid gap-6 md:grid-cols-2">
+            <div
+              className={`mt-5 grid gap-6 ${
+                relatedCampaigns.length === 1 ? 'grid-cols-1' : 'md:grid-cols-2'
+              }`}
+            >
               {relatedCampaigns.map((campaign) => (
                 <CampaignCard key={campaign.slug} campaign={campaign} />
               ))}
@@ -227,6 +235,25 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
                   </li>
                 ))}
               </ul>
+
+              <div className="mt-4 rounded-xl border border-[#06452F]/20 bg-[#06452F] p-5 text-[#FAF8F2]">
+                <p className="text-[14.5px] font-semibold text-[#FAF8F2]">
+                  Need a combined campaign &amp; staffing plan?
+                </p>
+                <p className="mt-1 text-[13.5px] leading-snug text-[#FAF8F2]/85">
+                  We coordinate promoters, hosts, and on-ground activations under one team.
+                </p>
+                <Link
+                  href={`/request-a-quote?service=${encodeURIComponent(service.title)}`}
+                  className="group mt-3 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#DFC47B] transition-colors hover:text-white"
+                >
+                  <span>Request a Custom Quote</span>
+                  <ArrowUpRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </div>
             </div>
 
             <div className="lg:col-span-7">
