@@ -33,12 +33,12 @@ export function BrandLogo({ variant = 'default', className }: BrandLogoProps) {
       <Image
         src={
           isInverse
-            ? '/brand/shre-dhruti-smooth-inverse.svg'
-            : '/brand/shre-dhruti-smooth-master.svg'
+            ? '/brand/shre-dhruti-clean-inverse.svg'
+            : '/brand/shre-dhruti-clean-vector.svg'
         }
         alt="Shre Dhruti Agency"
-        width={1909}
-        height={539}
+        width={1280}
+        height={330}
         priority={!isInverse}
         className={cn(
           'relative h-14 w-auto object-contain min-[375px]:h-[64px] sm:h-[68px] lg:h-[78px] xl:h-[84px]',

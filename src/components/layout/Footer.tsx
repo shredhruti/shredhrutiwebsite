@@ -21,8 +21,8 @@ export function Footer() {
           <Image
             src="/brand/shre-dhruti-lotus-watermark.svg"
             alt=""
-            width={503}
-            height={438}
+            width={848}
+            height={570}
             className="relative h-auto w-[190px] opacity-[0.06] drop-shadow-[0_0_18px_rgba(198,161,59,0.18)] lg:w-[230px]"
           />
         </div>

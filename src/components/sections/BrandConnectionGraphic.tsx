@@ -62,8 +62,8 @@ export function BrandConnectionGraphic() {
         <Image
           src="/brand/shre-dhruti-lotus-emblem.svg"
           alt="Shre Dhruti Agency lotus emblem"
-          width={503}
-          height={438}
+          width={848}
+          height={570}
           className="h-auto w-full object-contain transition-all duration-500 ease-out group-hover:scale-[1.03] group-hover:brightness-105 group-hover:drop-shadow-[0_10px_24px_rgba(198,161,59,0.28)] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
       </div>
