@@ -22,12 +22,12 @@ export function FounderIntroduction({ showStoryLink = true }: FounderIntroductio
       whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-      className="space-y-4 sm:space-y-5"
+      className="space-y-3 sm:space-y-3.5"
     >
       {/* Editorial Pull-Quote Highlight */}
-      <blockquote className="relative rounded-2xl border border-[#EAE5D7] bg-[#FAF9F5] p-4 sm:p-5">
+      <blockquote className="relative rounded-2xl border border-[#EAE5D7] bg-[#FAF9F5] p-3.5 sm:p-4">
         <Quote
-          className="mb-2 h-4 w-4 text-[#C6A13B] sm:h-5 sm:w-5"
+          className="mb-1.5 h-4 w-4 text-[#C6A13B] sm:h-5 sm:w-5"
           strokeWidth={1.6}
           aria-hidden="true"
         />

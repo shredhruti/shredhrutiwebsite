@@ -18,7 +18,7 @@ export function FounderPortrait({ priority = false }: FounderPortraitProps) {
   const ease = [0.22, 1, 0.36, 1] as const;
 
   return (
-    <figure className="mx-auto w-full max-w-[260px] sm:max-w-[320px] lg:mx-0 lg:max-w-[355px]">
+    <figure className="mx-auto w-full max-w-[260px] sm:max-w-[320px] lg:mx-0 lg:max-w-none">
       <div className="relative pb-2.5 pr-2.5 sm:pb-3 sm:pr-3">
         {/* Subtle offset champagne-gold frame */}
         <motion.div

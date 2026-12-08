@@ -153,11 +153,11 @@ export default function AboutPage() {
       <FounderSection surface="warm" showStoryLink={false} />
 
       {/* 3. Balanced Purpose, Approach & Manpower Capabilities */}
-      <section className="border-b border-[#E3E2DA] bg-white py-6 sm:py-8 lg:py-9">
+      <section className="border-b border-[#E3E2DA] bg-white py-5 sm:py-6 lg:py-7">
         <Container className="px-5 sm:px-6 lg:px-10">
-          <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-stretch lg:gap-10">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-9">
             {/* Left: Purpose, Approach, Mission & Vision */}
-            <div className="flex flex-col justify-between space-y-4 lg:col-span-5">
+            <div className="space-y-3.5 lg:col-span-5">
               <div>
                 <SectionEyebrow>Purpose &amp; Approach</SectionEyebrow>
                 <h2 className="mt-2 font-editorial text-[clamp(1.75rem,2.7vw,2.35rem)] font-medium leading-[1.14] text-[#17231E]">
@@ -202,7 +202,7 @@ export default function AboutPage() {
             </div>
 
             {/* Right: Cardless 2-Column Manpower & Staffing Directory + Bottom Action Bar */}
-            <div className="flex flex-col justify-between lg:col-span-7">
+            <div className="lg:col-span-7">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DCD6C6] pb-2.5">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#917221]">
@@ -245,8 +245,8 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              {/* Anchored Bottom Staffing Action Strip (Eliminates vertical baseline mismatch) */}
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E5DEC9] bg-[#FAF8F2] px-4 py-3">
+              {/* Anchored Bottom Staffing Action Strip */}
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E5DEC9] bg-[#FAF8F2] px-4 py-2.5">
                 <p className="text-[13px] font-medium text-[#17231E]">
                   Need trained promoters, hosts, or event crew for an upcoming campaign?
                 </p>
