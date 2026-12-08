@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: CampaignDetailProps): Promise
     title: campaign.seoTitle,
     description: campaign.seoDescription,
     path: `/campaigns/${campaign.slug}`,
+    image: campaign.imageSrc,
   });
 }
 

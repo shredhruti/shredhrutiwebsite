@@ -1,5 +1,5 @@
 import { faqsData } from '@/data/faqs';
-import { createPageMetadata } from '@/lib/metadata';
+import { buildFaqJsonLd, createPageMetadata, serializeJsonLd } from '@/lib/metadata';
 import { PageHero } from '@/components/ui/PageHero';
 import { Container } from '@/components/ui/Container';
 import { Accordion } from '@/components/ui/Accordion';
@@ -14,8 +14,14 @@ export const metadata = createPageMetadata({
 });
 
 export default function FaqPage() {
+  const faqJsonLd = buildFaqJsonLd(faqsData);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }}
+      />
       <PageHero
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'FAQ' }]}
         eyebrow="Frequently Asked Questions"

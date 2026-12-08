@@ -408,11 +408,15 @@ test('security headers, SEO endpoints, zero broken images, and performance metri
   // Verify robots.txt and sitemap.xml
   const robotsRes = await request.get('/robots.txt');
   expect(robotsRes.status()).toBe(200);
-  expect(await robotsRes.text()).toContain('User-Agent');
+  const robotsText = await robotsRes.text();
+  expect(robotsText).toContain('User-Agent');
+  expect(robotsText).toContain('https://shredhruti.com/sitemap.xml');
 
   const sitemapRes = await request.get('/sitemap.xml');
   expect(sitemapRes.status()).toBe(200);
-  expect(await sitemapRes.text()).toContain('<urlset');
+  const sitemapXml = await sitemapRes.text();
+  expect(sitemapXml).toContain('<urlset');
+  expect(sitemapXml).toContain('https://shredhruti.com/');
 
   expect(failedRequests).toEqual([]);
 });

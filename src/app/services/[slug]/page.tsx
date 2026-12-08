@@ -6,7 +6,12 @@ import { getServiceBySlug, servicesData } from '@/data/services';
 import { serviceImageMap } from '@/data/serviceImages';
 import { getCampaignBySlug } from '@/data/campaigns';
 import { faqsData } from '@/data/faqs';
-import { buildServiceJsonLd, createPageMetadata, serializeJsonLd } from '@/lib/metadata';
+import {
+  buildBreadcrumbJsonLd,
+  buildServiceJsonLd,
+  createPageMetadata,
+  serializeJsonLd,
+} from '@/lib/metadata';
 import { EditorialHero } from '@/components/ui/EditorialHero';
 import { Container } from '@/components/ui/Container';
 import { SectionEyebrow } from '@/components/ui/SectionEyebrow';
@@ -32,6 +37,7 @@ export async function generateMetadata({ params }: ServiceDetailProps): Promise<
     title: service.seoTitle,
     description: service.seoDescription,
     path: `/services/${service.slug}`,
+    image: serviceImageMap[service.slug]?.src,
   });
 }
 
@@ -59,11 +65,21 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
     `/services/${service.slug}`
   );
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { label: 'Home', href: '/' },
+    { label: 'Services', href: '/services' },
+    { label: service.title },
+  ]);
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(serviceJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
       />
 
       <EditorialHero

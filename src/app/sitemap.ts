@@ -5,39 +5,48 @@ import { industriesData } from '@/data/industries';
 import { campaignsData } from '@/data/campaigns';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = siteConfig.siteUrl || 'https://example.com';
+  const baseUrl = siteConfig.siteUrl;
+  const lastModified = new Date();
 
-  const staticRoutes = [
-    '',
-    '/about',
-    '/founder',
-    '/services',
-    '/industries',
-    '/campaigns',
-    '/clients',
-    '/join-our-team',
-    '/contact',
-    '/request-a-quote',
-    '/faq',
-    '/privacy-policy',
-    '/cookies',
-    '/terms-and-conditions',
+  const primaryRoutes = [
+    { path: '', priority: 1.0, changeFrequency: 'weekly' as const },
+    { path: '/services', priority: 0.9, changeFrequency: 'weekly' as const },
+    { path: '/about', priority: 0.9, changeFrequency: 'monthly' as const },
+    { path: '/request-a-quote', priority: 0.9, changeFrequency: 'monthly' as const },
+    { path: '/contact', priority: 0.9, changeFrequency: 'monthly' as const },
+    { path: '/campaigns', priority: 0.85, changeFrequency: 'weekly' as const },
+    { path: '/industries', priority: 0.85, changeFrequency: 'monthly' as const },
+    { path: '/clients', priority: 0.8, changeFrequency: 'monthly' as const },
+    { path: '/founder', priority: 0.75, changeFrequency: 'monthly' as const },
+    { path: '/join-our-team', priority: 0.75, changeFrequency: 'monthly' as const },
+    { path: '/faq', priority: 0.7, changeFrequency: 'monthly' as const },
+    { path: '/privacy-policy', priority: 0.3, changeFrequency: 'yearly' as const },
+    { path: '/cookies', priority: 0.3, changeFrequency: 'yearly' as const },
+    { path: '/terms-and-conditions', priority: 0.3, changeFrequency: 'yearly' as const },
   ];
 
-  const serviceRoutes = servicesData.map((s) => `/services/${s.slug}`);
-  const industryRoutes = industriesData.map((i) => `/industries/${i.slug}`);
-  const campaignRoutes = campaignsData.map((c) => `/campaigns/${c.slug}`);
-
-  const allRoutes = [
-    ...staticRoutes,
-    ...serviceRoutes,
-    ...industryRoutes,
-    ...campaignRoutes,
-  ];
-
-  return allRoutes.map((route) => ({
-    url: `${baseUrl}${route}`,
-    changeFrequency: 'monthly',
-    priority: route === '' ? 1.0 : 0.8,
+  const serviceRoutes = servicesData.map((s) => ({
+    path: `/services/${s.slug}`,
+    priority: 0.9,
+    changeFrequency: 'monthly' as const,
   }));
+  const industryRoutes = industriesData.map((i) => ({
+    path: `/industries/${i.slug}`,
+    priority: 0.8,
+    changeFrequency: 'monthly' as const,
+  }));
+  const campaignRoutes = campaignsData.map((c) => ({
+    path: `/campaigns/${c.slug}`,
+    priority: 0.8,
+    changeFrequency: 'monthly' as const,
+  }));
+
+  return [...primaryRoutes, ...serviceRoutes, ...industryRoutes, ...campaignRoutes].map(
+    ({ path, priority, changeFrequency }) => ({
+      url: `${baseUrl}${path}`,
+      lastModified,
+      changeFrequency,
+      priority,
+    })
+  );
 }
