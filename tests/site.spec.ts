@@ -62,6 +62,16 @@ const all44Routes = [
   '/campaigns/dabur-vatika-display',
   '/campaigns/cascades-corporate-event',
   '/campaigns/corporate-onam-welcome',
+  '/campaigns/viyara-outdoor-promotion',
+  '/campaigns/female-event-staffing-team',
+  '/campaigns/novotel-event-staffing',
+  '/campaigns/western-digital-exhibition',
+  '/campaigns/care-hospitals-promotion',
+  '/campaigns/miles-education-lookwalker',
+  '/campaigns/diabetes-medical-camp',
+  '/campaigns/decathlon-corporate-cricket',
+  '/campaigns/van-heusen-store-opening',
+  '/campaigns/royal-crown-luxury-event',
 ];
 
 test('all 44 content routes load cleanly with unique title, H1, and zero console errors', async ({
@@ -110,13 +120,13 @@ test('unknown slugs return branded 404 page', async ({ page }) => {
 
 test('campaign portfolio filters work', async ({ page }) => {
   await page.goto('/campaigns');
-  await expect(page.locator('main h3')).toHaveCount(24);
+  await expect(page.locator('main h3')).toHaveCount(34);
 
   await page.getByRole('button', { name: 'Community activations' }).click();
-  await expect(page.locator('main h3')).toHaveCount(3);
+  await expect(page.locator('main h3')).toHaveCount(4);
 
   await page.getByRole('button', { name: /All Campaigns/i }).click();
-  await expect(page.locator('main h3')).toHaveCount(24);
+  await expect(page.locator('main h3')).toHaveCount(34);
 });
 
 test('FAQ accordion toggles cleanly', async ({ page }) => {
@@ -335,9 +345,9 @@ test('homepage campaign marquee supports controls, play/pause, and has no duplic
     '/campaigns'
   );
 
-  // Verify duplicate marquee track is hidden from assistive tech (16 accessible campaign links + 1 Explore All link = 17)
+  // Verify duplicate marquee track is hidden from assistive tech (28 accessible campaign links + 1 Explore All link = 29)
   const accessibleLinksCount = await marqueeSection.getByRole('link').count();
-  expect(accessibleLinksCount).toBe(17);
+  expect(accessibleLinksCount).toBe(29);
 
   // Prev / Next buttons
   await marqueeSection.getByRole('button', { name: 'Next campaigns' }).click();
