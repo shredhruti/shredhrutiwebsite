@@ -12,6 +12,8 @@
 /coverage
 /playwright-report
 /test-results
+/blob-report
+/playwright/.cache
 
 # next.js
 /.next/
@@ -35,7 +37,7 @@ yarn-error.log*
 !.env.example
 
 # qa & logs
-/artifacts/qa/
+/artifacts/
 *.log
 Thumbs.db
 
