@@ -10,6 +10,7 @@ import {
   type RecruitmentFormValues,
 } from '@/lib/validation';
 import { openWhatsAppEnquiry, prepareRecruitmentEnquiry, type PreparedEnquiry } from '@/lib/enquiry';
+import { trackRecruitmentSubmissionSuccess } from '@/lib/analytics';
 import { Button } from '@/components/ui/Button';
 import { FormField, inputBaseClasses } from './FormField';
 import { EnquiryPreview } from './EnquiryPreview';
@@ -48,6 +49,7 @@ export function RecruitmentForm() {
   function onSubmit(values: RecruitmentFormValues) {
     const enquiry = prepareRecruitmentEnquiry(values);
     setPrepared(enquiry);
+    trackRecruitmentSubmissionSuccess(values.role || undefined);
     openWhatsAppEnquiry(enquiry.whatsappHref);
   }
 

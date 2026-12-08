@@ -10,6 +10,7 @@ import {
   type ContactFormValues,
 } from '@/lib/validation';
 import { openWhatsAppEnquiry, prepareContactEnquiry, type PreparedEnquiry } from '@/lib/enquiry';
+import { trackContactSubmissionSuccess } from '@/lib/analytics';
 import { Button } from '@/components/ui/Button';
 import { FormField, inputBaseClasses } from './FormField';
 import { EnquiryPreview } from './EnquiryPreview';
@@ -37,6 +38,7 @@ export function ContactForm() {
   function onSubmit(values: ContactFormValues) {
     const enquiry = prepareContactEnquiry(values);
     setPrepared(enquiry);
+    trackContactSubmissionSuccess(values.subject ? 'custom_subject' : 'general');
     openWhatsAppEnquiry(enquiry.whatsappHref);
   }
 

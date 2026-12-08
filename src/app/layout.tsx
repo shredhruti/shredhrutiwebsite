@@ -5,6 +5,7 @@ import { siteConfig } from '@/config/site';
 import { SITE_CONFIG, constructMetadata } from '@/lib/metadata';
 import { buildOrganizationSchema, buildWebSiteSchema } from '@/lib/schema';
 import { JsonLd } from '@/components/seo/json-ld';
+import { GoogleAnalytics } from '@/components/seo/google-analytics';
 import { Header } from '@/components/navigation/Header';
 import { Footer } from '@/components/layout/Footer';
 import { CookieConsentBanner } from '@/components/layout/CookieConsentBanner';
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Footer />
         <FloatingWhatsAppButton />
         <CookieConsentBanner />
+        <GoogleAnalytics />
       </body>
     </html>
   );

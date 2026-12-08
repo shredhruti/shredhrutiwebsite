@@ -11,6 +11,7 @@ import {
   type QuoteFormValues,
 } from '@/lib/validation';
 import { openWhatsAppEnquiry, prepareQuoteEnquiry, type PreparedEnquiry } from '@/lib/enquiry';
+import { trackQuoteSubmissionSuccess } from '@/lib/analytics';
 import { Button } from '@/components/ui/Button';
 import { FormField, inputBaseClasses } from './FormField';
 import { EnquiryPreview } from './EnquiryPreview';
@@ -56,6 +57,7 @@ export function QuoteForm() {
   function onSubmit(values: QuoteFormValues) {
     const enquiry = prepareQuoteEnquiry(values);
     setPrepared(enquiry);
+    trackQuoteSubmissionSuccess(values.service || undefined);
     openWhatsAppEnquiry(enquiry.whatsappHref);
   }
 
