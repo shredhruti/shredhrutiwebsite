@@ -132,6 +132,15 @@
   }
 }
 
+@keyframes marquee-scroll-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .marquee-mask {
   -webkit-mask-image: linear-gradient(
     90deg,
@@ -174,6 +183,10 @@
   width: max-content;
   animation: marquee-scroll var(--marquee-duration, 38s) linear infinite;
   will-change: transform;
+}
+
+.marquee-track-reverse {
+  animation-name: marquee-scroll-reverse;
 }
 
 .marquee-track[data-paused='true'],

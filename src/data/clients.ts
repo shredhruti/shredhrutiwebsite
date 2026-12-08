@@ -2,6 +2,7 @@ import type { ClientBrand } from '@/types';
 
 export interface ClientLogoMark {
   name: string;
+  sector: string;
   logoSrc: string;
   campaignSlug?: string;
   opticalSize: 'compact' | 'standard' | 'tall';
@@ -10,78 +11,92 @@ export interface ClientLogoMark {
 export const clientLogoMarks: ClientLogoMark[] = [
   {
     name: 'Himalaya',
+    sector: 'Healthcare & Wellness',
     logoSrc: '/clients/himalaya.png',
     campaignSlug: 'himalaya-mothers-day',
     opticalSize: 'tall',
   },
   {
     name: 'IKEA',
+    sector: 'Home & Retail',
     logoSrc: '/clients/ikea.jpg',
     opticalSize: 'compact',
   },
   {
     name: 'Asian Paints',
+    sector: 'Home & Decor',
     logoSrc: '/clients/asian-paints.png',
     opticalSize: 'standard',
   },
   {
     name: 'PhonePe',
+    sector: 'FinTech',
     logoSrc: '/clients/phonepe.png',
     opticalSize: 'standard',
   },
   {
     name: 'upGrad',
+    sector: 'EdTech',
     logoSrc: '/clients/upgrad.png',
     opticalSize: 'standard',
   },
   {
     name: 'Kushal’s',
+    sector: 'Jewellery & Fashion',
     logoSrc: '/clients/kushals.png',
     campaignSlug: 'kushals-walking-activation',
     opticalSize: 'standard',
   },
   {
     name: 'Euler',
+    sector: 'EV Mobility',
     logoSrc: '/clients/euler.png',
     opticalSize: 'compact',
   },
   {
     name: 'Mebaz',
+    sector: 'Ethnic Fashion',
     logoSrc: '/clients/mebaz.png',
     opticalSize: 'tall',
   },
   {
     name: 'Kinder Creamy',
+    sector: 'FMCG & Food',
     logoSrc: '/clients/kinder-creamy.jpg',
     campaignSlug: 'kinder-creamy-sampling',
     opticalSize: 'tall',
   },
   {
     name: 'Ibaco',
+    sector: 'Food & Beverages',
     logoSrc: '/clients/ibaco.jpg',
     campaignSlug: 'ibaco-vouchers',
     opticalSize: 'standard',
   },
   {
     name: 'CMR Shopping Mall',
+    sector: 'Shopping Malls',
     logoSrc: '/clients/cmr-shopping-mall.jpg',
     campaignSlug: 'cmr-bike-lookwalkers',
     opticalSize: 'tall',
   },
   {
     name: 'KTM',
+    sector: 'Automobile',
     logoSrc: '/clients/ktm.png',
     campaignSlug: 'ktm-mall-launch',
     opticalSize: 'compact',
   },
   {
     name: 'Swiggy Instamart',
+    sector: 'Quick Commerce',
     logoSrc: '/clients/instamart.png',
     campaignSlug: 'swiggy-instamart-community',
     opticalSize: 'standard',
   },
   {
     name: 'Reebok',
+    sector: 'Sportswear',
     logoSrc: '/clients/reebok.png',
     opticalSize: 'compact',
   },

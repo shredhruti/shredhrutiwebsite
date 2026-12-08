@@ -33,8 +33,8 @@ export default function HomePage() {
       {/* 1. Full-Width Cinematic Background Hero */}
       <CinematicHero />
 
-      {/* 2. Client Brand Portfolio Marquee */}
-      <section className="border-b border-[var(--border-default)] bg-white py-7 sm:py-9 lg:py-11">
+      {/* 2. Client Brand Portfolio Showcase */}
+      <section className="border-b border-[#E1DDD2] bg-gradient-to-b from-white via-[#FCFBF8] to-[#FAF9F5] py-10 sm:py-12 lg:py-14">
         <div className="mx-auto max-w-[1440px]">
           <ClientLogoMarquee showSectionIntro showFooterCta />
         </div>
