@@ -13,9 +13,9 @@ export const companyData = {
   homeAbout: {
     eyebrow: 'About Shre Dhruti Agency',
     headline: 'People behind powerful brand experiences.',
-    body: 'We connect brands with the right people through professional promotional staffing, impactful brand activations and reliable on-ground execution.',
+    body: 'We connect brands with trained promotional manpower through brand activations, in-store sampling, BTL outdoor campaigns, and professional event staffing across India.',
     secondaryBody:
-      'From retail promotions to corporate events, we turn campaign objectives into meaningful experiences.',
+      'From flagship retail openings and mall launches to corporate summits and exhibitions, we turn campaign briefs into dependable on-ground experiences.',
     cta: { label: 'Discover Our Story', href: '/about' },
     strengths: [
       {

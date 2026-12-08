@@ -7,14 +7,15 @@ export const founderData = {
   eyebrow: 'Leadership with purpose',
   headline: 'Leadership with purpose.',
   summary:
-    'Shre Dhruti Agency is a woman-led enterprise focused on connecting brands with suitable people for promotional campaigns and events.',
+    'Shre Dhruti Agency is a woman-led enterprise focused on connecting brands with suitable people for promotional campaigns, activations, and live events.',
   homeSummary:
-    'Rekha Pandre, Founder & Brand Activation Consultant, leads a people-focused agency committed to reliability, adaptability and quality.',
+    'Rekha Pandre, Founder & Brand Activation Consultant, leads a people-first promotional manpower agency committed to reliable briefing, adaptable staffing, and disciplined on-ground quality.',
   sectionTitle: 'A people-first business',
   sectionBody:
-    "The agency's approach centres on understanding project requirements, sourcing suitable personnel and coordinating activities with a commitment to quality.",
+    'Every campaign begins with understanding your venue, audience, and brand voice—followed by careful promoter selection, pre-shift briefing, and coordinated on-ground execution across retail, corporate, and community environments.',
   connectTitle: "Let's connect",
-  connectBody: 'Discuss your next brand activation or staffing requirement with the agency.',
+  connectBody:
+    'Discuss your upcoming brand activation, promotional manpower, or event staffing brief directly with Rekha Pandre.',
   portraitSrc: '/images/founder/rekha-pandre.webp',
   portraitAlt: 'Rekha Pandre, Founder & Brand Activation Consultant at Shre Dhruti Agency',
 } as const;
