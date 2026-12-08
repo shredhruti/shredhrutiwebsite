@@ -20,7 +20,7 @@ const homeServices: ServiceShowcaseItem[] = [
     slug: 'promotional-campaigns',
     title: 'Promotional Campaigns',
     description:
-      'Trained promotional teams executing targeted, high-impact brand campaigns.',
+      'Trained promotional teams executing targeted, high-impact campaigns.',
     imageSrc: '/images/services/promotional-campaigns.webp',
     imageAlt: 'Promotional team engaging customers and sharing campaign products in a commercial space',
     objectPosition: '55% 22%',
@@ -30,7 +30,7 @@ const homeServices: ServiceShowcaseItem[] = [
     slug: 'event-staffing',
     title: 'Event Staffing',
     description:
-      'Professional hosts, promoters, and support personnel for corporate and live events.',
+      'Professional hosts, promoters, and support staff for live events.',
     imageSrc: '/images/services/event-staffing.webp',
     imageAlt: 'Uniformed corporate event hosts welcoming guests at a reception desk',
     objectPosition: '55% 20%',
@@ -50,7 +50,7 @@ const homeServices: ServiceShowcaseItem[] = [
     slug: 'product-launches',
     title: 'Product & Store Launches',
     description:
-      'Memorable launch experiences for new products, flagships, and store openings.',
+      'Memorable launch experiences for new products and flagships.',
     imageSrc: '/images/services/product-launches.webp',
     imageAlt: 'Brand presenter unveiling a new product collection before an applauding audience',
     objectPosition: '50% 22%',
@@ -70,7 +70,7 @@ const homeServices: ServiceShowcaseItem[] = [
     slug: 'btl-marketing',
     title: 'BTL & Outdoor Promotions',
     description:
-      'Creative, targeted on-ground promotional activities in high-footfall zones.',
+      'Creative on-ground promotional activities in high-footfall zones.',
     imageSrc: '/images/services/outdoor-promotions.webp',
     imageAlt: 'Outdoor promotional team engaging visitors at an open-air brand canopy',
     objectPosition: '50% 25%',
@@ -80,7 +80,7 @@ const homeServices: ServiceShowcaseItem[] = [
     slug: 'exhibitions-events',
     title: 'Exhibitions & Event Support',
     description:
-      'Dedicated booth personnel for exhibitions, trade shows, and conventions.',
+      'Dedicated booth personnel for exhibitions and trade shows.',
     imageSrc: '/images/services/exhibitions-event-support.webp',
     imageAlt: 'Event support personnel assisting visitors at an exhibition trade booth',
     objectPosition: '50% 25%',
@@ -97,26 +97,28 @@ const homeServices: ServiceShowcaseItem[] = [
   },
 ];
 
+// Wide feature slots on desktop 4-column grid: 01 (row 1), 06 (row 2), 09 (row 3) -> 3 exact full rows, zero gaps
+const desktopWideIndices = new Set([0, 5, 8]);
+
 /**
- * Asymmetric Editorial Bento Photography Grid:
- * Card 01 spans 2 columns on desktop as the flagship visual anchor, followed by
- * crisp, untruncated photography-led service tiles.
+ * Balanced 3-row Editorial Bento Photography Grid:
+ * Zero orphan gaps on mobile (1-col), tablet (2-col), and desktop (4-col).
  */
 export function ServicesEditorialGrid() {
   return (
-    <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+    <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-4 lg:gap-5">
       {homeServices.map((service, index) => {
+        const isWideDesktop = desktopWideIndices.has(index);
         const isFeatured = index === 0;
+
         return (
           <Link
             key={service.slug}
             href={`/services/${service.slug}`}
             className={cn(
-              'group relative block overflow-hidden rounded-2xl border border-[#E5E0D3] bg-[#06452F] shadow-[0_6px_22px_rgba(6,69,47,0.06)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#C6A13B]/65 hover:shadow-[0_18px_40px_rgba(6,69,47,0.14)] focus-visible:outline-2 focus-visible:outline-offset-4',
-              isFeatured
-                ? 'h-[290px] sm:h-[320px] md:col-span-2 lg:h-[340px]'
-                : 'h-[260px] sm:h-[280px] lg:h-[340px]',
-              index === homeServices.length - 1 && 'md:col-span-2 lg:col-span-2'
+              'group relative block h-[260px] overflow-hidden rounded-2xl border border-[#E5E0D3] bg-[#06452F] shadow-[0_6px_22px_rgba(6,69,47,0.06)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#C6A13B]/75 hover:shadow-[0_18px_40px_rgba(6,69,47,0.14)] focus-visible:outline-2 focus-visible:outline-offset-4 sm:h-[280px] lg:h-[296px]',
+              isFeatured && 'md:col-span-2',
+              isWideDesktop ? 'lg:col-span-2' : 'lg:col-span-1'
             )}
           >
             <Image
@@ -124,25 +126,25 @@ export function ServicesEditorialGrid() {
               alt={service.imageAlt}
               fill
               sizes={
-                isFeatured || index === homeServices.length - 1
-                  ? '(max-width: 767px) 100vw, 66vw'
-                  : '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw'
+                isWideDesktop
+                  ? '(max-width: 767px) 100vw, 50vw'
+                  : '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 25vw'
               }
               style={{ objectPosition: service.objectPosition ?? '50% 24%' }}
               className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
 
-            {/* Clean localized bottom scrim */}
+            {/* Localized emerald-charcoal scrim for crisp WCAG AA contrast */}
             <div
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(180deg, rgba(6, 69, 47, 0.08) 0%, rgba(12, 22, 18, 0.14) 45%, rgba(6, 30, 22, 0.88) 100%)',
+                  'linear-gradient(180deg, rgba(6, 69, 47, 0.08) 0%, rgba(12, 22, 18, 0.16) 42%, rgba(5, 28, 20, 0.92) 100%)',
               }}
               aria-hidden="true"
             />
 
-            <div className="relative z-10 flex h-full flex-col justify-between p-5 sm:p-6">
+            <div className="relative z-10 flex h-full flex-col justify-between p-5">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center rounded-full bg-[#06452F]/80 px-3 py-1 text-[11px] font-semibold tracking-[0.16em] text-[#DFC47B] backdrop-blur-sm">
                   {service.number}
@@ -159,15 +161,13 @@ export function ServicesEditorialGrid() {
               <div>
                 <h3
                   className={cn(
-                    'font-editorial font-medium leading-[1.18] text-[#FAF8F2]',
-                    isFeatured
-                      ? 'text-[25px] sm:text-[28px] lg:text-[30px]'
-                      : 'text-[22px] sm:text-[24px]'
+                    'font-editorial font-medium leading-[1.2] text-[#FAF8F2]',
+                    isWideDesktop ? 'text-[23px] sm:text-[26px]' : 'text-[20px] sm:text-[22px]'
                   )}
                 >
                   {service.title}
                 </h3>
-                <p className="mt-1.5 max-w-[46ch] text-[13.5px] leading-[1.5] text-[#FAF8F2]/90 sm:text-[14.5px]">
+                <p className="mt-1.5 max-w-[44ch] text-[13px] leading-[1.5] text-[#FAF8F2]/90 sm:text-[13.5px]">
                   {service.description}
                 </p>
               </div>
