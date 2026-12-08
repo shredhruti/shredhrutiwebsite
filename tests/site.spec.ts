@@ -268,11 +268,6 @@ test('responsive check across 320px to 2560px with zero horizontal overflow and 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/', { waitUntil: 'networkidle' });
   await page.screenshot({ path: 'artifacts/qa/home-desktop-1440.png', fullPage: false });
-  await page
-    .getByRole('heading', { name: 'Great experiences begin with the right people.' })
-    .scrollIntoViewIfNeeded();
-  await page.waitForTimeout(500);
-  await page.screenshot({ path: 'artifacts/qa/about-desktop-1440.png', fullPage: false });
 
   await page
     .getByRole('heading', { name: 'Bringing brands to life.' })

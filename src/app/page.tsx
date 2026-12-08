@@ -5,7 +5,6 @@ import { campaignsData } from '@/data/campaigns';
 import { createPageMetadata } from '@/lib/metadata';
 import { Container } from '@/components/ui/Container';
 import { ServicesEditorialGrid } from '@/components/services/ServicesEditorialGrid';
-import { AboutSection } from '@/components/sections/AboutSection';
 import { CampaignMarquee } from '@/components/sections/CampaignMarquee';
 import { IndustriesSection } from '@/components/sections/IndustriesSection';
 import { ProcessSection } from '@/components/sections/ProcessSection';
@@ -36,10 +35,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Signature Editorial "The Human Connection" About Section */}
-      <AboutSection />
-
-      {/* 4. The Founder Editorial (Elevated higher for immediate trust) */}
+      {/* 3. The Founder Editorial */}
       <FounderSection />
 
       {/* 5. Photography-Led Services Showcase */}
