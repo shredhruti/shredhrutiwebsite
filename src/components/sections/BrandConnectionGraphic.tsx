@@ -1,143 +1,72 @@
 'use client';
 
+import Image from 'next/image';
 import { motion, useReducedMotion } from 'motion/react';
 
 /**
- * Bespoke lotus-inspired architectural SVG communicating the agency's three
- * interconnected pillars: People, Activation, and Execution.
+ * Official Shre Dhruti Agency lotus emblem framed by a subtle architectural
+ * champagne-gold halo, soft ambient lighting, and refined hover illumination.
  */
 export function BrandConnectionGraphic() {
   const shouldReduceMotion = useReducedMotion();
   const ease = [0.22, 1, 0.36, 1] as const;
 
   return (
-    <div className="mx-auto w-full max-w-[300px] sm:max-w-[360px] lg:max-w-[440px]">
+    <motion.div
+      initial={shouldReduceMotion ? undefined : { opacity: 0, y: 14 }}
+      whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.6, ease }}
+      className="group relative mx-auto flex w-full max-w-[300px] items-center justify-center py-4 sm:max-w-[360px] lg:max-w-[420px]"
+    >
+      {/* Ambient warm champagne-gold lighting aura */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-4 rounded-full bg-[radial-gradient(circle,rgba(198,161,59,0.16)_0%,rgba(198,161,59,0.05)_48%,transparent_72%)] opacity-80 blur-2xl transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none"
+      />
+
+      {/* Subtle architectural concentric orbital rings */}
       <svg
-        viewBox="0 0 420 340"
+        viewBox="0 0 360 360"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        role="img"
-        aria-label="Abstract lotus-inspired illustration representing three interconnected pillars: People, Activation, and Execution"
-        className="h-auto w-full overflow-visible"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full"
       >
-        {/* Delicate outer geometric halo arc */}
-        <motion.path
-          d="M 52 248 A 178 178 0 0 1 368 248"
+        <circle
+          cx="180"
+          cy="180"
+          r="164"
           stroke="#E1DDD2"
-          strokeWidth="1.25"
-          strokeLinecap="round"
-          initial={shouldReduceMotion ? undefined : { pathLength: 0, opacity: 0 }}
-          whileInView={shouldReduceMotion ? undefined : { pathLength: 1, opacity: 1 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.65, ease }}
-        />
-
-        {/* Subtle inner champagne dashed orbital curve */}
-        <motion.path
-          d="M 86 254 A 138 138 0 0 1 334 254"
-          stroke="#C6A13B"
-          strokeOpacity="0.45"
           strokeWidth="1"
-          strokeDasharray="4 6"
-          initial={shouldReduceMotion ? undefined : { opacity: 0 }}
-          whileInView={shouldReduceMotion ? undefined : { opacity: 1 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.6, delay: 0.1, ease }}
+          className="transition-colors duration-500 group-hover:stroke-[#C6A13B]/45 motion-reduce:transition-none"
         />
-
-        {/* Left Lotus Petal — People (Soft Sage) */}
-        <motion.path
-          d="M 210 278 C 138 264 78 212 72 134 C 136 138 188 188 210 278 Z"
-          fill="#E5EDE6"
+        <circle
+          cx="180"
+          cy="180"
+          r="138"
           stroke="#C6A13B"
-          strokeWidth="1.25"
-          initial={shouldReduceMotion ? undefined : { opacity: 0, y: 12 }}
-          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.5, delay: 0.08, ease }}
-        />
-
-        {/* Right Lotus Petal — Execution (Warm Champagne) */}
-        <motion.path
-          d="M 210 278 C 282 264 342 212 348 134 C 284 138 232 188 210 278 Z"
-          fill="#F2E8D0"
-          stroke="#C6A13B"
-          strokeWidth="1.25"
-          initial={shouldReduceMotion ? undefined : { opacity: 0, y: 12 }}
-          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.5, delay: 0.16, ease }}
-        />
-
-        {/* Center Crown Lotus Petal — Activation (Pure Ivory with Refined Gold Outline) */}
-        <motion.path
-          d="M 210 278 C 160 218 158 122 210 54 C 262 122 260 218 210 278 Z"
-          fill="#FFFFFF"
-          stroke="#C6A13B"
-          strokeWidth="1.5"
-          initial={shouldReduceMotion ? undefined : { opacity: 0, y: 14 }}
-          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.55, delay: 0.22, ease }}
-        />
-
-        {/* Delicate center axis & foundation line */}
-        <motion.line
-          x1="210"
-          y1="82"
-          x2="210"
-          y2="278"
-          stroke="#C6A13B"
-          strokeOpacity="0.45"
+          strokeOpacity="0.32"
           strokeWidth="1"
-          initial={shouldReduceMotion ? undefined : { pathLength: 0, opacity: 0 }}
-          whileInView={shouldReduceMotion ? undefined : { pathLength: 1, opacity: 1 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.5, delay: 0.28, ease }}
+          strokeDasharray="3 6"
         />
-        <line x1="94" y1="278" x2="326" y2="278" stroke="#E1DDD2" strokeWidth="1.25" />
-
-        {/* Selective emerald focal nodes at the three pillar vertices */}
-        <circle cx="116" cy="176" r="3.5" fill="#06452F" />
-        <circle cx="210" cy="54" r="4" fill="#06452F" />
-        <circle cx="304" cy="176" r="3.5" fill="#06452F" />
-        <circle cx="210" cy="278" r="4.5" fill="#C6A13B" />
-
-        {/* Subtle editorial pillar annotations */}
-        <text
-          x="116"
-          y="302"
-          textAnchor="middle"
-          fill="#65736B"
-          fontSize="10.5"
-          fontWeight="600"
-          letterSpacing="0.16em"
-        >
-          PEOPLE
-        </text>
-        <text
-          x="210"
-          y="32"
-          textAnchor="middle"
-          fill="#06452F"
-          fontSize="10.5"
-          fontWeight="600"
-          letterSpacing="0.16em"
-        >
-          ACTIVATION
-        </text>
-        <text
-          x="304"
-          y="302"
-          textAnchor="middle"
-          fill="#65736B"
-          fontSize="10.5"
-          fontWeight="600"
-          letterSpacing="0.16em"
-        >
-          EXECUTION
-        </text>
+        {/* Cardinal gold accent ticks */}
+        <circle cx="180" cy="16" r="2.5" fill="#C6A13B" fillOpacity="0.7" />
+        <circle cx="180" cy="344" r="2.5" fill="#C6A13B" fillOpacity="0.7" />
+        <circle cx="16" cy="180" r="2" fill="#06452F" fillOpacity="0.45" />
+        <circle cx="344" cy="180" r="2" fill="#06452F" fillOpacity="0.45" />
       </svg>
-    </div>
+
+      {/* Official Shre Dhruti Agency SD Lotus Emblem */}
+      <div className="relative z-10 w-[72%] sm:w-[74%]">
+        <Image
+          src="/brand/shre-dhruti-lotus-emblem.svg"
+          alt="Shre Dhruti Agency lotus emblem"
+          width={1120}
+          height={875}
+          className="h-auto w-full object-contain transition-all duration-500 ease-out group-hover:scale-[1.03] group-hover:brightness-105 group-hover:drop-shadow-[0_10px_24px_rgba(198,161,59,0.28)] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+        />
+      </div>
+    </motion.div>
   );
 }
