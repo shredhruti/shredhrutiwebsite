@@ -15,7 +15,7 @@ export function FAQSection() {
   return (
     <section
       aria-labelledby="faq-section-heading"
-      className="border-b border-[#E4E4DF] bg-[#FAF9F6] py-7 sm:py-9 lg:py-10"
+      className="border-b border-[#E4E4DF] bg-[#FAF9F6] py-6 sm:py-7 lg:py-8"
     >
       <Container>
         <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-0 xl:gap-x-16">
@@ -28,7 +28,7 @@ export function FAQSection() {
           <div className="order-2 lg:col-span-8 lg:col-start-5 lg:row-span-2 lg:row-start-1 lg:self-start">
             <FAQAccordion items={homeFaqsData} />
 
-            <div className="mt-4 flex justify-start sm:mt-5">
+            <div className="mt-3 flex justify-start sm:mt-4">
               <Link
                 href="/faq"
                 className="group inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold text-[#06452F] transition-colors hover:text-[#917221] focus-visible:outline-2 focus-visible:outline-offset-4"

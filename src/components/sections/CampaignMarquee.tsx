@@ -321,7 +321,7 @@ export function CampaignMarquee({ campaigns }: CampaignMarqueeProps) {
     <section
       ref={sectionRef}
       aria-label="Campaign portfolio showcase"
-      className="border-y border-[var(--border-default)] bg-[var(--background-warm)] py-7 sm:py-9 lg:py-10"
+      className="border-y border-[var(--border-default)] bg-[var(--background-warm)] py-6 sm:py-7 lg:py-8"
     >
       <Container>
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
@@ -380,7 +380,7 @@ export function CampaignMarquee({ campaigns }: CampaignMarqueeProps) {
         onPointerUp={handlePointerEnd}
         onPointerCancel={handlePointerEnd}
         style={{ touchAction: 'pan-y' }}
-        className="relative mt-6 w-full cursor-grab overflow-hidden active:cursor-grabbing sm:mt-7"
+        className="relative mt-4 w-full cursor-grab overflow-hidden active:cursor-grabbing sm:mt-5"
       >
         <div
           className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-12 bg-gradient-to-r from-[var(--background-warm)] to-transparent lg:block"
@@ -427,7 +427,7 @@ export function CampaignMarquee({ campaigns }: CampaignMarqueeProps) {
 
       {/* Minimal carousel footer */}
       <Container>
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-default)] pt-4">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-default)] pt-3">
           <div className="flex items-center gap-3.5">
             <button
               type="button"

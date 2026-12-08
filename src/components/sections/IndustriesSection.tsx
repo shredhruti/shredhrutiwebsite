@@ -12,7 +12,7 @@ export function IndustriesSection() {
   return (
     <section
       aria-labelledby="industry-ecosystem-heading"
-      className="border-b border-[#E3E2DA] bg-[#FAF9F5] py-8 sm:py-10 lg:py-11"
+      className="border-b border-[#E3E2DA] bg-[#FAF9F5] py-6 sm:py-7 lg:py-8"
     >
       <Container className="px-5 sm:px-6 lg:px-10">
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
@@ -21,7 +21,7 @@ export function IndustriesSection() {
 
             <h2
               id="industry-ecosystem-heading"
-              className="mt-2.5 font-editorial text-[clamp(2rem,3.4vw,3.15rem)] font-medium leading-[1.12] tracking-[-0.015em] text-[#17231E]"
+              className="mt-2 font-editorial text-[clamp(1.75rem,2.7vw,2.65rem)] font-medium leading-[1.15] tracking-[-0.015em] text-[#17231E]"
             >
               Across industries.{' '}
               <em className="font-normal italic text-[#917221]">Beyond expectations.</em>
@@ -46,7 +46,7 @@ export function IndustriesSection() {
           </div>
         </div>
 
-        <div className="mt-6 sm:mt-7">
+        <div className="mt-5 sm:mt-6">
           <IndustryGrid />
         </div>
       </Container>

@@ -29,7 +29,7 @@ export default function HomePage() {
       <CinematicHero />
 
       {/* 2. Client Brand Portfolio Showcase */}
-      <section className="border-b border-[#E1DDD2] bg-white py-6 sm:py-7 lg:py-8">
+      <section className="border-b border-[#E1DDD2] bg-white py-5 sm:py-6 lg:py-7">
         <div className="mx-auto max-w-[1440px]">
           <ClientLogoMarquee showSectionIntro showFooterCta />
         </div>
@@ -39,7 +39,7 @@ export default function HomePage() {
       <FounderSection />
 
       {/* 4. Photography-Led Services Showcase */}
-      <section className="border-b border-[#E8E8E4] bg-[#FAF9F5] py-8 sm:py-10 lg:py-11">
+      <section className="border-b border-[#E8E8E4] bg-[#FAF9F5] py-6 sm:py-7 lg:py-8">
         <Container>
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
@@ -72,24 +72,8 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-6 sm:mt-7">
+          <div className="mt-5 sm:mt-6">
             <ServicesEditorialGrid />
-          </div>
-
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#E8E8E4] pt-4">
-            <p className="text-[15px] font-medium text-[var(--text-heading)]">
-              Have a campaign in mind?
-            </p>
-            <Link
-              href="/request-a-quote"
-              className="group inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold text-[var(--brand-primary)] transition-colors hover:text-[var(--brand-secondary)]"
-            >
-              <span>Discuss Your Campaign</span>
-              <ArrowUpRight
-                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
-            </Link>
           </div>
         </Container>
       </section>

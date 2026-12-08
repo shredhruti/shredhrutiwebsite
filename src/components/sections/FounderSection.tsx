@@ -13,7 +13,7 @@ export function FounderSection() {
   return (
     <section
       aria-labelledby="founder-editorial-heading"
-      className="relative overflow-hidden border-b border-[#E3E2DA] bg-white py-8 sm:py-10 lg:py-11"
+      className="relative overflow-hidden border-b border-[#E3E2DA] bg-white py-6 sm:py-7 lg:py-8"
     >
       {/* Subtle warm radial glow behind the portrait stage */}
       <div
