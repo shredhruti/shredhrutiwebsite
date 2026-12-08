@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { useReducedMotion } from 'motion/react';
 import { ArrowUpRight, Pause, Play } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
-import { SectionEyebrow } from '@/components/ui/SectionEyebrow';
 import { clientLogoMarks, type ClientLogoMark } from '@/data/clients';
 import { cn } from '@/lib/utils';
 
@@ -17,9 +16,9 @@ interface ClientLogoMarqueeProps {
 }
 
 const opticalHeightClasses: Record<ClientLogoMark['opticalSize'], string> = {
-  compact: 'h-7 sm:h-8 md:h-9 lg:h-10',
-  standard: 'h-8 sm:h-9 md:h-10 lg:h-11',
-  tall: 'h-9 sm:h-10 md:h-11 lg:h-12',
+  compact: 'h-6 sm:h-7',
+  standard: 'h-7 sm:h-8',
+  tall: 'h-8 sm:h-9',
 };
 
 function BrandLogoItem({
@@ -29,6 +28,9 @@ function BrandLogoItem({
   brand: ClientLogoMark;
   isDuplicate?: boolean;
 }) {
+  const pillClass =
+    'group inline-flex h-14 min-w-[148px] shrink-0 items-center justify-center rounded-xl border border-[#EAE6DA] bg-white px-6 shadow-[0_1px_4px_rgba(6,69,47,0.03)] transition-all duration-300 ease-out sm:h-16 sm:min-w-[168px] sm:px-7';
+
   const img = (
     <Image
       src={brand.logoSrc}
@@ -36,16 +38,14 @@ function BrandLogoItem({
       width={220}
       height={84}
       className={cn(
-        'w-auto object-contain transition-transform duration-300 ease-out group-hover:scale-[1.06]',
+        'w-auto max-w-[116px] object-contain transition-transform duration-300 ease-out group-hover:scale-[1.05] sm:max-w-[132px]',
         opticalHeightClasses[brand.opticalSize]
       )}
     />
   );
 
   if (isDuplicate) {
-    return (
-      <div className="inline-flex shrink-0 items-center justify-center py-2 opacity-90">{img}</div>
-    );
+    return <div className={pillClass}>{img}</div>;
   }
 
   if (brand.campaignSlug) {
@@ -53,7 +53,10 @@ function BrandLogoItem({
       <Link
         href={`/campaigns/${brand.campaignSlug}`}
         aria-label={`${brand.name} — View campaign case study`}
-        className="group inline-flex shrink-0 items-center justify-center rounded-[var(--radius-sm)] py-2 opacity-90 transition-opacity duration-200 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-4"
+        className={cn(
+          pillClass,
+          'hover:-translate-y-0.5 hover:border-[#C6A13B]/60 hover:shadow-[0_8px_20px_rgba(6,69,47,0.07)] focus-visible:outline-2 focus-visible:outline-offset-4'
+        )}
       >
         {img}
       </Link>
@@ -61,7 +64,12 @@ function BrandLogoItem({
   }
 
   return (
-    <div className="group inline-flex shrink-0 items-center justify-center py-2 opacity-90 transition-opacity duration-200 hover:opacity-100">
+    <div
+      className={cn(
+        pillClass,
+        'hover:-translate-y-0.5 hover:border-[#C6A13B]/45 hover:shadow-[0_6px_16px_rgba(6,69,47,0.05)]'
+      )}
+    >
       {img}
     </div>
   );
@@ -136,63 +144,28 @@ export function ClientLogoMarquee({
     <div ref={containerRef} className={cn('w-full', className)}>
       {showSectionIntro ? (
         <Container className="px-5 sm:px-6 lg:px-10">
-          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-            <div className="max-w-2xl">
-              <SectionEyebrow>BRANDS IN OUR PORTFOLIO</SectionEyebrow>
-
-              <h2 className="mt-2 font-editorial text-[clamp(1.65rem,2.8vw,2.35rem)] font-medium leading-[1.15] tracking-[-0.015em] text-[#17231E]">
-                Great Brands.{' '}
-                <em className="font-normal italic text-[#917221]">Meaningful Connections.</em>
-              </h2>
-
-              <p className="mt-1.5 text-[14px] leading-relaxed text-[#65736B] sm:text-[15px]">
-                Connecting brands with people across diverse industries.
+          <div className="mx-auto max-w-2xl text-center">
+            <div className="inline-flex items-center justify-center gap-3">
+              <span aria-hidden="true" className="h-px w-6 bg-[#C6A13B] sm:w-8" />
+              <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#917221] sm:text-[11px]">
+                Brands in Our Portfolio
               </p>
+              <span aria-hidden="true" className="h-px w-6 bg-[#C6A13B] sm:w-8" />
             </div>
 
-            {showFooterCta ? (
-              <div className="flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  aria-label={userPaused ? 'Resume brand logo marquee' : 'Pause brand logo marquee'}
-                  aria-pressed={userPaused}
-                  onClick={() => setUserPaused((prev) => !prev)}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#E1DDD2] bg-white px-4 text-xs font-medium text-[#65736B] transition-colors hover:border-[#C6A13B]/60 hover:text-[#06452F]"
-                >
-                  {userPaused ? (
-                    <>
-                      <Play className="h-3.5 w-3.5 text-[#06452F]" aria-hidden="true" />
-                      <span>Resume</span>
-                    </>
-                  ) : (
-                    <>
-                      <Pause className="h-3.5 w-3.5 text-[#06452F]" aria-hidden="true" />
-                      <span>Pause</span>
-                    </>
-                  )}
-                </button>
-
-                <Link
-                  href="/clients"
-                  className="group inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#06452F] px-5 text-[13px] font-semibold text-[#FAF8F2] shadow-sm transition-all duration-200 hover:bg-[#053725] focus-visible:outline-2 focus-visible:outline-offset-4"
-                >
-                  <span>Explore Our Clients</span>
-                  <ArrowUpRight
-                    className="h-4 w-4 text-[#C6A13B] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </Link>
-              </div>
-            ) : null}
+            <h2 className="mt-2 font-editorial text-[26px] font-medium leading-[1.18] tracking-[-0.015em] text-[#17231E] sm:text-[32px] lg:text-[36px]">
+              Great Brands.{' '}
+              <em className="font-normal italic text-[#917221]">Meaningful Connections.</em>
+            </h2>
           </div>
         </Container>
       ) : null}
 
-      {/* Clean Single-Row Cardless Logo Marquee */}
+      {/* Sleek Single-Row Logo Ribbon */}
       <div
         className={cn(
-          'marquee-container marquee-mask relative overflow-hidden',
-          showSectionIntro ? 'mt-6 sm:mt-7' : 'py-1'
+          'marquee-container marquee-mask relative overflow-hidden border-y border-[#EFECE3] bg-[#FCFBF8] py-4 sm:py-5',
+          showSectionIntro ? 'mt-5 sm:mt-6' : 'py-2'
         )}
         aria-label="Brands featured in our promotional portfolio"
       >
@@ -203,7 +176,7 @@ export function ClientLogoMarquee({
         >
           <div
             ref={primaryGroupRef}
-            className="flex shrink-0 items-center gap-10 pr-10 sm:gap-12 sm:pr-12 md:gap-14 md:pr-14 lg:gap-16 lg:pr-16"
+            className="flex shrink-0 items-center gap-4 pr-4 sm:gap-5 sm:pr-5 lg:gap-6 lg:pr-6"
           >
             {clientLogoMarks.map((brand) => (
               <BrandLogoItem key={`primary-${brand.name}`} brand={brand} />
@@ -212,7 +185,7 @@ export function ClientLogoMarquee({
 
           <div
             aria-hidden="true"
-            className="marquee-duplicate flex shrink-0 items-center gap-10 pr-10 sm:gap-12 sm:pr-12 md:gap-14 md:pr-14 lg:gap-16 lg:pr-16"
+            className="marquee-duplicate flex shrink-0 items-center gap-4 pr-4 sm:gap-5 sm:pr-5 lg:gap-6 lg:pr-6"
           >
             {clientLogoMarks.map((brand) => (
               <BrandLogoItem key={`dup-${brand.name}`} brand={brand} isDuplicate />
@@ -220,6 +193,42 @@ export function ClientLogoMarquee({
           </div>
         </div>
       </div>
+
+      {/* Balanced Centered Controls */}
+      {showFooterCta ? (
+        <div className="mt-5 flex items-center justify-center gap-3 px-5">
+          <Link
+            href="/clients"
+            className="group inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#06452F] px-5 text-[13px] font-semibold text-[#FAF8F2] shadow-sm transition-all duration-200 hover:bg-[#053725] focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            <span>Explore Our Clients</span>
+            <ArrowUpRight
+              className="h-3.5 w-3.5 text-[#C6A13B] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </Link>
+
+          <button
+            type="button"
+            aria-label={userPaused ? 'Resume brand logo marquee' : 'Pause brand logo marquee'}
+            aria-pressed={userPaused}
+            onClick={() => setUserPaused((prev) => !prev)}
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#E1DDD2] bg-white px-4 text-xs font-medium text-[#65736B] transition-colors hover:border-[#C6A13B]/60 hover:text-[#06452F]"
+          >
+            {userPaused ? (
+              <>
+                <Play className="h-3.5 w-3.5 text-[#06452F]" aria-hidden="true" />
+                <span>Resume</span>
+              </>
+            ) : (
+              <>
+                <Pause className="h-3.5 w-3.5 text-[#06452F]" aria-hidden="true" />
+                <span>Pause</span>
+              </>
+            )}
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }
