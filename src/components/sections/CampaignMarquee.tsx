@@ -32,9 +32,9 @@ function MarqueeCard({
       aria-hidden={isDuplicate ? true : undefined}
       onClick={onCardClickCapture}
       draggable={false}
-      className="group block w-[78vw] max-w-[330px] shrink-0 select-none focus-visible:outline-2 focus-visible:outline-offset-4 sm:w-[310px] sm:max-w-none md:w-[330px] lg:w-[348px] xl:w-[388px] 2xl:w-[404px]"
+      className="group block w-[78vw] max-w-[330px] shrink-0 select-none rounded-2xl border border-[#E5E0D3] bg-white p-3 shadow-[0_4px_16px_rgba(6,69,47,0.04)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#C6A13B]/65 hover:shadow-[0_18px_40px_rgba(6,69,47,0.10)] focus-visible:outline-2 focus-visible:outline-offset-4 sm:w-[310px] sm:max-w-none md:w-[330px] lg:w-[356px] xl:w-[392px] 2xl:w-[410px]"
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[10px] border border-[var(--border-default)] bg-white">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#F4F1E8]">
         {campaign.imageSrc ? (
           <Image
             src={campaign.imageSrc}
@@ -42,30 +42,38 @@ function MarqueeCard({
             fill
             loading={eager ? 'eager' : undefined}
             draggable={false}
-            sizes="(max-width: 639px) 78vw, (max-width: 1023px) 330px, (max-width: 1279px) 348px, 404px"
+            sizes="(max-width: 639px) 78vw, (max-width: 1023px) 330px, (max-width: 1279px) 356px, 410px"
             style={{ objectPosition: campaign.imagePosition ?? '50% 25%' }}
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
         ) : null}
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06452F]/45 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-80"
+        />
+
+        <span className="absolute left-3 top-3 inline-flex items-center rounded-full bg-[#06452F]/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#DFC47B] backdrop-blur-sm">
+          {campaign.category}
+        </span>
       </div>
 
-      <div className="mt-3 flex items-start justify-between gap-3">
+      <div className="flex items-center justify-between gap-3 px-2 pb-1.5 pt-3.5">
         <div className="min-w-0">
-          <p className="text-[10.5px] font-semibold uppercase tracking-[0.15em] text-[var(--text-accent)] sm:text-[11px]">
-            {campaign.category}
-          </p>
-          <h3 className="mt-1 truncate font-editorial text-[20px] font-medium leading-snug text-[var(--brand-primary)] transition-colors duration-200 group-hover:text-[var(--brand-secondary)] sm:text-[22px] lg:text-[23px]">
+          <h3 className="truncate font-editorial text-[21px] font-medium leading-snug text-[#17231E] transition-colors duration-200 group-hover:text-[#06452F] sm:text-[22px] lg:text-[24px]">
             {campaign.brand}
           </h3>
-          <p className="mt-0.5 truncate text-[13.5px] leading-relaxed text-[var(--text-secondary)] sm:text-[14px]">
+          <p className="mt-0.5 truncate text-[13.5px] leading-relaxed text-[#65736B] sm:text-[14px]">
             {campaign.shortTitle}
           </p>
         </div>
 
-        <ArrowUpRight
-          className="mt-1 h-4 w-4 shrink-0 text-[var(--brand-primary)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          aria-hidden="true"
-        />
+        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E6DFCE] bg-[#FAF8F2] text-[#06452F] transition-all duration-300 group-hover:border-[#06452F] group-hover:bg-[#06452F] group-hover:text-[#FAF8F2]">
+          <ArrowUpRight
+            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          />
+        </span>
       </div>
     </Link>
   );
@@ -324,8 +332,9 @@ export function CampaignMarquee({ campaigns }: CampaignMarqueeProps) {
                 OUR WORK IN ACTION
               </span>
             </div>
-            <h2 className="mt-2 font-editorial text-[28px] font-medium leading-[1.15] text-[var(--brand-primary)] sm:text-[34px] lg:text-[42px]">
-              Real campaigns. Lasting impressions.
+            <h2 className="mt-2 font-editorial text-[28px] font-medium leading-[1.15] text-[#17231E] sm:text-[34px] lg:text-[42px]">
+              Real campaigns.{' '}
+              <em className="font-normal italic text-[#917221]">Lasting impressions.</em>
             </h2>
             <p className="mt-2 text-[14.5px] leading-relaxed text-[var(--text-secondary)] sm:text-base">
               Bringing brands to life through real-world experiences.
@@ -456,11 +465,11 @@ export function CampaignMarquee({ campaigns }: CampaignMarqueeProps) {
 
           <Link
             href="/campaigns"
-            className="group inline-flex min-h-[44px] items-center gap-1.5 text-[14.5px] font-semibold text-[var(--brand-primary)] transition-colors hover:text-[var(--brand-secondary)] sm:text-[15px]"
+            className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#06452F] px-5 text-[13.5px] font-semibold text-[#FAF8F2] shadow-sm transition-all duration-200 hover:bg-[#053725] focus-visible:outline-2 focus-visible:outline-offset-4"
           >
             <span>Explore All Campaigns</span>
             <ArrowUpRight
-              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              className="h-4 w-4 text-[#C6A13B] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               aria-hidden="true"
             />
           </Link>

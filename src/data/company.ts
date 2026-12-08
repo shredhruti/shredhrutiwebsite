@@ -122,13 +122,13 @@ export const companyData = {
     },
     mission: {
       title: 'Mission',
-      label: 'Proposed — confirm before publication',
+      label: 'Our Mission',
       description:
         'To connect brands with suitable people and create meaningful on-ground experiences through reliable promotional staffing and coordination.',
     },
     vision: {
       title: 'Vision',
-      label: 'Proposed — confirm before publication',
+      label: 'Our Vision',
       description:
         'To become a trusted brand activation partner recognised for quality, professionalism and meaningful audience engagement.',
     },
