@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useReducedMotion } from 'motion/react';
-import { ArrowUpRight, Pause, Play } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { clientLogoMarks, type ClientLogoMark } from '@/data/clients';
 import { cn } from '@/lib/utils';
@@ -84,7 +84,6 @@ export function ClientLogoMarquee({
   const containerRef = useRef<HTMLDivElement>(null);
   const primaryGroupRef = useRef<HTMLDivElement>(null);
 
-  const [userPaused, setUserPaused] = useState(false);
   const [isTabVisible, setIsTabVisible] = useState(true);
   const [isInViewport, setIsInViewport] = useState(true);
   const [durationSeconds, setDurationSeconds] = useState(38);
@@ -138,7 +137,7 @@ export function ClientLogoMarquee({
     return () => observer.disconnect();
   }, []);
 
-  const isPaused = userPaused || Boolean(shouldReduceMotion) || !isTabVisible || !isInViewport;
+  const isPaused = Boolean(shouldReduceMotion) || !isTabVisible || !isInViewport;
 
   return (
     <div ref={containerRef} className={cn('w-full', className)}>
@@ -194,9 +193,9 @@ export function ClientLogoMarquee({
         </div>
       </div>
 
-      {/* Balanced Centered Controls */}
+      {/* Balanced Centered CTA */}
       {showFooterCta ? (
-        <div className="mt-4 flex items-center justify-center gap-3 px-5">
+        <div className="mt-3.5 flex items-center justify-center px-5">
           <Link
             href="/clients"
             className="group inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#06452F] px-5 text-[13px] font-semibold text-[#FAF8F2] shadow-sm transition-all duration-200 hover:bg-[#053725] focus-visible:outline-2 focus-visible:outline-offset-4"
@@ -207,26 +206,6 @@ export function ClientLogoMarquee({
               aria-hidden="true"
             />
           </Link>
-
-          <button
-            type="button"
-            aria-label={userPaused ? 'Resume brand logo marquee' : 'Pause brand logo marquee'}
-            aria-pressed={userPaused}
-            onClick={() => setUserPaused((prev) => !prev)}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#E1DDD2] bg-white px-4 text-xs font-medium text-[#65736B] transition-colors hover:border-[#C6A13B]/60 hover:text-[#06452F]"
-          >
-            {userPaused ? (
-              <>
-                <Play className="h-3.5 w-3.5 text-[#06452F]" aria-hidden="true" />
-                <span>Resume</span>
-              </>
-            ) : (
-              <>
-                <Pause className="h-3.5 w-3.5 text-[#06452F]" aria-hidden="true" />
-                <span>Pause</span>
-              </>
-            )}
-          </button>
         </div>
       ) : null}
     </div>

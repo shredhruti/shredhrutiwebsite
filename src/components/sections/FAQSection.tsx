@@ -15,7 +15,7 @@ export function FAQSection() {
   return (
     <section
       aria-labelledby="faq-section-heading"
-      className="border-b border-[#E4E4DF] bg-[#FAF9F6] py-6 sm:py-7 lg:py-8"
+      className="border-b border-[#E4E4DF] bg-[#FAF9F6] py-5 sm:py-7 lg:py-8"
     >
       <Container>
         <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-0 xl:gap-x-16">

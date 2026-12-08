@@ -132,20 +132,10 @@ test('hero slideshow manual controls, pause toggle, and all 7 slides work on mob
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/', { waitUntil: 'networkidle' });
-
   const pauseBtn = page.getByRole('button', { name: /Pause background slideshow/i });
   await expect(pauseBtn).toHaveAttribute('aria-pressed', 'false');
   await pauseBtn.click();
   await expect(page.getByRole('button', { name: /Play background slideshow/i })).toHaveAttribute(
-    'aria-pressed',
-    'true'
-  );
-
-  // Verify client brand marquee pause/resume control works
-  const marqueePause = page.getByRole('button', { name: /Pause brand logo marquee/i });
-  await expect(marqueePause).toHaveAttribute('aria-pressed', 'false');
-  await marqueePause.click();
-  await expect(page.getByRole('button', { name: /Resume brand logo marquee/i })).toHaveAttribute(
     'aria-pressed',
     'true'
   );
@@ -331,15 +321,6 @@ test('homepage campaign marquee supports controls, play/pause, and has no duplic
   // Verify duplicate marquee track is hidden from assistive tech (16 accessible campaign links + 1 Explore All link = 17)
   const accessibleLinksCount = await marqueeSection.getByRole('link').count();
   expect(accessibleLinksCount).toBe(17);
-
-  // Play / Pause toggle
-  const pauseBtn = marqueeSection.getByRole('button', { name: 'Pause campaign carousel' });
-  await expect(pauseBtn).toHaveAttribute('aria-pressed', 'false');
-  await pauseBtn.click();
-  const playBtn = marqueeSection.getByRole('button', { name: 'Play campaign carousel' });
-  await expect(playBtn).toHaveAttribute('aria-pressed', 'true');
-  await playBtn.click();
-  await expect(pauseBtn).toHaveAttribute('aria-pressed', 'false');
 
   // Prev / Next buttons
   await marqueeSection.getByRole('button', { name: 'Next campaigns' }).click();

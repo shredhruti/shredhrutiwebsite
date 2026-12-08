@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useReducedMotion } from 'motion/react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import type { CampaignItem } from '@/types';
 
@@ -90,7 +90,6 @@ export function CampaignMarquee({ campaigns }: CampaignMarqueeProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const primaryGroupRef = useRef<HTMLDivElement>(null);
-  const progressBarRef = useRef<HTMLDivElement>(null);
 
   const offsetRef = useRef(0);
   const groupWidthRef = useRef(0);
@@ -116,7 +115,6 @@ export function CampaignMarquee({ campaigns }: CampaignMarqueeProps) {
   });
   const suppressClickRef = useRef(false);
 
-  const [userPaused, setUserPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocusedWithin, setIsFocusedWithin] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
@@ -124,7 +122,6 @@ export function CampaignMarquee({ campaigns }: CampaignMarqueeProps) {
   const [isTabVisible, setIsTabVisible] = useState(true);
 
   const autoPlayActive =
-    !userPaused &&
     !isHovered &&
     !isFocusedWithin &&
     !isDragging &&
@@ -139,10 +136,6 @@ export function CampaignMarquee({ campaigns }: CampaignMarqueeProps) {
 
     if (trackRef.current) {
       trackRef.current.style.transform = `translate3d(-${wrapped}px, 0, 0)`;
-    }
-    if (progressBarRef.current && gw > 0) {
-      const ratio = wrapped / gw;
-      progressBarRef.current.style.transform = `scaleX(${Math.max(0.04, ratio)})`;
     }
   }, []);
 
@@ -321,7 +314,7 @@ export function CampaignMarquee({ campaigns }: CampaignMarqueeProps) {
     <section
       ref={sectionRef}
       aria-label="Campaign portfolio showcase"
-      className="border-y border-[var(--border-default)] bg-[var(--background-warm)] py-6 sm:py-7 lg:py-8"
+      className="border-y border-[var(--border-default)] bg-[var(--background-warm)] py-5 sm:py-7 lg:py-8"
     >
       <Container>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -332,32 +325,45 @@ export function CampaignMarquee({ campaigns }: CampaignMarqueeProps) {
                 OUR WORK IN ACTION
               </span>
             </div>
-            <h2 className="mt-2 font-editorial text-[28px] font-medium leading-[1.15] text-[#17231E] sm:text-[34px] lg:text-[42px]">
+            <h2 className="mt-2 font-editorial text-[26px] font-medium leading-[1.15] text-[#17231E] sm:text-[34px] lg:text-[40px]">
               Real campaigns.{' '}
               <em className="font-normal italic text-[#917221]">Lasting impressions.</em>
             </h2>
-            <p className="mt-2 text-[14.5px] leading-relaxed text-[var(--text-secondary)] sm:text-base">
+            <p className="mt-1.5 text-[14.5px] leading-relaxed text-[var(--text-secondary)] sm:text-base">
               Bringing brands to life through real-world experiences.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 self-start sm:self-end">
-            <button
-              type="button"
-              onClick={() => stepByCards(-1)}
-              aria-label="Previous campaigns"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-default)] bg-white text-[var(--brand-primary)] transition-colors hover:border-[var(--brand-gold)] hover:bg-[var(--background-warm)] focus-visible:outline-2 focus-visible:outline-offset-2"
+          <div className="flex items-center justify-between gap-3 sm:justify-end">
+            <Link
+              href="/campaigns"
+              className="group inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#06452F] px-5 text-[13px] font-semibold text-[#FAF8F2] shadow-sm transition-all duration-200 hover:bg-[#053725] focus-visible:outline-2 focus-visible:outline-offset-4"
             >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => stepByCards(1)}
-              aria-label="Next campaigns"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-default)] bg-white text-[var(--brand-primary)] transition-colors hover:border-[var(--brand-gold)] hover:bg-[var(--background-warm)] focus-visible:outline-2 focus-visible:outline-offset-2"
-            >
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
+              <span>Explore All Campaigns</span>
+              <ArrowUpRight
+                className="h-4 w-4 text-[#C6A13B] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => stepByCards(-1)}
+                aria-label="Previous campaigns"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-default)] bg-white text-[var(--brand-primary)] transition-colors hover:border-[var(--brand-gold)] hover:bg-[var(--background-warm)] focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => stepByCards(1)}
+                aria-label="Next campaigns"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-default)] bg-white text-[var(--brand-primary)] transition-colors hover:border-[var(--brand-gold)] hover:bg-[var(--background-warm)] focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
       </Container>
@@ -424,57 +430,6 @@ export function CampaignMarquee({ campaigns }: CampaignMarqueeProps) {
           </div>
         </div>
       </div>
-
-      {/* Minimal carousel footer */}
-      <Container>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-default)] pt-3">
-          <div className="flex items-center gap-3.5">
-            <button
-              type="button"
-              onClick={() => setUserPaused((prev) => !prev)}
-              aria-pressed={userPaused}
-              aria-label={
-                userPaused ? 'Play campaign carousel' : 'Pause campaign carousel'
-              }
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border-default)] bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brand-primary)] transition-colors hover:border-[var(--brand-gold)] focus-visible:outline-2 focus-visible:outline-offset-2"
-            >
-              {userPaused ? (
-                <>
-                  <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Play</span>
-                </>
-              ) : (
-                <>
-                  <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Pause</span>
-                </>
-              )}
-            </button>
-
-            <div
-              className="h-[2px] w-28 overflow-hidden rounded-full bg-[var(--border-default)] sm:w-44"
-              aria-hidden="true"
-            >
-              <div
-                ref={progressBarRef}
-                className="h-full w-full origin-left bg-[var(--brand-gold)]"
-                style={{ transform: 'scaleX(0.04)' }}
-              />
-            </div>
-          </div>
-
-          <Link
-            href="/campaigns"
-            className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#06452F] px-5 text-[13.5px] font-semibold text-[#FAF8F2] shadow-sm transition-all duration-200 hover:bg-[#053725] focus-visible:outline-2 focus-visible:outline-offset-4"
-          >
-            <span>Explore All Campaigns</span>
-            <ArrowUpRight
-              className="h-4 w-4 text-[#C6A13B] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              aria-hidden="true"
-            />
-          </Link>
-        </div>
-      </Container>
     </section>
   );
 }

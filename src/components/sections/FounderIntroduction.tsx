@@ -40,25 +40,14 @@ export function FounderIntroduction() {
 
       <LeadershipValues />
 
-      <div className="flex flex-wrap items-center gap-4 pt-1">
+      <div className="pt-0.5">
         <Link
           href="/founder"
-          className="group inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#06452F] px-6 text-[14px] font-semibold text-[#FAF8F2] shadow-sm transition-all duration-200 hover:bg-[#053725] focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#06452F] px-6 text-[14px] font-semibold text-[#FAF8F2] shadow-sm transition-all duration-200 hover:bg-[#053725] focus-visible:outline-2 focus-visible:outline-offset-4"
         >
           <span>Discover Her Story</span>
           <ArrowUpRight
             className="h-4 w-4 text-[#C6A13B] transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            aria-hidden="true"
-          />
-        </Link>
-
-        <Link
-          href="/request-a-quote"
-          className="group inline-flex min-h-[46px] items-center gap-1.5 rounded-full border border-[#D9D3C4] bg-white px-5 text-[14px] font-semibold text-[#06452F] transition-all duration-200 hover:border-[#C6A13B]/70 hover:text-[#917221] focus-visible:outline-2 focus-visible:outline-offset-4"
-        >
-          <span>Discuss a Campaign</span>
-          <ArrowUpRight
-            className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             aria-hidden="true"
           />
         </Link>
