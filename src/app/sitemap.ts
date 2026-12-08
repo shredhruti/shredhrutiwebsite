@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { ROUTES_SEO, SITE_CONFIG, getCanonicalUrl, type RouteSeoEntry } from '@/lib/seo';
 import { servicesData } from '@/data/services';
+import { serviceImageMap } from '@/data/serviceImages';
 import { industriesData } from '@/data/industries';
 import { campaignsData } from '@/data/campaigns';
 import { insightsData } from '@/data/insights';
@@ -23,12 +24,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .map((entry: RouteSeoEntry) => ({
       url: getCanonicalUrl(entry.path),
       ...(entry.lastModified ? { lastModified: entry.lastModified } : {}),
+      ...(entry.image ? { images: [`${SITE_CONFIG.siteUrl}${entry.image}`] } : {}),
     }));
 
-  const serviceEntries: MetadataRoute.Sitemap = servicesData.map((service) => ({
-    url: getCanonicalUrl(`/services/${service.slug}`),
-    lastModified: DYNAMIC_CONTENT_DATES.services,
-  }));
+  const serviceEntries: MetadataRoute.Sitemap = servicesData.map((service) => {
+    const img = serviceImageMap[service.slug];
+    return {
+      url: getCanonicalUrl(`/services/${service.slug}`),
+      lastModified: DYNAMIC_CONTENT_DATES.services,
+      ...(img ? { images: [`${SITE_CONFIG.siteUrl}${img.src}`] } : {}),
+    };
+  });
 
   const industryEntries: MetadataRoute.Sitemap = industriesData.map((industry) => ({
     url: getCanonicalUrl(`/industries/${industry.slug}`),
@@ -38,6 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const campaignEntries: MetadataRoute.Sitemap = campaignsData.map((campaign) => ({
     url: getCanonicalUrl(`/campaigns/${campaign.slug}`),
     lastModified: DYNAMIC_CONTENT_DATES.campaigns,
+    ...(campaign.imageSrc ? { images: [`${SITE_CONFIG.siteUrl}${campaign.imageSrc}`] } : {}),
   }));
 
   const insightEntries: MetadataRoute.Sitemap = insightsData.map((article) => ({
