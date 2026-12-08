@@ -490,18 +490,29 @@ export const campaignsData: CampaignItem[] = [
     shortTitle: 'Mother’s Day Hamper Activation',
     seoTitle: 'Himalaya — Mother’s Day Campaign | Shre Dhruti Agency',
     seoDescription:
-      'Staffed and managed an on-ground team to distribute celebratory Mother & Baby hampers.',
+      'Staffed and managed a dedicated on-ground team to engage families and distribute celebratory Himalaya Mother & Baby hampers.',
     headline: 'Himalaya — Mother’s Day Campaign.',
     category: 'Family engagement',
-    objective: 'Engage families during a special Mother’s Day campaign.',
+    objective: 'Engage families and celebrate mothers during a special Mother’s Day mall activation.',
     contribution:
-      'Staffed and managed an on-ground team to distribute celebratory Mother & Baby hampers.',
+      'Staffed and managed a dedicated on-ground team to welcome families and distribute celebratory Himalaya Mother & Baby hampers.',
     executionNote:
-      'Trained promotional personnel coordinated respectful hamper distribution and brand interactions.',
+      'Uniformed promoters hosted photo moments at the floral Mother’s Day backdrop and coordinated warm hamper handoffs.',
     servicesDelivered: ['Brand Activations', 'Promotional Campaigns'],
     relatedServiceSlug: 'brand-activations',
     relatedIndustrySlug: 'healthcare-wellness',
     ctaLabel: 'Discuss Your Campaign',
+    imageSrc: '/images/campaigns/other-approved-campaigns/himalaya-mothers-day.jpg',
+    imageAlt: 'Himalaya promoter handing a celebratory Mother & Baby hamper to a family at a floral backdrop',
+    imagePosition: '50% 25%',
+    gallery: [
+      {
+        src: '/images/campaigns/other-approved-campaigns/himalaya-mothers-day.jpg',
+        alt: 'Himalaya Mother’s Day hamper distribution activation',
+        position: '50% 25%',
+      },
+    ],
+    featuredOnHome: true,
   },
   {
     slug: 'live-sports-event',
@@ -510,18 +521,29 @@ export const campaignsData: CampaignItem[] = [
     shortTitle: 'Stadium Audience Engagement',
     seoTitle: 'Live Sports Event — Audience Engagement | Shre Dhruti Agency',
     seoDescription:
-      'Staffed a live host to support crowd participation, sponsor shout-outs and stadium engagement.',
+      'Staffed an energetic live host to engage stadium spectators, drive crowd participation, and deliver sponsor shout-outs.',
     headline: 'Live Sports Event — Audience Engagement.',
     category: 'Event staffing',
-    objective: 'Energise spectators and encourage participation.',
+    objective: 'Energise stadium spectators and keep crowd participation lively throughout the event.',
     contribution:
-      'Staffed a live host to support crowd participation, sponsor shout-outs and stadium engagement.',
+      'Staffed a charismatic live host to energise spectators, lead crowd participation, and deliver sponsor shout-outs.',
     executionNote:
-      'A live event host managed audience interactions and sponsor acknowledgements throughout the event.',
+      'An experienced live MC engaged bleacher audiences with interactive cheers, announcements, and sponsor acknowledgements.',
     servicesDelivered: ['Event Staffing', 'Exhibitions & Event Support'],
     relatedServiceSlug: 'event-staffing',
     relatedIndustrySlug: 'sports-entertainment',
     ctaLabel: 'Discuss Your Campaign',
+    imageSrc: '/images/campaigns/other-approved-campaigns/live-sports-event.jpg',
+    imageAlt: 'Live event host with microphone energizing cheering spectators in stadium bleachers',
+    imagePosition: '50% 30%',
+    gallery: [
+      {
+        src: '/images/campaigns/other-approved-campaigns/live-sports-event.jpg',
+        alt: 'Live sports stadium audience engagement host',
+        position: '50% 30%',
+      },
+    ],
+    featuredOnHome: true,
   },
   {
     slug: 'kinder-creamy-sampling',
@@ -529,17 +551,30 @@ export const campaignsData: CampaignItem[] = [
     title: 'Kinder Creamy — In-store Sampling',
     shortTitle: 'In-store Product Sampling',
     seoTitle: 'Kinder Creamy — In-store Sampling | Shre Dhruti Agency',
-    seoDescription: 'Executed in-store sampling activations at the point of purchase.',
+    seoDescription:
+      'Executed high-engagement in-store sampling activations for Kinder Creamy at supermarket aisles.',
     headline: 'Kinder Creamy — In-store Sampling.',
     category: 'Retail promotions',
-    objective: 'Introduce the product directly to supermarket shoppers.',
-    contribution: 'Executed in-store sampling activations at the point of purchase.',
+    objective: 'Connect supermarket shoppers directly with the product at the point of purchase.',
+    contribution:
+      'Executed high-engagement in-store sampling activations connecting supermarket shoppers directly with Kinder products.',
     executionNote:
-      'Dedicated retail promoters conducted point-of-purchase sampling and product introductions.',
+      'Hygienically attired retail promoters conducted aisle-level sampling and guided product trials for families and shoppers.',
     servicesDelivered: ['Retail & In-store Promotions'],
     relatedServiceSlug: 'retail-promotions',
     relatedIndustrySlug: 'fmcg-consumer-goods',
     ctaLabel: 'Discuss Your Campaign',
+    imageSrc: '/images/campaigns/other-approved-campaigns/kinder-creamy-sampling.jpg',
+    imageAlt: 'Uniformed retail promoter holding a Kinder sampling tray inside a supermarket aisle',
+    imagePosition: '50% 25%',
+    gallery: [
+      {
+        src: '/images/campaigns/other-approved-campaigns/kinder-creamy-sampling.jpg',
+        alt: 'Kinder in-store supermarket sampling promoter',
+        position: '50% 25%',
+      },
+    ],
+    featuredOnHome: true,
   },
   {
     slug: 'orchids-parent-outreach',
@@ -548,18 +583,29 @@ export const campaignsData: CampaignItem[] = [
     shortTitle: 'Parent Outreach Activation',
     seoTitle: 'Orchids World School — Parent Outreach | Shre Dhruti Agency',
     seoDescription:
-      'Staffed education promoters in gated communities to engage parents and capture prospective admissions enquiries.',
+      'Staffed trained education promoters in gated communities to showcase Orchids World School’s curriculum and capture admissions leads.',
     headline: 'Orchids World School — Parent Outreach.',
     category: 'Community activations',
-    objective: 'Introduce the curriculum to prospective families.',
+    objective: 'Showcase the school curriculum to prospective families and capture admissions enquiries.',
     contribution:
-      'Staffed education promoters in gated communities to engage parents and capture prospective admissions enquiries.',
+      'Staffed trained education promoters at gated-community canopy desks to engage parents and capture prospective admissions leads.',
     executionNote:
-      'Promoters engaged residential parents with curriculum overview and consent-based admissions enquiry capture.',
+      'Dedicated education representatives hosted branded residential kiosks, answered parent questions, and recorded consent-based admissions enquiries.',
     servicesDelivered: ['Community Activations', 'On-ground Lead Generation'],
     relatedServiceSlug: 'community-activations',
     relatedIndustrySlug: 'education',
     ctaLabel: 'Discuss Your Campaign',
+    imageSrc: '/images/campaigns/other-approved-campaigns/orchids-parent-outreach.jpg',
+    imageAlt: 'Orchids World School yellow and red promotional canopy booth and admissions standee',
+    imagePosition: '50% 35%',
+    gallery: [
+      {
+        src: '/images/campaigns/other-approved-campaigns/orchids-parent-outreach.jpg',
+        alt: 'Orchids World School residential parent outreach canopy',
+        position: '50% 35%',
+      },
+    ],
+    featuredOnHome: true,
   },
   {
     slug: 'cmr-bike-lookwalkers',
@@ -957,18 +1003,29 @@ export const campaignsData: CampaignItem[] = [
     shortTitle: 'Gated Community Outreach',
     seoTitle: 'Swiggy Instamart — Community Activation | Shre Dhruti Agency',
     seoDescription:
-      'Staffed promoters in gated communities to explain the service and distribute promotional codes.',
+      'Staffed approachable brand promoters inside gated communities to introduce Swiggy Instamart and distribute first-order promo codes.',
     headline: 'Swiggy Instamart — Community Activation.',
     category: 'Community activations',
-    objective: 'Introduce residents to delivery services and first-order offers.',
+    objective: 'Introduce residents to ultra-fast delivery convenience and exclusive first-order offers.',
     contribution:
-      'Staffed promoters in gated communities to explain the service and distribute promotional codes.',
+      'Staffed approachable brand promoters inside gated communities to introduce Swiggy Instamart and distribute exclusive first-order promo codes.',
     executionNote:
-      'On-ground community promoters demonstrated app convenience and distributed first-order promotional codes.',
+      'Uniformed Instamart promoters hosted residential canopy kiosks, walked residents through quick-commerce benefits, and shared ₹100-off promo flyers.',
     servicesDelivered: ['Community Activations', 'Promotional Campaigns'],
     relatedServiceSlug: 'community-activations',
     relatedIndustrySlug: 'ecommerce-quick-commerce',
     ctaLabel: 'Discuss Your Campaign',
+    imageSrc: '/images/campaigns/other-approved-campaigns/swiggy-instamart-community.jpg',
+    imageAlt: 'Two uniformed Swiggy Instamart promoters holding leaflets beside the red Instamart canopy tent',
+    imagePosition: '50% 30%',
+    gallery: [
+      {
+        src: '/images/campaigns/other-approved-campaigns/swiggy-instamart-community.jpg',
+        alt: 'Swiggy Instamart gated-community activation booth and promoters',
+        position: '50% 30%',
+      },
+    ],
+    featuredOnHome: true,
   },
 ];
 

@@ -114,11 +114,11 @@ export const companyData = {
       'Learn about our approach to promotional manpower, campaign coordination and meaningful brand experiences.',
     headline: 'People at the heart of every campaign.',
     intro:
-      'We believe every successful brand experience begins with the right people. We specialise in providing manpower solutions for brand promotions, marketing campaigns, activations and events. From product launches and in-store promotions to exhibitions and special occasions, we connect brands with the right people to bring their ideas to life.',
+      'Every memorable brand experience begins with the right people on the ground. We provide dedicated manpower solutions for brand promotions, marketing campaigns, activations, and live events — from product launches and in-store promotions to exhibitions and special occasions, connecting brands with trained teams that bring ideas to life.',
     approach: {
       title: 'Our approach',
       description:
-        'Each project has its own requirements. We focus on understanding those needs, sourcing suitable personnel and ensuring seamless coordination. Reliability, adaptability and quality guide our approach.',
+        'By taking time to understand each campaign’s unique requirements, sourcing well-matched personnel, and overseeing seamless on-ground coordination, we turn every activation into a dependable brand experience. Guided by reliability, adaptability, and a commitment to quality, we partner with brands to create meaningful audience connections.',
     },
     mission: {
       title: 'Mission',

@@ -345,9 +345,9 @@ test('homepage campaign marquee supports controls, play/pause, and has no duplic
     '/campaigns'
   );
 
-  // Verify duplicate marquee track is hidden from assistive tech (28 accessible campaign links + 1 Explore All link = 29)
+  // Verify duplicate marquee track is hidden from assistive tech (33 accessible campaign links + 1 Explore All link = 34)
   const accessibleLinksCount = await marqueeSection.getByRole('link').count();
-  expect(accessibleLinksCount).toBe(29);
+  expect(accessibleLinksCount).toBe(34);
 
   // Prev / Next buttons
   await marqueeSection.getByRole('button', { name: 'Next campaigns' }).click();
