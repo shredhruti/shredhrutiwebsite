@@ -43,8 +43,11 @@ export default function HomePage() {
       {/* 3. Signature Editorial "The Human Connection" About Section */}
       <AboutSection />
 
-      {/* 4. Photography-Led Services Showcase */}
-      <section className="border-b border-[#E8E8E4] bg-white py-9 sm:py-12 lg:py-16">
+      {/* 4. The Founder Editorial (Elevated higher for immediate trust) */}
+      <FounderSection />
+
+      {/* 5. Photography-Led Services Showcase */}
+      <section className="border-b border-[#E8E8E4] bg-[#FAF9F5] py-9 sm:py-12 lg:py-16">
         <Container>
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
@@ -137,10 +140,7 @@ export default function HomePage() {
       {/* 8. Connected Campaign Journey */}
       <ProcessSection />
 
-      {/* 9. The Founder Editorial */}
-      <FounderSection />
-
-      {/* 10. People. Passion. Possibilities. — Join Our Team */}
+      {/* 9. People. Passion. Possibilities. — Join Our Team */}
       <JoinOurTeamSection />
 
       {/* 11. Editorial FAQ & Client Assistance */}
