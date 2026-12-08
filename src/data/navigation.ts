@@ -3,27 +3,7 @@ import { servicesData } from './services';
 
 export const headerNavigation: NavItem[] = [
   { label: 'Home', href: '/' },
-  {
-    label: 'About',
-    href: '/about',
-    children: [
-      {
-        label: 'About Us',
-        href: '/about',
-        description: 'Our people-first approach to brand activations.',
-      },
-      {
-        label: 'Meet the Founder',
-        href: '/founder',
-        description: 'Rekha Pandre, Founder & Brand Activation Consultant.',
-      },
-      {
-        label: 'Join Our Team',
-        href: '/join-our-team',
-        description: 'Express interest in promotional & event staffing roles.',
-      },
-    ],
-  },
+  { label: 'About', href: '/about' },
   {
     label: 'Services',
     href: '/services',

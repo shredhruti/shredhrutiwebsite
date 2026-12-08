@@ -32,10 +32,10 @@ export function EditorialHero({
   children,
 }: EditorialHeroProps) {
   return (
-    <section className="border-b border-[#E3E2DA] bg-[#FAF8F2] py-8 sm:py-10 lg:py-12">
+    <section className="border-b border-[#E3E2DA] bg-[#FAF8F2] py-6 sm:py-8 lg:py-9">
       <Container>
         <Breadcrumbs items={breadcrumbs} />
-        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             {eyebrow ? (
               <div className="mb-2.5 flex items-center gap-3">
