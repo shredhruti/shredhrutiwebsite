@@ -298,10 +298,6 @@ test('responsive check across 320px to 2560px with zero horizontal overflow and 
   await page.waitForTimeout(600);
   await page.screenshot({ path: 'artifacts/qa/founder-home-desktop-1440.png', fullPage: false });
 
-  await page.locator('#join-our-team-heading').scrollIntoViewIfNeeded();
-  await page.waitForTimeout(500);
-  await page.screenshot({ path: 'artifacts/qa/join-home-desktop-1440.png', fullPage: false });
-
   await page.locator('#faq-section-heading').scrollIntoViewIfNeeded();
   await page.waitForTimeout(400);
   await page.screenshot({ path: 'artifacts/qa/faq-home-desktop-1440.png', fullPage: false });

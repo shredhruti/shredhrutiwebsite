@@ -1,12 +1,9 @@
 import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import { siteConfig } from '@/config/site';
-import { companyData } from '@/data/company';
 import { campaignsData } from '@/data/campaigns';
 import { createPageMetadata } from '@/lib/metadata';
 import { Container } from '@/components/ui/Container';
-import { Section } from '@/components/ui/Section';
-import { Heading } from '@/components/ui/Heading';
 import { ServicesEditorialGrid } from '@/components/services/ServicesEditorialGrid';
 import { AboutSection } from '@/components/sections/AboutSection';
 import { CampaignMarquee } from '@/components/sections/CampaignMarquee';
@@ -15,7 +12,6 @@ import { ProcessSection } from '@/components/sections/ProcessSection';
 import { ClientLogoMarquee } from '@/components/sections/ClientLogoMarquee';
 import { CinematicHero } from '@/components/sections/CinematicHero';
 import { FounderSection } from '@/components/sections/FounderSection';
-import { JoinOurTeamSection } from '@/components/sections/JoinOurTeamSection';
 import { FAQSection } from '@/components/sections/FAQSection';
 import { FinalCtaSection } from '@/components/sections/FinalCtaSection';
 
@@ -105,48 +101,16 @@ export default function HomePage() {
       {/* 5. Cinematic Campaign Marquee */}
       <CampaignMarquee campaigns={carouselCampaigns} />
 
-      {/* 6. Industry Ecosystem Showcase */}
+      {/* 7. Industry Ecosystem Showcase */}
       <IndustriesSection />
-
-      {/* 7. Why Us (Emerald Statement Band) */}
-      <Section surface="emerald">
-        <Container>
-          <Heading
-            eyebrow={companyData.homeWhyUs.eyebrow}
-            title={companyData.homeWhyUs.headline}
-            inverse
-          />
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-            {companyData.homeWhyUs.pillars.map((pillar, idx) => (
-              <div
-                key={pillar.title}
-                className="rounded-[var(--radius-lg)] border border-white/15 bg-white/5 p-6"
-              >
-                <span className="text-xs font-semibold tracking-[0.16em] text-[var(--brand-gold-light)]">
-                  0{idx + 1}
-                </span>
-                <h3 className="mt-3 font-editorial text-xl font-medium text-white">
-                  {pillar.title}
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-white/80">
-                  {pillar.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </Section>
 
       {/* 8. Connected Campaign Journey */}
       <ProcessSection />
 
-      {/* 9. People. Passion. Possibilities. — Join Our Team */}
-      <JoinOurTeamSection />
-
-      {/* 11. Editorial FAQ & Client Assistance */}
+      {/* 9. Editorial FAQ & Client Assistance */}
       <FAQSection />
 
-      {/* 12. Final CTA */}
+      {/* 10. Final CTA */}
       <FinalCtaSection />
     </>
   );
