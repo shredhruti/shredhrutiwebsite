@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '', priority: 1.0, changeFrequency: 'weekly' as const },
     { path: '/services', priority: 0.9, changeFrequency: 'weekly' as const },
     { path: '/service-areas', priority: 0.9, changeFrequency: 'monthly' as const },
+    { path: '/service-areas/hyderabad-telangana', priority: 0.9, changeFrequency: 'monthly' as const },
     { path: '/about', priority: 0.9, changeFrequency: 'monthly' as const },
     { path: '/request-a-quote', priority: 0.9, changeFrequency: 'monthly' as const },
     { path: '/contact', priority: 0.9, changeFrequency: 'monthly' as const },

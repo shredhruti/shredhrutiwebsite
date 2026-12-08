@@ -111,6 +111,13 @@ export default function ServiceAreasPage() {
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </Link>
         <Link
+          href="/service-areas/hyderabad-telangana"
+          className="group inline-flex min-h-[42px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/25 bg-white/[0.06] px-5 text-[13.5px] font-semibold text-[#FAF8F2] transition-colors hover:border-[#C6A13B] hover:text-[#DFC47B]"
+        >
+          <span>Hyderabad &amp; Telangana</span>
+          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+        <Link
           href="/services"
           className="group inline-flex min-h-[42px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/25 bg-white/[0.06] px-5 text-[13.5px] font-semibold text-[#FAF8F2] transition-colors hover:border-[#C6A13B] hover:text-[#DFC47B]"
         >

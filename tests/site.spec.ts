@@ -6,6 +6,7 @@ const all44Routes = [
   '/founder',
   '/services',
   '/service-areas',
+  '/service-areas/hyderabad-telangana',
   '/industries',
   '/campaigns',
   '/insights',
