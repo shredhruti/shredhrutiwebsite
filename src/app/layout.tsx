@@ -10,6 +10,7 @@ import { Header } from '@/components/navigation/Header';
 import { Footer } from '@/components/layout/Footer';
 import { CookieConsentBanner } from '@/components/layout/CookieConsentBanner';
 import { FloatingWhatsAppButton } from '@/components/layout/FloatingWhatsAppButton';
+import { ImageDragGuard } from '@/components/layout/ImageDragGuard';
 import './globals.css';
 
 const playfair = Playfair_Display({
@@ -79,6 +80,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Footer />
         <FloatingWhatsAppButton />
         <CookieConsentBanner />
+        <ImageDragGuard />
         <GoogleAnalytics />
       </body>
     </html>

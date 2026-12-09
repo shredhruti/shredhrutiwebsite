@@ -56,6 +56,13 @@
     background-color: var(--brand-gold-light);
     color: var(--brand-primary);
   }
+
+  img,
+  picture {
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
