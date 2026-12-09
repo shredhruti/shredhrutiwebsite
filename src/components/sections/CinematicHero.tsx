@@ -102,40 +102,26 @@ export function CinematicHero() {
                 isActive ? 'z-10 opacity-100' : 'z-0 opacity-0'
               )}
             >
-              {/* Desktop focal positioning (lg+) */}
+              {/* Single responsive Image prevents hidden-image sizes warnings & triple preloads */}
               <Image
                 src={slide.src}
                 alt={slide.alt}
                 fill
                 priority={index === 0}
                 sizes="100vw"
-                style={{ objectPosition: slide.desktopPosition }}
+                style={
+                  {
+                    '--pos-mobile': slide.mobilePosition,
+                    '--pos-tablet': slide.tabletPosition,
+                    '--pos-desktop': slide.desktopPosition,
+                  } as React.CSSProperties
+                }
                 className={cn(
-                  'hidden object-cover lg:block',
+                  'object-cover object-[var(--pos-mobile)] md:object-[var(--pos-tablet)] lg:object-[var(--pos-desktop)]',
                   !shouldReduceMotion &&
-                    'transition-transform duration-[6500ms] ease-out will-change-transform',
-                  !shouldReduceMotion && (isActive ? 'scale-[1.04]' : 'scale-100')
+                    'lg:transition-transform lg:duration-[6500ms] lg:ease-out lg:will-change-transform',
+                  !shouldReduceMotion && (isActive ? 'lg:scale-[1.04]' : 'lg:scale-100')
                 )}
-              />
-              {/* Tablet focal positioning (md to lg) */}
-              <Image
-                src={slide.src}
-                alt={slide.alt}
-                fill
-                priority={index === 0}
-                sizes="100vw"
-                style={{ objectPosition: slide.tabletPosition }}
-                className="hidden object-cover md:block lg:hidden"
-              />
-              {/* Mobile portrait-friendly focal positioning (< md) */}
-              <Image
-                src={slide.src}
-                alt={slide.alt}
-                fill
-                priority={index === 0}
-                sizes="100vw"
-                style={{ objectPosition: slide.mobilePosition }}
-                className="block object-cover md:hidden"
               />
             </div>
           );
