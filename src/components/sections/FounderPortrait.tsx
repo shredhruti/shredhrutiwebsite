@@ -41,11 +41,11 @@ export function FounderPortrait({ priority = false }: FounderPortraitProps) {
           <Image
             src={founderData.portraitSrc}
             alt={founderData.portraitAlt}
-            width={793}
-            height={1024}
+            width={800}
+            height={860}
             priority={priority}
             sizes="(max-width: 639px) 260px, (max-width: 1023px) 340px, 390px"
-            className="h-full w-full object-cover object-[50%_12%]"
+            className="h-full w-full object-cover object-top"
           />
         </motion.div>
       </div>
