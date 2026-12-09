@@ -108,6 +108,7 @@ export function CinematicHero() {
                 alt={slide.alt}
                 fill
                 priority={index === 0}
+                quality={90}
                 sizes="100vw"
                 style={
                   {
