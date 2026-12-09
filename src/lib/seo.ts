@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
 
 const OFFICIAL_PRODUCTION_DOMAIN = 'https://shredhruti.com';
-const DEFAULT_SOCIAL_IMAGE = '/images/hero/brand-promotions.webp';
+const DEFAULT_SOCIAL_IMAGE = '/images/og/shre-dhruti-og.jpg';
 const DEFAULT_SOCIAL_IMAGE_ALT =
   'Shre Dhruti Agency promotional staffing and brand activation team engaging audiences in India';
 
@@ -79,7 +79,7 @@ export const ROUTES_SEO = {
     title: 'Brand Activation & Event Staffing | Shre Dhruti Agency',
     description:
       'Promotional manpower, brand activations, event staffing, retail sampling, and BTL campaigns across Hyderabad and India.',
-    image: '/images/hero/brand-promotions.webp',
+    image: '/images/og/shre-dhruti-og.jpg',
     imageAlt: 'Shre Dhruti Agency promotional staffing and brand activation showcase',
     lastModified: '2026-12-09',
   },
