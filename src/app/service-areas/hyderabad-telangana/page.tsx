@@ -69,10 +69,11 @@ const hyderabadCampaigns = [
 ] as const;
 
 const telanganaMarkets = [
-  'HITEC City, Madhapur & Gachibowli IT Corridors',
-  'Jubilee Hills, Banjara Hills & Somajiguda Retail Zones',
-  'Secunderabad, Begumpet & Uppal Commercial Belts',
-  'Kondapur, Kukatpally & Miyapur Residential Communities',
+  'HITEC City, Madhapur, Gachibowli & Financial District (Nanakramguda, Raidurg)',
+  'Jubilee Hills, Banjara Hills, Somajiguda, Punjagutta & Ameerpet Retail Zones',
+  'Secunderabad, Begumpet, Tarnaka & Uppal Commercial Belts',
+  'Kondapur, Kukatpally, Miyapur, Manikonda, Kokapet & Narsingi',
+  'LB Nagar, Kompally, Medchal, Shamshabad & Patancheru',
   'Warangal, Hanamkonda, Karimnagar, Nizamabad & Khammam',
 ] as const;
 
@@ -224,6 +225,25 @@ export default function HyderabadTelanganaPage() {
                     <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                   </Link>
                 ))}
+              </div>
+
+              <div className="mt-6 rounded-xl border border-[#E3DCC8] bg-[#FAF9F5] p-4 sm:p-5">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#7A5E14]">
+                  For Outstation Event Organisers
+                </p>
+                <p className="mt-1.5 text-[14px] leading-relaxed text-[#2F3D36]">
+                  Marketing teams and event agencies based in Mumbai, Pune, Delhi NCR, Bengaluru,
+                  Chennai, or Kolkata planning activations in Hyderabad can coordinate briefs,
+                  manpower sizing, pre-event briefings, and on-ground supervision directly with our
+                  Hyderabad team via{' '}
+                  <Link
+                    href="/request-a-quote"
+                    className="font-semibold text-[#06452F] underline underline-offset-2"
+                  >
+                    Request a Quote
+                  </Link>{' '}
+                  or <span className="font-semibold text-[#17231E]">+91 86883 21599</span>.
+                </p>
               </div>
             </div>
           </div>
