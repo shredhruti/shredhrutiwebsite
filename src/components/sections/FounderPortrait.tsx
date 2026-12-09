@@ -1,7 +1,4 @@
-'use client';
-
 import Image from 'next/image';
-import { motion, useReducedMotion } from 'motion/react';
 import { founderData } from '@/data/founder';
 
 interface FounderPortraitProps {
@@ -14,19 +11,10 @@ interface FounderPortraitProps {
  * champagne-gold hairline frame, and anchors with an emerald signature nameplate.
  */
 export function FounderPortrait({ priority = false }: FounderPortraitProps) {
-  const shouldReduceMotion = useReducedMotion();
-  const ease = [0.22, 1, 0.36, 1] as const;
-
   return (
     <figure className="mx-auto w-full max-w-[260px] sm:max-w-[320px] lg:mx-0 lg:max-w-none">
       {/* Clean editorial portrait frame flush with the emerald nameplate */}
-      <motion.div
-        initial={shouldReduceMotion ? undefined : { opacity: 0, y: 12 }}
-        whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.5, ease }}
-        className="relative aspect-[4/4.3] overflow-hidden rounded-2xl border border-[#C6A13B]/40 bg-[#FAF9F5] shadow-[0_18px_44px_rgba(6,69,47,0.10)]"
-      >
+      <div className="relative aspect-[4/4.3] overflow-hidden rounded-2xl border border-[#C6A13B]/40 bg-[#FAF9F5] shadow-[0_18px_44px_rgba(6,69,47,0.10)]">
         <Image
           src={founderData.portraitSrc}
           alt={founderData.portraitAlt}
@@ -36,7 +24,7 @@ export function FounderPortrait({ priority = false }: FounderPortraitProps) {
           sizes="(max-width: 639px) 260px, (max-width: 1023px) 340px, 390px"
           className="h-full w-full object-cover object-top"
         />
-      </motion.div>
+      </div>
 
       {/* Deep-Emerald & Gold Architectural Signature Nameplate */}
       <figcaption className="mt-3 rounded-xl border border-[#C6A13B]/30 bg-gradient-to-r from-[#06452F] to-[#073D2D] px-4 py-3 text-[#FAF8F2] shadow-[0_12px_28px_rgba(6,69,47,0.14)] sm:mt-4 sm:rounded-2xl sm:px-5 sm:py-3.5">

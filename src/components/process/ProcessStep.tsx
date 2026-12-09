@@ -1,6 +1,3 @@
-'use client';
-
-import { motion, useReducedMotion } from 'motion/react';
 import {
   ChartNoAxesCombined,
   ClipboardCheck,
@@ -30,22 +27,11 @@ interface ProcessStepProps {
  * Renders as a left-aligned vertical timeline on mobile/tablet and a
  * centered horizontal timeline column on desktop.
  */
-export function ProcessStep({ step, index, isLast }: ProcessStepProps) {
-  const shouldReduceMotion = useReducedMotion();
+export function ProcessStep({ step, isLast }: ProcessStepProps) {
   const Icon = stepIconMap[step.stepNumber] ?? MessagesSquare;
 
   return (
-    <motion.li
-      initial={shouldReduceMotion ? undefined : { opacity: 0, y: 12 }}
-      whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{
-        duration: 0.48,
-        delay: shouldReduceMotion ? 0 : index * 0.08,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className="group relative flex items-start gap-4 pb-8 last:pb-0 lg:flex-col lg:items-center lg:gap-0 lg:pb-0 lg:text-center"
-    >
+    <li className="group relative flex items-start gap-4 pb-8 last:pb-0 lg:flex-col lg:items-center lg:gap-0 lg:pb-0 lg:text-center">
       {/* Mobile/tablet vertical champagne-gold connector line */}
       {!isLast ? (
         <span
@@ -71,6 +57,6 @@ export function ProcessStep({ step, index, isLast }: ProcessStepProps) {
           {step.description}
         </p>
       </div>
-    </motion.li>
+    </li>
   );
 }

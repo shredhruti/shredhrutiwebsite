@@ -1,7 +1,4 @@
-'use client';
-
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, Quote } from 'lucide-react';
 import { founderData } from '@/data/founder';
 import { LeadershipValues } from '@/components/sections/LeadershipValues';
@@ -14,16 +11,8 @@ interface FounderIntroductionProps {
  * Founder introduction pull-quote, leadership narrative, and value strip.
  */
 export function FounderIntroduction({ showStoryLink = true }: FounderIntroductionProps) {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
-    <motion.div
-      initial={shouldReduceMotion ? undefined : { opacity: 0, y: 12 }}
-      whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-      className="space-y-3 sm:space-y-3.5"
-    >
+    <div className="space-y-3 sm:space-y-3.5">
       {/* Editorial Pull-Quote Highlight */}
       <blockquote className="relative rounded-2xl border border-[#E2DCCB] bg-[#FAF9F5] p-4 sm:p-4.5">
         <Quote
@@ -58,6 +47,6 @@ export function FounderIntroduction({ showStoryLink = true }: FounderIntroductio
           </Link>
         </div>
       ) : null}
-    </motion.div>
+    </div>
   );
 }
