@@ -99,21 +99,39 @@ test.describe('Automated SEO Regression Suite', () => {
         (await page.locator('meta[name="robots"]').getAttribute('content')) ?? 'index, follow';
       expect(robotsMeta.toLowerCase()).not.toContain('noindex');
 
-      // Primary H1 check
+      // Primary H1 check & heading order
       const h1Count = await page.locator('h1').count();
       expect(h1Count, `Route ${route} must have exactly 1 H1`).toBe(1);
 
-      // OpenGraph metadata & social image
+      const headingLevels = await page.evaluate(() =>
+        Array.from(document.querySelectorAll('main h1, main h2, main h3, main h4')).map((el) =>
+          Number(el.tagName.slice(1))
+        )
+      );
+      if (headingLevels.length > 0) {
+        expect(headingLevels[0], `First heading in <main> on ${route} should be H1`).toBe(1);
+      }
+
+      // OpenGraph & Twitter/X metadata
       const ogTitle = await page.locator('meta[property="og:title"]').getAttribute('content');
       const ogDesc = await page.locator('meta[property="og:description"]').getAttribute('content');
       const ogUrl = await page.locator('meta[property="og:url"]').getAttribute('content');
       const ogImage = await page.locator('meta[property="og:image"]').getAttribute('content');
+      const twitterCard = await page.locator('meta[name="twitter:card"]').getAttribute('content');
+      const twitterTitle = await page.locator('meta[name="twitter:title"]').getAttribute('content');
+      const twitterImage = await page.locator('meta[name="twitter:image"]').getAttribute('content');
       expect(ogTitle?.length ?? 0, `Route ${route} missing og:title`).toBeGreaterThan(5);
       expect(ogDesc?.length ?? 0, `Route ${route} missing og:description`).toBeGreaterThan(20);
       expect(ogUrl, `Route ${route} og:url mismatch`).toBe(expectedCanonical);
       expect(
         ogImage?.startsWith(`${OFFICIAL_ORIGIN}/`),
         `Route ${route} og:image (${ogImage}) must use ${OFFICIAL_ORIGIN}`
+      ).toBe(true);
+      expect(twitterCard, `Route ${route} twitter:card mismatch`).toBe('summary_large_image');
+      expect(twitterTitle?.length ?? 0, `Route ${route} missing twitter:title`).toBeGreaterThan(5);
+      expect(
+        twitterImage?.startsWith(`${OFFICIAL_ORIGIN}/`),
+        `Route ${route} twitter:image (${twitterImage}) must use ${OFFICIAL_ORIGIN}`
       ).toBe(true);
 
       // JSON-LD syntax & production domain check
@@ -151,11 +169,33 @@ test.describe('Automated SEO Regression Suite', () => {
     const notFoundRes = await page.goto('/services/non-existent-seo-test');
     expect(notFoundRes?.status()).toBe(404);
 
-    // Utility /cookies page loads cleanly and is excluded from sitemap.xml
-    const cookiesRes = await page.goto('/cookies');
-    expect(cookiesRes?.status()).toBe(200);
+    // Legal & utility routes must emit noindex and stay excluded from sitemap.xml
     const sitemapText = await (await request.get('/sitemap.xml')).text();
-    expect(sitemapText).not.toContain(`${OFFICIAL_ORIGIN}/cookies`);
+    for (const utilityRoute of ['/cookies', '/privacy-policy', '/terms-and-conditions']) {
+      const utilRes = await page.goto(utilityRoute);
+      expect(utilRes?.status()).toBe(200);
+      const robotsContent =
+        (await page.locator('meta[name="robots"]').getAttribute('content')) ?? '';
+      expect(robotsContent.toLowerCase(), `${utilityRoute} must be noindex`).toContain('noindex');
+      expect(sitemapText).not.toContain(`${OFFICIAL_ORIGIN}${utilityRoute}`);
+    }
+  });
+
+  test('llms.txt and direct B2B contact channels are accurate and accessible', async ({
+    page,
+    request,
+  }) => {
+    const llmsRes = await request.get('/llms.txt');
+    expect(llmsRes.status()).toBe(200);
+    const llmsText = await llmsRes.text();
+    expect(llmsText).toContain('https://shredhruti.com');
+    expect(llmsText).toContain('Rekha Pandre');
+    expect(llmsText).toContain('+91 86883 21599');
+
+    await page.goto('/contact');
+    await expect(page.locator('a[href="tel:+918688321599"]').first()).toBeVisible();
+    await expect(page.locator('a[href="mailto:Shredhruti@gmail.com"]').first()).toBeVisible();
+    await expect(page.locator('a[href*="wa.me/918688321599"]').first()).toBeVisible();
   });
 
   test('keyboard navigation, landmarks, and skip-to-content accessibility work', async ({ page }) => {
