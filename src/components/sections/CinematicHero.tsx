@@ -123,13 +123,10 @@ export function CinematicHero() {
           );
         })}
 
-        {/* Uniform thin emerald-green layer across the entire hero image */}
+        {/* Uniform rich #06452F emerald layer across the entire hero image */}
         <div
           aria-hidden="true"
-          className={cn(
-            'pointer-events-none absolute inset-0 z-20',
-            activeSlide.overlayStrength === 'strong' ? 'bg-[#06452F]/52' : 'bg-[#06452F]/46'
-          )}
+          className="pointer-events-none absolute inset-0 z-20 bg-[#06452F]/62"
         />
       </div>
 
