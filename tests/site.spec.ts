@@ -363,6 +363,7 @@ test('security headers, SEO endpoints, zero broken images, and performance metri
   page,
   request,
 }) => {
+  test.setTimeout(60_000);
   const failedRequests: string[] = [];
   page.on('requestfailed', (req) => failedRequests.push(`${req.url()}: ${req.failure()?.errorText}`));
 

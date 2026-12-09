@@ -117,12 +117,7 @@ export function CinematicHero() {
                     '--pos-desktop': slide.desktopPosition,
                   } as React.CSSProperties
                 }
-                className={cn(
-                  'object-cover object-[var(--pos-mobile)] md:object-[var(--pos-tablet)] lg:object-[var(--pos-desktop)]',
-                  !shouldReduceMotion &&
-                    'lg:transition-transform lg:duration-[6500ms] lg:ease-out lg:will-change-transform',
-                  !shouldReduceMotion && (isActive ? 'lg:scale-[1.04]' : 'lg:scale-100')
-                )}
+                className="object-cover object-[var(--pos-mobile)] md:object-[var(--pos-tablet)] lg:object-[var(--pos-desktop)]"
               />
             </div>
           );
@@ -134,8 +129,8 @@ export function CinematicHero() {
           className={cn(
             'pointer-events-none absolute inset-0 z-20 hidden md:block',
             activeSlide.overlayStrength === 'strong'
-              ? 'bg-[linear-gradient(90deg,rgba(6,69,47,0.94)_0%,rgba(6,69,47,0.80)_42%,rgba(6,69,47,0.34)_72%,rgba(6,69,47,0.14)_100%)]'
-              : 'bg-[linear-gradient(90deg,rgba(6,69,47,0.92)_0%,rgba(6,69,47,0.72)_44%,rgba(6,69,47,0.24)_75%,rgba(6,69,47,0.10)_100%)]'
+              ? 'bg-[linear-gradient(90deg,rgba(6,69,47,0.92)_0%,rgba(6,69,47,0.74)_38%,rgba(6,69,47,0.22)_60%,rgba(6,69,47,0)_74%)]'
+              : 'bg-[linear-gradient(90deg,rgba(6,69,47,0.90)_0%,rgba(6,69,47,0.68)_36%,rgba(6,69,47,0.16)_56%,rgba(6,69,47,0)_70%)]'
           )}
         />
 
