@@ -39,6 +39,7 @@ export function BrandLogo({ variant = 'default', className }: BrandLogoProps) {
         alt="Shre Dhruti Agency"
         width={1280}
         height={330}
+        loading="eager"
         priority={!isInverse}
         className={cn(
           'relative h-14 w-auto object-contain min-[375px]:h-[64px] sm:h-[68px] lg:h-[78px] xl:h-[84px]',
