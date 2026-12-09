@@ -97,12 +97,20 @@ export default function ClientsPage() {
                   </div>
                 );
 
-                if (brand.campaignSlug) {
+                const targetHref = brand.campaignSlug
+                  ? `/campaigns/${brand.campaignSlug}`
+                  : brand.href;
+
+                if (targetHref) {
                   return (
                     <Link
                       key={brand.name}
-                      href={`/campaigns/${brand.campaignSlug}`}
-                      aria-label={`${brand.name} — View campaign case study`}
+                      href={targetHref}
+                      aria-label={
+                        brand.campaignSlug
+                          ? `${brand.name} — View campaign case study`
+                          : `${brand.name} — Explore campaign portfolio`
+                      }
                       className="group block focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px]"
                     >
                       {content}

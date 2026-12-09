@@ -5,6 +5,7 @@ export interface ClientLogoMark {
   sector: string;
   logoSrc: string;
   campaignSlug?: string;
+  href?: string;
   opticalSize: 'compact' | 'standard' | 'tall';
 }
 
@@ -20,24 +21,28 @@ export const clientLogoMarks: ClientLogoMark[] = [
     name: 'IKEA',
     sector: 'Home & Retail',
     logoSrc: '/clients/ikea.jpg',
+    campaignSlug: 'ikea-store-support',
     opticalSize: 'compact',
   },
   {
     name: 'Asian Paints',
     sector: 'Home & Decor',
     logoSrc: '/clients/asian-paints.png',
+    href: '/campaigns',
     opticalSize: 'standard',
   },
   {
     name: 'PhonePe',
     sector: 'FinTech',
     logoSrc: '/clients/phonepe.png',
+    href: '/campaigns',
     opticalSize: 'standard',
   },
   {
     name: 'upGrad',
     sector: 'EdTech',
     logoSrc: '/clients/upgrad.png',
+    campaignSlug: 'upgrad-corporate-outreach',
     opticalSize: 'standard',
   },
   {
@@ -51,12 +56,14 @@ export const clientLogoMarks: ClientLogoMark[] = [
     name: 'Euler',
     sector: 'EV Mobility',
     logoSrc: '/clients/euler.png',
+    campaignSlug: 'euler-stormev-showcase',
     opticalSize: 'compact',
   },
   {
     name: 'Mebaz',
     sector: 'Ethnic Fashion',
     logoSrc: '/clients/mebaz.png',
+    campaignSlug: 'mebaz-festive-activation',
     opticalSize: 'tall',
   },
   {
@@ -98,6 +105,7 @@ export const clientLogoMarks: ClientLogoMark[] = [
     name: 'Reebok',
     sector: 'Sportswear',
     logoSrc: '/clients/reebok.png',
+    campaignSlug: 'reebok-retail-promotion',
     opticalSize: 'compact',
   },
 ];

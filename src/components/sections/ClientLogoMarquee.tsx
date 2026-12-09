@@ -48,11 +48,17 @@ function BrandLogoItem({
     return <div className={pillClass}>{img}</div>;
   }
 
-  if (brand.campaignSlug) {
+  const targetHref = brand.campaignSlug ? `/campaigns/${brand.campaignSlug}` : brand.href;
+
+  if (targetHref) {
     return (
       <Link
-        href={`/campaigns/${brand.campaignSlug}`}
-        aria-label={`${brand.name} — View campaign case study`}
+        href={targetHref}
+        aria-label={
+          brand.campaignSlug
+            ? `${brand.name} — View campaign case study`
+            : `${brand.name} — Explore campaign portfolio`
+        }
         className={cn(
           pillClass,
           'hover:-translate-y-0.5 hover:border-[#C6A13B]/60 hover:shadow-[0_8px_20px_rgba(6,69,47,0.07)] focus-visible:outline-2 focus-visible:outline-offset-4'
