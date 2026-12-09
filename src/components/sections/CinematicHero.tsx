@@ -123,27 +123,19 @@ export function CinematicHero() {
           );
         })}
 
-        {/* Desktop & Tablet Directional Emerald Gradient Overlay */}
+        {/* Uniform thin emerald-green layer across the entire hero image */}
         <div
           aria-hidden="true"
           className={cn(
-            'pointer-events-none absolute inset-0 z-20 hidden md:block',
-            activeSlide.overlayStrength === 'strong'
-              ? 'bg-[linear-gradient(90deg,rgba(6,69,47,0.92)_0%,rgba(6,69,47,0.74)_38%,rgba(6,69,47,0.22)_60%,rgba(6,69,47,0)_74%)]'
-              : 'bg-[linear-gradient(90deg,rgba(6,69,47,0.90)_0%,rgba(6,69,47,0.68)_36%,rgba(6,69,47,0.16)_56%,rgba(6,69,47,0)_70%)]'
+            'pointer-events-none absolute inset-0 z-20',
+            activeSlide.overlayStrength === 'strong' ? 'bg-[#06452F]/52' : 'bg-[#06452F]/46'
           )}
-        />
-
-        {/* Mobile Vertical Emerald Gradient Overlay — balanced readability without excessive top gap */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-20 bg-[linear-gradient(180deg,rgba(6,69,47,0.24)_0%,rgba(6,69,47,0.58)_34%,rgba(6,69,47,0.88)_64%,rgba(6,69,47,0.97)_100%)] md:hidden"
         />
       </div>
 
       {/* Stationary Foreground Editorial Content */}
       <Container wide className="relative z-30 pb-5 pt-24 sm:pb-6 sm:pt-28 md:py-14 lg:py-16">
-        <div className="max-w-xl">
+        <div className="max-w-xl drop-shadow-[0_2px_14px_rgba(4,46,31,0.65)]">
           <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--brand-gold-light)] sm:mb-3 sm:text-xs">
             {companyData.homeHero.eyebrow}
           </p>
