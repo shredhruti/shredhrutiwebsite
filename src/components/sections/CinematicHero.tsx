@@ -21,6 +21,13 @@ export function CinematicHero() {
   const [userPaused, setUserPaused] = useState(false);
   const [isTabVisible, setIsTabVisible] = useState(true);
   const [isInViewport, setIsInViewport] = useState(true);
+  const [preloadUnlocked, setPreloadUnlocked] = useState(false);
+
+  // Defer Slide 2 preload past the initial LCP window so Slide 1 gets 100% bandwidth
+  useEffect(() => {
+    const timer = window.setTimeout(() => setPreloadUnlocked(true), 2500);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const isAutoplayActive =
     !userPaused && !shouldReduceMotion && isTabVisible && isInViewport;
@@ -68,6 +75,7 @@ export function CinematicHero() {
 
   function selectSlide(nextIdx: number) {
     if (nextIdx === activeIndex) return;
+    setPreloadUnlocked(true);
     setPrevIndex(activeIndex);
     setActiveIndex(nextIdx);
   }
@@ -75,7 +83,10 @@ export function CinematicHero() {
   const nextPreloadIndex = (activeIndex + 1) % heroSlides.length;
   const activeSlide = heroSlides[activeIndex] ?? heroSlides[0]!;
 
-  const mountedIndices = new Set<number>([activeIndex, nextPreloadIndex]);
+  const mountedIndices = new Set<number>([activeIndex]);
+  if (preloadUnlocked) {
+    mountedIndices.add(nextPreloadIndex);
+  }
   if (prevIndex !== null) {
     mountedIndices.add(prevIndex);
   }

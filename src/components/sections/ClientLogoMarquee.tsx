@@ -109,12 +109,17 @@ export function ClientLogoMarquee({
       setDurationSeconds(Math.max(18, Math.round(width / speedPxPerSec)));
     }
 
-    updateDuration();
+    const rafId = window.requestAnimationFrame(updateDuration);
 
-    if (typeof ResizeObserver === 'undefined') return;
+    if (typeof ResizeObserver === 'undefined') {
+      return () => window.cancelAnimationFrame(rafId);
+    }
     const observer = new ResizeObserver(updateDuration);
     observer.observe(groupEl);
-    return () => observer.disconnect();
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
   }, []);
 
   // Pause when tab is inactive

@@ -8,21 +8,24 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import type { CampaignItem } from '@/types';
 
+export type CampaignMarqueeItem = Pick<
+  CampaignItem,
+  'slug' | 'title' | 'shortTitle' | 'brand' | 'category' | 'imageSrc' | 'imageAlt' | 'imagePosition'
+>;
+
 interface CampaignMarqueeProps {
-  campaigns: CampaignItem[];
+  campaigns: CampaignMarqueeItem[];
 }
 
 interface MarqueeCardProps {
-  campaign: CampaignItem;
+  campaign: CampaignMarqueeItem;
   isDuplicate?: boolean;
-  eager?: boolean;
   onCardClickCapture: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
 function MarqueeCard({
   campaign,
   isDuplicate = false,
-  eager = false,
   onCardClickCapture,
 }: MarqueeCardProps) {
   return (
@@ -40,7 +43,6 @@ function MarqueeCard({
             src={campaign.imageSrc}
             alt={isDuplicate ? '' : (campaign.imageAlt ?? campaign.title)}
             fill
-            loading={eager ? 'eager' : undefined}
             draggable={false}
             sizes="(max-width: 639px) 78vw, (max-width: 1023px) 330px, (max-width: 1279px) 356px, 410px"
             style={{ objectPosition: campaign.imagePosition ?? '50% 25%' }}
@@ -118,7 +120,7 @@ export function CampaignMarquee({ campaigns }: CampaignMarqueeProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [isFocusedWithin, setIsFocusedWithin] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
-  const [isInViewport, setIsInViewport] = useState(true);
+  const [isInViewport, setIsInViewport] = useState(false);
   const [isTabVisible, setIsTabVisible] = useState(true);
 
   const autoPlayActive =
@@ -153,11 +155,16 @@ export function CampaignMarquee({ campaigns }: CampaignMarqueeProps) {
       }
     }
 
-    measure();
-    if (typeof ResizeObserver === 'undefined') return;
+    const rafId = window.requestAnimationFrame(measure);
+    if (typeof ResizeObserver === 'undefined') {
+      return () => window.cancelAnimationFrame(rafId);
+    }
     const observer = new ResizeObserver(measure);
     observer.observe(groupEl);
-    return () => observer.disconnect();
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
   }, [applyTransform]);
 
   // Pause when browser tab is inactive
@@ -405,11 +412,10 @@ export function CampaignMarquee({ campaigns }: CampaignMarqueeProps) {
             ref={primaryGroupRef}
             className="flex shrink-0 gap-3.5 pr-3.5 sm:gap-5 sm:pr-5 lg:gap-7 lg:pr-7"
           >
-            {campaigns.map((campaign, idx) => (
+            {campaigns.map((campaign) => (
               <MarqueeCard
                 key={campaign.slug}
                 campaign={campaign}
-                eager={idx === 0}
                 onCardClickCapture={handleCardClickCapture}
               />
             ))}

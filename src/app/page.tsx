@@ -16,7 +16,18 @@ import { FinalCtaSection } from '@/components/sections/FinalCtaSection';
 export const metadata = getStaticRouteMetadata('/');
 
 export default function HomePage() {
-  const carouselCampaigns = campaignsData.filter((c) => Boolean(c.imageSrc));
+  const carouselCampaigns = campaignsData
+    .filter((c) => Boolean(c.imageSrc))
+    .map((c) => ({
+      slug: c.slug,
+      title: c.title,
+      shortTitle: c.shortTitle,
+      brand: c.brand,
+      category: c.category,
+      imageSrc: c.imageSrc,
+      imageAlt: c.imageAlt,
+      imagePosition: c.imagePosition,
+    }));
 
   return (
     <>
