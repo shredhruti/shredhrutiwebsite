@@ -219,6 +219,20 @@ function sanitizeTitle(rawTitle: string): string {
   return trimmed.replace(duplicatePattern, brandSuffix);
 }
 
+function resolveSocialImageUrl(imagePath: string): string {
+  if (/^https?:\/\//i.test(imagePath)) return imagePath;
+  const normalizedPath = imagePath.startsWith('/') ? imagePath : `/${imagePath}`;
+  const vercelHost =
+    process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+  // On Vercel before custom domain shredhruti.com is attached, serve OG images
+  // from the active .vercel.app host so WhatsApp/social crawlers can fetch them.
+  const baseOrigin =
+    vercelHost && vercelHost.endsWith('.vercel.app')
+      ? `https://${vercelHost}`
+      : SITE_CONFIG.siteUrl;
+  return `${baseOrigin}${normalizedPath}`;
+}
+
 export function buildOpenGraphMetadata({
   title,
   description,
@@ -232,7 +246,7 @@ export function buildOpenGraphMetadata({
   image?: string;
   imageAlt?: string;
 }): NonNullable<Metadata['openGraph']> {
-  const resolvedImage = image || SITE_CONFIG.defaultImage;
+  const resolvedImage = resolveSocialImageUrl(image || SITE_CONFIG.defaultImage);
   const resolvedAlt = imageAlt || `${title} — ${SITE_CONFIG.brandName}`;
 
   return {
@@ -264,7 +278,7 @@ export function buildTwitterMetadata({
   image?: string;
   imageAlt?: string;
 }): NonNullable<Metadata['twitter']> {
-  const resolvedImage = image || SITE_CONFIG.defaultImage;
+  const resolvedImage = resolveSocialImageUrl(image || SITE_CONFIG.defaultImage);
   const resolvedAlt = imageAlt || `${title} — ${SITE_CONFIG.brandName}`;
 
   return {
