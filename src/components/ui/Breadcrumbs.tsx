@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import type { BreadcrumbItem } from '@/types';
 import { buildBreadcrumbJsonLd } from '@/lib/metadata';
+import { serializeJsonLd } from '@/lib/schema';
 import { cn } from '@/lib/utils';
 
 interface BreadcrumbsProps {
@@ -17,7 +18,7 @@ export function Breadcrumbs({ items, inverse = false, className }: BreadcrumbsPr
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <nav aria-label="Breadcrumb" className={cn('mb-6', className)}>
         <ol className="flex flex-wrap items-center gap-1.5 text-sm">

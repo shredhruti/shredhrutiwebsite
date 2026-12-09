@@ -37,8 +37,9 @@ function BrandLogoItem({
       alt={isDuplicate ? '' : brand.name}
       width={220}
       height={84}
+      sizes="(max-width: 639px) 116px, 132px"
       className={cn(
-        'w-auto max-w-[116px] object-contain transition-transform duration-300 ease-out group-hover:scale-[1.05] sm:max-w-[132px]',
+        'w-[116px] object-contain transition-transform duration-300 ease-out group-hover:scale-[1.05] sm:w-[132px]',
         opticalHeightClasses[brand.opticalSize]
       )}
     />
