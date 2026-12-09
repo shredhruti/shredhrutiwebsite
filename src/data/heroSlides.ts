@@ -12,7 +12,7 @@ export interface HeroSlide {
 export const heroSlides: HeroSlide[] = [
   {
     id: 'brand-promotions',
-    src: '/images/hero/brand-promotions.webp',
+    src: '/images/hero/brand-promotions-hd.webp',
     alt: 'Illustrative promotional team engaging visitors at an on-ground brand activation booth',
     serviceLabel: 'Brand Promotions',
     desktopPosition: '68% 18%',
@@ -22,7 +22,7 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     id: 'automotive-promotions',
-    src: '/images/hero/automotive-promotions.webp',
+    src: '/images/hero/automotive-promotions-hd.webp',
     alt: 'Illustrative automotive showcase with promotional hosts presenting a vehicle',
     serviceLabel: 'Automotive Promotions',
     desktopPosition: '62% 18%',
@@ -32,7 +32,7 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     id: 'event-hosting',
-    src: '/images/hero/event-hosting.webp',
+    src: '/images/hero/event-hosting-hd.webp',
     alt: 'Illustrative event host speaking on stage in emerald and gold attire',
     serviceLabel: 'Event Hosting',
     desktopPosition: '68% 15%',
@@ -42,7 +42,7 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     id: 'event-staffing',
-    src: '/images/hero/event-staffing.webp',
+    src: '/images/hero/event-staffing-hd.webp',
     alt: 'Illustrative uniformed promotional and hospitality team in emerald suits',
     serviceLabel: 'Event Staffing',
     desktopPosition: '60% 16%',
@@ -52,7 +52,7 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     id: 'community-activations',
-    src: '/images/hero/community-activations.webp',
+    src: '/images/hero/community-activations-hd.webp',
     alt: 'Illustrative community activation team interacting with families outdoors',
     serviceLabel: 'Community Activations',
     desktopPosition: '65% 18%',
@@ -62,7 +62,7 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     id: 'marketing-campaigns',
-    src: '/images/hero/marketing-campaigns.webp',
+    src: '/images/hero/marketing-campaigns-hd.webp',
     alt: 'Illustrative live product launch stage with host and audience',
     serviceLabel: 'Marketing Campaigns',
     desktopPosition: '58% 20%',
@@ -72,7 +72,7 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     id: 'retail-promotions',
-    src: '/images/hero/retail-promotions.webp',
+    src: '/images/hero/retail-promotions-hd.webp',
     alt: 'Illustrative retail promoter offering product samples inside a shopping mall',
     serviceLabel: 'Retail Promotions',
     desktopPosition: '66% 16%',
