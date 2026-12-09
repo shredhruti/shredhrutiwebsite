@@ -10,8 +10,8 @@ export function FloatingWhatsAppButton() {
       href={siteConfig.whatsappHref}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with Shre Dhruti Agency on WhatsApp"
-      className="group fixed bottom-5 right-5 z-40 inline-flex h-13 items-center gap-2.5 rounded-full border border-[#C6A13B]/45 bg-[#128C7E] px-4 text-[#FAF8F2] shadow-[0_12px_30px_rgba(6,69,47,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0D7366] hover:shadow-[0_16px_36px_rgba(6,69,47,0.36)] focus-visible:outline-2 focus-visible:outline-offset-4 sm:bottom-6 sm:right-6 sm:h-14 sm:px-5"
+      aria-label="WhatsApp Us — Chat with Shre Dhruti Agency on WhatsApp"
+      className="group fixed bottom-5 right-5 z-40 inline-flex h-13 items-center gap-2.5 rounded-full border border-[#C6A13B]/45 bg-[#0D7366] px-4 text-white shadow-[0_12px_30px_rgba(6,69,47,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#095C51] hover:shadow-[0_16px_36px_rgba(6,69,47,0.36)] focus-visible:outline-2 focus-visible:outline-offset-4 sm:bottom-6 sm:right-6 sm:h-14 sm:px-5"
     >
       <svg
         viewBox="0 0 24 24"

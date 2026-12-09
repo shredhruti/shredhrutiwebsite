@@ -201,7 +201,7 @@ export function CinematicHero() {
                       aria-label={`Slide ${idx + 1}: ${slide.serviceLabel}`}
                       aria-pressed={isCurrent}
                       onClick={() => selectSlide(idx)}
-                      className="group flex h-9 items-center px-0.5 focus-visible:outline-2 focus-visible:outline-white"
+                      className="group flex h-9 min-w-[24px] items-center justify-center px-1 focus-visible:outline-2 focus-visible:outline-white"
                     >
                       <span
                         className={cn(
