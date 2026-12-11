@@ -1,6 +1,8 @@
 import { readCookieConsent } from '@/lib/cookies';
 
 const GA_MEASUREMENT_ID_PATTERN = /^G-[A-Z0-9]{6,15}$/;
+const GTM_CONTAINER_ID_PATTERN = /^GTM-[A-Z0-9]{6,12}$/;
+const DEFAULT_GTM_CONTAINER_ID = 'GTM-T9QC8BGV';
 
 export function resolveGaMeasurementId(
   rawId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
@@ -17,7 +19,22 @@ export function resolveGaMeasurementId(
   return normalized;
 }
 
+export function resolveGtmContainerId(
+  rawId = process.env.NEXT_PUBLIC_GTM_ID ?? DEFAULT_GTM_CONTAINER_ID
+): string | null {
+  if (!rawId) return null;
+  const normalized = rawId.trim().toUpperCase();
+  if (!GTM_CONTAINER_ID_PATTERN.test(normalized)) {
+    return null;
+  }
+  if (/^GTM-X+$/.test(normalized)) {
+    return null;
+  }
+  return normalized;
+}
+
 export const GA_MEASUREMENT_ID = resolveGaMeasurementId();
+export const GTM_CONTAINER_ID = resolveGtmContainerId();
 
 export type AnalyticsParams = Record<string, string | number | boolean | undefined>;
 
@@ -67,7 +84,7 @@ function sanitizeParams(params?: AnalyticsParams): Record<string, string | numbe
  */
 export function trackEvent(eventName: string, params?: AnalyticsParams): void {
   if (typeof window === 'undefined') return;
-  if (!GA_MEASUREMENT_ID) return;
+  if (!GA_MEASUREMENT_ID && !GTM_CONTAINER_ID) return;
   if (readCookieConsent()?.analytics !== true) return;
   if (typeof window.gtag !== 'function') return;
 
@@ -76,7 +93,7 @@ export function trackEvent(eventName: string, params?: AnalyticsParams): void {
 
 export function trackPageView(pagePath: string): void {
   if (typeof window === 'undefined') return;
-  if (!GA_MEASUREMENT_ID) return;
+  if (!GA_MEASUREMENT_ID && !GTM_CONTAINER_ID) return;
   if (readCookieConsent()?.analytics !== true) return;
   if (typeof window.gtag !== 'function') return;
 

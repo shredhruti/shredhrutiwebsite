@@ -6,6 +6,7 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import { COOKIE_EVENT, readCookieConsent, type CookiePreferences } from '@/lib/cookies';
 import {
   GA_MEASUREMENT_ID,
+  GTM_CONTAINER_ID,
   trackCampaignEngagement,
   trackEmailClick,
   trackPageView,
@@ -116,37 +117,57 @@ export function GoogleAnalytics() {
     };
   }, []);
 
-  if (!GA_MEASUREMENT_ID || !analyticsAllowed) {
+  const tagId = GTM_CONTAINER_ID ?? GA_MEASUREMENT_ID;
+  if (!tagId) {
     return null;
   }
+
+  // Load only ONE Google tag per page (prefer GTM container when configured)
+  const scriptSrc = GTM_CONTAINER_ID
+    ? `https://www.googletagmanager.com/gtm.js?id=${GTM_CONTAINER_ID}`
+    : `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
 
   return (
     <>
       <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+        id="google-tag-init"
         strategy="afterInteractive"
-      />
-      <Script id="ga4-init" strategy="afterInteractive" onReady={() => setGtagReady(true)}>
+        onReady={() => {
+          setGtagReady(true);
+          const allowed = Boolean(readCookieConsent()?.analytics);
+          if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+            window.gtag('consent', 'update', {
+              analytics_storage: allowed ? 'granted' : 'denied',
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied',
+            });
+          }
+        }}
+      >
         {`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           window.gtag = gtag;
           gtag('consent', 'default', {
-            analytics_storage: 'granted',
+            analytics_storage: '${analyticsAllowed ? 'granted' : 'denied'}',
             ad_storage: 'denied',
             ad_user_data: 'denied',
             ad_personalization: 'denied'
           });
+          ${GTM_CONTAINER_ID ? "window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});" : ''}
           gtag('js', new Date());
-          gtag('config', '${GA_MEASUREMENT_ID}', {
-            send_page_view: false,
-            anonymize_ip: true
-          });
+          ${
+            GA_MEASUREMENT_ID
+              ? `gtag('config', '${GA_MEASUREMENT_ID}', { send_page_view: false, anonymize_ip: true });`
+              : ''
+          }
         `}
       </Script>
-      {gtagReady ? (
+      <Script src={scriptSrc} strategy="afterInteractive" />
+      {gtagReady && analyticsAllowed ? (
         <Suspense fallback={null}>
-          <GoogleAnalyticsTracker measurementId={GA_MEASUREMENT_ID} />
+          <GoogleAnalyticsTracker measurementId={tagId} />
         </Suspense>
       ) : null}
     </>
